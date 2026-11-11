@@ -1,0 +1,79 @@
+# MIDAS SIEM – presupuesto total ≈ 5 GB (ver docs/despliegue.md)
+name: midas
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    mem_limit: 1280m
+    environment:
+      POSTGRES_USER: midas
+      POSTGRES_DB: midas
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?define POSTGRES_PASSWORD}
+    command: >
+      postgres -c shared_buffers=512MB -c work_mem=8MB -c max_connections=30
+      -c effective_cache_size=1GB -c maintenance_work_mem=128MB
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U midas -d midas"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [midas_net]
+
+  app:
+    image: midas-app:latest
+    build: .
+    restart: unless-stopped
+    mem_limit: 1024m
+    depends_on:
+      postgres: { condition: service_healthy }
+    env_file: .env
+    environment:
+      NODE_OPTIONS: --max-old-space-size=768
+      MEDIA_DIR: /app/media
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - media:/app/media
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/soc-api/session"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+    networks: [midas_net]
+
+  # --- Se activan en la Etapa 2/4: docker compose --profile ingest up -d ---
+  vector:
+    image: timberio/vector:0.43.1-alpine
+    profiles: [ingest]
+    restart: unless-stopped
+    mem_limit: 160m
+    depends_on: [app]
+    env_file: .env
+    command: ["--config", "/etc/vector/vector.yaml"]
+    volumes:
+      - ./deploy/vector/vector.yaml:/etc/vector/vector.yaml:ro
+      - /var/log/nginx/midas:/var/log/nginx/midas:ro
+      - vector_data:/var/lib/vector
+    networks: [midas_net]
+
+  ml-worker:
+    build: ./ml-worker
+    profiles: [ml]
+    restart: unless-stopped
+    mem_limit: 900m
+    depends_on:
+      postgres: { condition: service_healthy }
+    env_file: .env
+    networks: [midas_net]
+
+volumes:
+  pgdata:
+  media:
+  vector_data:
+
+networks:
+  midas_net:

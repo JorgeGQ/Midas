@@ -1,0 +1,70 @@
+@import "./midas.css";
+
+.midas-logo-dark { display: none; }
+[data-theme="dark"] .midas-logo-light { display: none; }
+[data-theme="dark"] .midas-logo-dark { display: block; }
+
+@theme inline {
+  --font-display: 'Space Grotesk', sans-serif;
+}
+
+:root {
+  --canvas: #f5f6f8;
+  --panel: #fff;
+  --soft: #f4f6f9;
+  --input: #fff;
+  --line: #d9dee6;
+  --danger-soft: #fff1f2;
+  --danger-ink: #9f1239;
+}
+
+@layer base {
+  body { background: var(--canvas); color: var(--ink); }
+}
+
+.active-app { padding: 4px 12px; gap: 6px; min-width: 0; }
+.active-app select { min-width: 0; width: 100%; max-width: 420px; background: transparent; border: 0; box-shadow: none; padding: 8px 16px 8px 0; font-size: 10px; font-weight: 650; }
+.active-app select option { background: var(--panel); color: var(--ink); }
+.header .user { margin-left: 0; }
+.header-right { flex-wrap: wrap; }
+.soc-footer { display: flex; line-height: 1.8; }
+.soc-footer > span { flex-wrap: wrap; }
+.role-analyst { color: #fff; background: #183e5b; }
+.role-auditor { color: #596373; background: #e6e8ee; }
+.global-card.no-threat { background: #1d7053; }
+.global-card.no-threat .tiny-tag,.global-card.no-threat .traffic-light { background: #185942; }
+.global-card.no-threat .lamp.active { color: #185942; }
+.global-card.no-threat .score-track span { left: 0; }
+.global-card.warning { background: #9c680b; }
+.global-card.warning .tiny-tag,.global-card.warning .traffic-light { background: #795512; }
+.global-card.warning .lamp.active { color: #795512; }
+
+@media screen {
+  [data-theme="dark"] {
+    --canvas: #111720;
+    --panel: #202b3a;
+    --soft: #182230;
+    --input: #182230;
+    --line: #425168;
+    --danger-soft: #45242e;
+    --danger-ink: #ffb9b5;
+  }
+  [data-theme="dark"] .active-app select { background: transparent; }
+  [data-theme="dark"] .role-analyst { background: #315e84; color: #fff; }
+  [data-theme="dark"] .role-auditor { background: #3a4556; color: #d5dfed; }
+  [data-theme="dark"] .global-card.no-threat { background: #1d7053; }
+  [data-theme="dark"] .global-card.warning { background: #9c680b; }
+}
+
+@media (max-width: 1100px) {
+  .nav-row > nav { width: 100%; justify-content: space-between; }
+  .active-app { margin-left: auto; }
+}
+@media (max-width: 650px) {
+  .nav-row > nav { border-radius: 24px; flex-wrap: wrap; justify-content: flex-start; gap: 9px; padding: 9px 9px 12px; }
+  .nav-row > nav button { flex: 1 0 auto; justify-content: center; padding: 9px 12px; font-size: 10px; }
+  .active-app { width: 100%; }
+  .active-app select { font-size: 9px; }
+  .header-right { justify-content: flex-start; }
+  .soc-footer > span:last-child { display: flex; }
+}
