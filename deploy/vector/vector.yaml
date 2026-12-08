@@ -1,4 +1,0 @@
-# Placeholder – se completa en la Etapa 2 (lectura de logs JSON de Nginx).
-data_dir: /var/lib/vector
-sources: {}
-sinks: {}

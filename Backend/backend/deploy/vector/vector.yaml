@@ -1,0 +1,88 @@
+data_dir: /var/lib/vector
+
+sources:
+  nginx_access:
+    type: file
+    include:
+      - /var/log/nginx/midas/*.json
+    read_from: beginning
+    ignore_older_secs: 86400
+
+  ssh_auth:
+    type: file
+    include:
+      - /var/log/host-auth.log
+    read_from: end
+
+transforms:
+  parse_json:
+    type: remap
+    inputs:
+      - nginx_access
+    source: |
+      parsed, err = parse_json(string!(.message))
+      if err != null {
+        abort
+      }
+      host = downcase(to_string(parsed.host) ?? "")
+      uri = to_string(parsed.request_uri) ?? "/"
+      if host == "midas.xicode.site" || starts_with(uri, "/soc-api/") || starts_with(uri, "/ingest/") {
+        abort
+      }
+      . = parsed
+
+  parse_ssh_auth:
+    type: remap
+    inputs:
+      - ssh_auth
+    source: |
+      msg = string!(.message)
+      if !contains(msg, "sshd") {
+        abort
+      }
+      # Detectar intentos fallidos de SSH: Failed password / Invalid user
+      m_fail, err_f = parse_regex(msg, r'(?P<kind>Failed password|Invalid user|authentication failure).*from (?P<ip>\d+\.\d+\.\d+\.\d+)')
+      if err_f == null {
+        . = {
+          "time_iso8601": format_timestamp!(now(), format: "%+"),
+          "remote_addr": m_fail.ip,
+          "host": "xicode.site",
+          "server_name": "ssh-host",
+          "request_method": "POST",
+          "request_uri": "/login/ssh (" + to_string(m_fail.kind) + ")",
+          "status": 401,
+          "body_bytes_sent": 0,
+          "request_time": 0.01,
+          "http_user_agent": "OpenSSH-Server/sshd (port 22)",
+          "http_referer": "-"
+        }
+      } else {
+        abort
+      }
+
+sinks:
+  midas_ingest:
+    type: http
+    inputs:
+      - parse_json
+      - parse_ssh_auth
+    uri: http://app:3000/ingest/v1/events
+    method: post
+    compression: none
+    auth:
+      strategy: bearer
+      token: "${MIDAS_INGEST_TOKEN}"
+    encoding:
+      codec: json
+    batch:
+      max_events: 500
+      timeout_secs: 2
+    buffer:
+      type: disk
+      max_size: 268435488
+      when_full: drop_newest
+    request:
+      headers:
+        Content-Type: application/json
+      timeout_secs: 10
+      retry_attempts: 5

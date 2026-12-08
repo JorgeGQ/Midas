@@ -1,0 +1,26 @@
+[Unit]
+Description=MIDAS SIEM Host Firewall Blocker (nftables)
+After=network-online.target nftables.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=midas-blocker
+Group=midas-blocker
+WorkingDirectory=/opt/midas-blocker
+EnvironmentFile=/etc/midas-blocker/midas-blocker.env
+ExecStart=/opt/midas-blocker/venv/bin/python /opt/midas-blocker/midas_blocker.py
+Restart=always
+RestartSec=5
+
+# Seguridad y mínimo privilegio (solo CAP_NET_ADMIN para nftables)
+AmbientCapabilities=CAP_NET_ADMIN
+CapabilityBoundingSet=CAP_NET_ADMIN
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+MemoryMax=50M
+
+[Install]
+WantedBy=multi-user.target
