@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>ARQUITECTURA FRONTEND — MIDAS SIEM · XICODE</title>
+  <link rel="stylesheet" href="../../Documentacion/xicode-theme.css" />
+  <style>
+    body { padding: 24px; display: flex; justify-content: center; }
+    .shell { width: 1280px; }
+    .hero {
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .hero-left { display: flex; align-items: center; gap: 16px; }
+    .hero-logo { height: 40px; }
+    .hero h1 { font-family: var(--font-display); font-size: 22px; font-weight: 800; text-transform: uppercase; }
+    .hero p { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; color: #D7E2FF; margin-top: 4px; }
+    .frame { background: #FFFFFF; border: 2px solid #0B0D12; box-shadow: 6px 6px 0px #0B0D12; padding: 16px; }
+    .frame svg { width: 100%; height: auto; display: block; }
+  </style>
+</head>
+<body>
+  <div class="shell" id="fe-root">
+    <header class="hero hero-cobalt">
+      <div class="hero-left">
+        <img class="hero-logo" src="../../xicode-logos/oscuro/xicode.svg" alt="XICODE" />
+        <div>
+          <h1>Arquitectura de Componentes Frontend — MIDAS SIEM</h1>
+          <p>NEXT.JS 16 + REACT + TAILWIND 4 · BACKEND/BACKEND/SRC/APP.TSX Y SRC/COMPONENTS/*</p>
+        </div>
+      </div>
+      <span class="nb-badge lime">SSE + POLLING 5S</span>
+    </header>
+
+    <div class="frame">
+      <svg viewBox="0 0 1240 460" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="fe-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(11,13,18,0.06)" stroke-width="1"/>
+          </pattern>
+          <marker id="fe-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+            <polygon points="0,1 10,5 0,9" fill="#0B0D12"/>
+          </marker>
+          <marker id="fe-cob" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+            <polygon points="0,1 10,5 0,9" fill="#263EC5"/>
+          </marker>
+        </defs>
+        <rect width="1240" height="460" fill="#EEF2F6"/>
+        <rect width="1240" height="460" fill="url(#fe-grid)"/>
+
+        <!-- API LAYER TOP -->
+        <rect x="24" y="24" width="370" height="70" fill="#0B0D12"/>
+        <rect x="20" y="20" width="370" height="70" fill="#263EC5" stroke="#0B0D12" stroke-width="2"/>
+        <text x="34" y="46" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="800">POST /SOC-API/SESSION</text>
+        <text x="34" y="68" fill="#C8E636" font-family="JetBrains Mono, monospace" font-size="10">COOKIE HTTPONLY APP-SESSION + RBAC</text>
+
+        <rect x="434" y="24" width="370" height="70" fill="#0B0D12"/>
+        <rect x="430" y="20" width="370" height="70" fill="#0B0D12" stroke="#0B0D12" stroke-width="2"/>
+        <text x="444" y="46" fill="#C8E636" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="800">GET /SOC-API/STREAM (SSE)</text>
+        <text x="444" y="68" fill="#EEF2F6" font-family="JetBrains Mono, monospace" font-size="10">RECONEXIÓN AUTO · THROTTLE 1 / 3S</text>
+
+        <rect x="844" y="24" width="376" height="70" fill="#0B0D12"/>
+        <rect x="840" y="20" width="376" height="70" fill="#263EC5" stroke="#0B0D12" stroke-width="2"/>
+        <text x="854" y="46" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="800">GET /SOC-API/DATA · /BLOCKS · /DETECTIONS</text>
+        <text x="854" y="68" fill="#C8E636" font-family="JetBrains Mono, monospace" font-size="10">OVERRIDEACCESS: FALSE · CURSOR PAGINATION</text>
+
+        <!-- SHELL APP.TSX -->
+        <rect x="124" y="150" width="996" height="78" fill="#0B0D12"/>
+        <rect x="120" y="146" width="996" height="78" fill="#C8E636" stroke="#0B0D12" stroke-width="2.5"/>
+        <text x="140" y="176" fill="#0B0D12" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="900">SRC/APP.TSX — ORQUESTADOR SOC (LOGIN · TOPBAR · SELECTOR SISTEMA · TEMA · ROUTER PESTAÑAS)</text>
+        <text x="140" y="202" fill="#0B0D12" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">ESTADO GLOBAL · FILTROS · POLLING 5S EN PESTAÑA VISIBLE · SANITIZACIÓN SIN DANGEROUSLYSETINNERHTML</text>
+
+        <!-- 5 VIEW MODULES -->
+        <g>
+          <rect x="24" y="294" width="222" height="142" fill="#0B0D12"/>
+          <rect x="20" y="290" width="222" height="142" fill="#FFFFFF" stroke="#0B0D12" stroke-width="2"/>
+          <rect x="20" y="290" width="222" height="24" fill="#263EC5"/>
+          <text x="30" y="306" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800">01 // RESUMEN</text>
+          <text x="30" y="336" fill="#0B0D12" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="800">DashboardView.tsx</text>
+          <text x="30" y="358" fill="#3A4254" font-family="JetBrains Mono, monospace" font-size="9.5">• SEMÁFORO GLOBAL</text>
+          <text x="30" y="376" fill="#3A4254" font-family="JetBrains Mono, monospace" font-size="9.5">• MINUTESERIES</text>
+          <text x="30" y="394" fill="#3A4254" font-family="JetBrains Mono, monospace" font-size="9.5">• TOP IPS / VECTORES</text>
+          <text x="30" y="416" fill="#263EC5" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">DATOS REALES SUPABASE</text>
+        </g>
+
+        <g>
+          <rect x="268" y="294" width="222" height="142" fill="#0B0D12"/>
+          <rect x="264" y="290" width="222" height="142" fill="#FFFFFF" stroke="#0B0D12" stroke-width="2"/>
+          <rect x="264" y="290" width="222" height="24" fill="#0B0D12"/>
+          <text x="274" y="306" fill="#C8E636" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800">02 // EVENTOS</text>
+          <text x="274" y="336" fill="#0B0D12" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="800">EventsView.tsx</text>
+          <text x="274" y="358" fill="#3A4254" font-family="JetBrains Mono, monospace" font-size="9.5">• SCORE &lt; 0.65 = LOG</text>
+          <text x="274" y="376" fill="#3A4254" font-family="JetBrains Mono, monospace" font-size="9.5">• FILTROS IP / FECHA</text>
+          <text x="274" y="394" fill="#3A4254" font-family="JetBrains Mono, monospace" font-size="9.5">• ETIQUETA GEO-IP</text>
+          <text x="274" y="416" fill="#263EC5" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">LÍMITE ≤ 200 / PÁGINA</text>
+        </g>
+
+        <g>
+          <rect x="512" y="294" width="222" height="142" fill="#0B0D12"/>
+          <rect x="508" y="290" width="222" height="142" fill="#FFFFFF" stroke="#0B0D12" stroke-width="2"/>
+          <rect x="508" y="290" width="222" height="24" fill="#263EC5"/>
+          <text x="518" y="306" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800">03 // INCIDENTES</text>
+          <text x="518" y="336" fill="#0B0D12" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="800">DetectionsView.tsx</text>
+          <text x="518" y="358" fill="#3A4254" font-family="JetBrains Mono, monospace" font-size="9.5">• ACTIVOS PRIMERO</text>
+          <text x="518" y="376" fill="#3A4254" font-family="JetBrains Mono, monospace" font-size="9.5">• HISTORIAL COLAPSADO</text>
+          <text x="518" y="394" fill="#3A4254" font-family="JetBrains Mono, monospace" font-size="9.5">• BOTÓN «CERRAR TODOS»</text>
+          <text x="518" y="416" fill="#263EC5" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">AUDITADO SOC-ACTIONS</text>
+        </g>
+
+        <g>
+          <rect x="756" y="294" width="222" height="142" fill="#0B0D12"/>
+          <rect x="752" y="290" width="222" height="142" fill="#FFFFFF" stroke="#0B0D12" stroke-width="2"/>
+          <rect x="752" y="290" width="222" height="24" fill="#0B0D12"/>
+          <text x="762" y="306" fill="#C8E636" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800">04 // BLOQUEOS</text>
+          <text x="762" y="336" fill="#0B0D12" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="800">BlocksView.tsx</text>
+          <text x="762" y="358" fill="#3A4254" font-family="JetBrains Mono, monospace" font-size="9.5">• PENDIENTES/ACTIVOS</text>
+          <text x="762" y="376" fill="#3A4254" font-family="JetBrains Mono, monospace" font-size="9.5">• APROBAR / REVERTIR</text>
+          <text x="762" y="394" fill="#3A4254" font-family="JetBrains Mono, monospace" font-size="9.5">• GESTIÓN ALLOWLIST</text>
+          <text x="762" y="416" fill="#263EC5" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">SOLO ADMIN APRUEBA</text>
+        </g>
+
+        <g>
+          <rect x="1000" y="294" width="220" height="142" fill="#0B0D12"/>
+          <rect x="996" y="290" width="220" height="142" fill="#FFFFFF" stroke="#0B0D12" stroke-width="2"/>
+          <rect x="996" y="290" width="220" height="24" fill="#263EC5"/>
+          <text x="1006" y="306" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800">05 // GESTIÓN</text>
+          <text x="1006" y="336" fill="#0B0D12" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="800">SocManagement.tsx</text>
+          <text x="1006" y="358" fill="#3A4254" font-family="JetBrains Mono, monospace" font-size="9.5">• SISTEMAS Y UMBRALES</text>
+          <text x="1006" y="376" fill="#3A4254" font-family="JetBrains Mono, monospace" font-size="9.5">• OPERADORES RBAC</text>
+          <text x="1006" y="394" fill="#3A4254" font-family="JetBrains Mono, monospace" font-size="9.5">• TOGGLES SMTP/SLACK</text>
+          <text x="1006" y="416" fill="#263EC5" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">SOCUI.TSX + MIDASLOGO</text>
+        </g>
+
+        <!-- CONNECTORS -->
+        <path d="M 205 90 L 205 144" stroke="#263EC5" stroke-width="2.5" fill="none" marker-end="url(#fe-cob)"/>
+        <path d="M 615 90 L 615 144" stroke="#0B0D12" stroke-width="2.5" fill="none" marker-end="url(#fe-arr)"/>
+        <path d="M 1028 90 L 1028 144" stroke="#263EC5" stroke-width="2.5" fill="none" marker-end="url(#fe-cob)"/>
+
+        <path d="M 618 224 L 618 256 L 131 256 L 131 288" stroke="#0B0D12" stroke-width="2.2" fill="none" marker-end="url(#fe-arr)"/>
+        <path d="M 375 256 L 375 288" stroke="#0B0D12" stroke-width="2.2" fill="none" marker-end="url(#fe-arr)"/>
+        <path d="M 619 256 L 619 288" stroke="#0B0D12" stroke-width="2.2" fill="none" marker-end="url(#fe-arr)"/>
+        <path d="M 863 256 L 863 288" stroke="#0B0D12" stroke-width="2.2" fill="none" marker-end="url(#fe-arr)"/>
+        <path d="M 618 256 L 1106 256 L 1106 288" stroke="#0B0D12" stroke-width="2.2" fill="none" marker-end="url(#fe-arr)"/>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

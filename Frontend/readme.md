@@ -1,19 +1,13 @@
 # Frontend · diseño y prototipos — MIDAS SIEM
 
-Entregables de experiencia de usuario e interfaz web del panel SOC. El código productivo vive en [`Backend/backend/src/components/`](../Backend/backend/src/components/).
+Entregables de experiencia de usuario e interfaz web del panel SOC bajo identidad visual **XICODE**. El código productivo vive en [`Backend/backend/src/components/`](../Backend/backend/src/components/).
 
-## Arquitectura del Frontend
+## Diagrama general del Frontend
 
-```mermaid
-flowchart LR
-  UI["App.tsx (Estado + SSE /soc-api/stream)"] --> R["DashboardView (Resumen)"]
-  UI --> E["EventsView (Eventos / LOG)"]
-  UI --> D["DetectionsView (Incidentes + Cierre)"]
-  UI --> B["BlocksView (Bloqueos + Allowlist)"]
-  UI --> M["SocManagement (Sistemas + Usuarios)"]
-```
+![Arquitectura Frontend MIDAS SIEM](./img/arquitectura-frontend.png)
 
 ## Carpetas incluidas
 
-- [`Web/`](./Web/) — Wireframes, capturas del prototipo real y diagramas de secuencia
+- [`Web/`](./Web/) — Wireframes (SVG/PNG), capturas reales con Playwright, diagramas de secuencia (Mermaid/SVG/PNG) y constancia de sketches
 - [`Prompts/`](./Prompts/) — Ficha del modelo de IA, compilación de prompts y bitácora
+- [`img/`](./img/) — Diagrama general de arquitectura de componentes del frontend

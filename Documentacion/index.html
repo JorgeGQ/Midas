@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PORTAL DE DOCUMENTACIÓN — MIDAS SIEM · XICODE</title>
+  <link rel="stylesheet" href="./xicode-theme.css" />
+  <style>
+    body { padding: 32px; display: flex; justify-content: center; }
+    .portal { width: 1360px; max-width: 100%; }
+    .hero {
+      padding: 34px 36px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .hero-brand { display: flex; align-items: center; gap: 18px; margin-bottom: 16px; }
+    .hero-brand img.xicode { height: 48px; }
+    .hero-brand img.midas { height: 44px; background: #FFFFFF; border: 2px solid #0B0D12; padding: 3px; }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+    .hero p {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      color: #D7E2FF;
+      margin-top: 10px;
+      max-width: 720px;
+    }
+    .hero-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .metric {
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 16px 18px;
+    }
+    .metric .label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--cobalt);
+    }
+    [data-theme="dark"] .metric .label { color: #C8E636; }
+    .metric .val {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-top: 4px;
+      color: var(--ink);
+    }
+    .metric .sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      background: var(--surface);
+      color: var(--ink);
+      border: var(--border);
+      cursor: pointer;
+    }
+    .tab-btn.active { background: #C8E636; color: #0B0D12; box-shadow: 4px 4px 0px #0B0D12; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .doc-card {
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .doc-card.hidden { display: none; }
+    .doc-head {
+      background: #0B0D12;
+      color: #FFFFFF;
+      padding: 11px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .doc-head.cobalt { background: #263EC5; }
+    .doc-head span.code {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #C8E636;
+      text-transform: uppercase;
+    }
+    .doc-head span.cat {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      text-transform: uppercase;
+      color: #EEF2F6;
+    }
+    .doc-body { padding: 16px; flex: 1; }
+    .doc-body h2 {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .doc-body p { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    .doc-links {
+      padding: 12px 16px;
+      border-top: var(--border);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--ice);
+    }
+    .link-chip {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 5px 9px;
+      border: 2px solid #0B0D12;
+      background: #FFFFFF;
+      color: #0B0D12;
+      text-decoration: none;
+    }
+    .link-chip.cta { background: #C8E636; }
+    .link-chip:hover { background: #263EC5; color: #FFFFFF; }
+
+    .team-box {
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+    }
+    .team-box h3 {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .team-list {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+    .tm {
+      border: var(--border);
+      padding: 10px;
+      background: var(--ice);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tm img { width: 42px; height: 42px; }
+    .tm strong { font-family: var(--font-display); font-size: 11.5px; text-transform: uppercase; color: var(--ink); line-height: 1.2; }
+    .tm span { font-family: var(--font-mono); font-size: 9.5px; color: var(--muted); text-transform: uppercase; }
+
+    .footer {
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    @media (max-width: 1024px) {
+      .cards, .metrics, .team-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="portal" id="portal-root">
+    <header class="hero hero-cobalt">
+      <div>
+        <div class="hero-brand">
+          <img class="xicode" src="../xicode-logos/oscuro/xicode.svg" alt="XICODE" />
+          <img class="midas" src="../Logos/midas-bee-light.png" alt="MIDAS" />
+          <span class="nb-badge lime">SISTEMA DE DISEÑO XICODE</span>
+        </div>
+        <h1>EXPEDIENTE TÉCNICO — MIDAS SIEM</h1>
+        <p>INGESTA NGINX/VECTOR · DETECCIÓN HÍBRIDA (REGLAS R01–R08 + ISOLATION FOREST) · BLOQUEO NFTABLES · PANEL NEXT.JS 16 / PAYLOAD 3.93</p>
+      </div>
+      <div class="hero-actions">
+        <a class="nb-btn" href="./ModeloDeDatos/diccionario_de_datos.pdf" target="_blank">DICCIONARIO PDF</a>
+        <button class="nb-btn" id="theme-toggle" type="button">MODO OSCURO</button>
+      </div>
+    </header>
+
+    <section class="metrics">
+      <div class="metric"><div class="label">STACK REAL</div><div class="val">NEXT 16 + PG16</div><div class="sub">Payload 3.93 · Supabase · FastAPI · nftables</div></div>
+      <div class="metric"><div class="label">PRESUPUESTO VPS</div><div class="val">≤ 5.0 GB RAM</div><div class="sub">148.113.247.81 · midas.xicode.site</div></div>
+      <div class="metric"><div class="label">MODELO ML</div><div class="val">AUC 0.9642</div><div class="sub">Isolation Forest · 200 árboles · 15 features</div></div>
+      <div class="metric"><div class="label">ENTREGABLES</div><div class="val">100 % COMPLETOS</div><div class="sub">HTML interactivos · PNG · SVG · PDF · XLSX · SQL</div></div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-cat="all">TODOS (10)</button>
+      <button class="tab-btn" data-cat="arq">ARQUITECTURA Y DATOS</button>
+      <button class="tab-btn" data-cat="gest">GESTIÓN Y NEGOCIO</button>
+      <button class="tab-btn" data-cat="front">FRONTEND Y SECUENCIAS</button>
+    </div>
+
+    <section class="cards">
+      <article class="doc-card" data-cat="arq">
+        <div class="doc-head cobalt"><span class="code">DOC-01</span><span class="cat">ARQUITECTURA</span></div>
+        <div class="doc-body">
+          <h2>Diagrama de Arquitectura</h2>
+          <p>Topología completa en VPS: Nginx del host, Vector, Docker Compose (Next.js + Payload, ml-worker), Supabase PostgreSQL y midas-blocker/nftables.</p>
+        </div>
+        <div class="doc-links">
+          <a class="link-chip cta" href="./DiagramaDeArquitectura/diagramaArquitectura.html">ABRIR HTML</a>
+          <a class="link-chip" href="./DiagramaDeArquitectura/img/diagramaArquitectura.png">PNG</a>
+        </div>
+      </article>
+
+      <article class="doc-card" data-cat="arq">
+        <div class="doc-head"><span class="code">DOC-02</span><span class="cat">SEGURIDAD RBAC</span></div>
+        <div class="doc-body">
+          <h2>Roles de Usuario y Permisos</h2>
+          <p>Diagrama de flujo RBAC y matriz interactiva verificada en src/access/soc.ts para ADMIN, ANALISTA_SOC, AUDITOR y servicios M2M.</p>
+        </div>
+        <div class="doc-links">
+          <a class="link-chip cta" href="./DiagramaRolesUsuario/diagramaRoles.html">ABRIR HTML</a>
+          <a class="link-chip" href="./DiagramaRolesUsuario/diagramaRoles.png">PNG</a>
+          <a class="link-chip" href="./DiagramaRolesUsuario/roles.json">JSON</a>
+        </div>
+      </article>
+
+      <article class="doc-card" data-cat="arq">
+        <div class="doc-head cobalt"><span class="code">DOC-03</span><span class="cat">OPERACIONES SOC</span></div>
+        <div class="doc-body">
+          <h2>Workflow Operativo</h2>
+          <p>Flujo end-to-end con compuertas de decisión: ingesta → R01–R08 + Isolation Forest → alertas SMTP/SSE → aprobación → bloqueo nftables.</p>
+        </div>
+        <div class="doc-links">
+          <a class="link-chip cta" href="./Diagrama_WorkFlow/workflow.html">ABRIR HTML</a>
+          <a class="link-chip" href="./Diagrama_WorkFlow/workflow.png">PNG</a>
+        </div>
+      </article>
+
+      <article class="doc-card" data-cat="arq">
+        <div class="doc-head"><span class="code">DOC-04</span><span class="cat">BASE DE DATOS</span></div>
+        <div class="doc-body">
+          <h2>Modelo de Datos (MER) y Diccionario</h2>
+          <p>Diagrama Entidad-Relación 1:N de las 11 colecciones PostgreSQL UUID, script DDL schema.sql y diccionario en HTML, PDF y Excel (.xlsx).</p>
+        </div>
+        <div class="doc-links">
+          <a class="link-chip cta" href="./ModeloDeDatos/DiagramaMER.html">MER HTML</a>
+          <a class="link-chip cta" href="./ModeloDeDatos/diccionario_de_datos.html">DICCIONARIO</a>
+          <a class="link-chip" href="./ModeloDeDatos/diccionario_de_datos.pdf">PDF</a>
+          <a class="link-chip" href="./ModeloDeDatos/diccionario_de_datos.xlsx">XLSX</a>
+          <a class="link-chip" href="./ModeloDeDatos/schema.sql">SQL</a>
+        </div>
+      </article>
+
+      <article class="doc-card" data-cat="gest">
+        <div class="doc-head cobalt"><span class="code">DOC-05</span><span class="cat">PLANEACIÓN</span></div>
+        <div class="doc-body">
+          <h2>Diagrama de Gantt (12 Semanas)</h2>
+          <p>Cronograma interactivo del 21 sep al 15 dic 2026 alineado a las Etapas 1–6 e Iteraciones 2–4 reales, hitos H1–H5 y perfiles del equipo.</p>
+        </div>
+        <div class="doc-links">
+          <a class="link-chip cta" href="./Diagrama_Gantt/index.html">ABRIR GANTT</a>
+          <a class="link-chip" href="./Diagrama_Gantt/assets/Gantt.png">PNG</a>
+          <a class="link-chip" href="./Diagrama_Gantt/data/plan.json">JSON</a>
+        </div>
+      </article>
+
+      <article class="doc-card" data-cat="gest">
+        <div class="doc-head"><span class="code">DOC-06</span><span class="cat">ESTRATEGIA</span></div>
+        <div class="doc-body">
+          <h2>Business Model Canvas</h2>
+          <p>Canvas interactivo de 9 bloques con propuesta de valor, costos nivelados, ahorro TCO a 3 años ($689,328 MXN) y SROI ajustado 1.65:1.</p>
+        </div>
+        <div class="doc-links">
+          <a class="link-chip cta" href="./ModelBusinesCanvas/index.html">ABRIR CANVAS</a>
+          <a class="link-chip" href="./ModelBusinesCanvas/bmc.png">PNG</a>
+        </div>
+      </article>
+
+      <article class="doc-card" data-cat="front">
+        <div class="doc-head cobalt"><span class="code">FE-01</span><span class="cat">ARQUITECTURA UI</span></div>
+        <div class="doc-body">
+          <h2>Arquitectura Frontend</h2>
+          <p>Descomposición modular de src/App.tsx, SSE /soc-api/stream y las vistas Resumen, Eventos, Detecciones, Bloqueos y Gestión SOC.</p>
+        </div>
+        <div class="doc-links">
+          <a class="link-chip cta" href="../Frontend/img/arquitectura-frontend.html">HTML</a>
+          <a class="link-chip" href="../Frontend/img/arquitectura-frontend.png">PNG</a>
+        </div>
+      </article>
+
+      <article class="doc-card" data-cat="front">
+        <div class="doc-head"><span class="code">FE-02</span><span class="cat">UML SECUENCIA</span></div>
+        <div class="doc-body">
+          <h2>Diagramas de Secuencia (4 Flujos)</h2>
+          <p>Fuentes Mermaid y exportaciones PNG/SVG para Login/SSE, Ingesta Nginx/Vector, Detección Híbrida y Aprobación de Bloqueo nftables.</p>
+        </div>
+        <div class="doc-links">
+          <a class="link-chip cta" href="../Frontend/Web/diagrama_de_secuencia/png/01-login-sesion.png">LOGIN</a>
+          <a class="link-chip" href="../Frontend/Web/diagrama_de_secuencia/png/02-ingesta-eventos.png">INGESTA</a>
+          <a class="link-chip" href="../Frontend/Web/diagrama_de_secuencia/png/03-deteccion-hibrida.png">DETECCIÓN</a>
+          <a class="link-chip" href="../Frontend/Web/diagrama_de_secuencia/png/04-aprobacion-bloqueo.png">BLOQUEO</a>
+        </div>
+      </article>
+
+      <article class="doc-card" data-cat="front">
+        <div class="doc-head cobalt"><span class="code">FE-03</span><span class="cat">INTERFAZ WEB</span></div>
+        <div class="doc-body">
+          <h2>Wireframes y Capturas Reales</h2>
+          <p>6 wireframes SVG/PNG en estilo XICODE y 7 capturas reales de la aplicación Next.js/Payload tomadas con Playwright en localhost:3000.</p>
+        </div>
+        <div class="doc-links">
+          <a class="link-chip cta" href="../Frontend/Web/prototipo/capturas/02-resumen.png">RESUMEN REAL</a>
+          <a class="link-chip" href="../Frontend/Web/prototipo/capturas/01-login.png">LOGIN REAL</a>
+          <a class="link-chip" href="../Frontend/Web/wireframes/02-resumen.png">WIREFRAME</a>
+        </div>
+      </article>
+
+      <article class="doc-card" data-cat="front">
+        <div class="doc-head"><span class="code">FE-04</span><span class="cat">TRAZABILIDAD IA</span></div>
+        <div class="doc-body">
+          <h2>Prompts y Constancia de Sketches</h2>
+          <p>Ficha del modelo de IA, compilación TODOS_LOS_PROMPTS.md, bitácora y constancia formal de omisión de sketches (Apartado 3.5).</p>
+        </div>
+        <div class="doc-links">
+          <a class="link-chip cta" href="../Frontend/Prompts/TODOS_LOS_PROMPTS.md">PROMPTS</a>
+          <a class="link-chip" href="../Frontend/Prompts/bitacora_prompts.md">BITÁCORA</a>
+          <a class="link-chip" href="./GUI/Practica_Sketches/readme.md">SKETCHES</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="team-box">
+      <h3>Célula de Desarrollo Xicode — UTXJ (6 Integrantes)</h3>
+      <div class="team-list">
+        <div class="tm"><img src="./Diagrama_Gantt/assets/perfiles/uriel.svg" alt="Uriel"/><strong>Uriel González</strong><span>Cloud / SM · @LeoGonz18</span></div>
+        <div class="tm"><img src="./Diagrama_Gantt/assets/perfiles/jorge.svg" alt="Jorge"/><strong>Jorge Olaf García</strong><span>ML Engineer · @JorgeGQ</span></div>
+        <div class="tm"><img src="./Diagrama_Gantt/assets/perfiles/yazmin.svg" alt="Yazmin"/><strong>Yazmin Esquivel</strong><span>Backend / PO · @yazmin0608</span></div>
+        <div class="tm"><img src="./Diagrama_Gantt/assets/perfiles/natalia.svg" alt="Natalia"/><strong>Ingrid Natalia M.</strong><span>UI Designer · @NataliaMtz123</span></div>
+        <div class="tm"><img src="./Diagrama_Gantt/assets/perfiles/yhostin.svg" alt="Yhostin"/><strong>Yhostin Ramírez</strong><span>Frontend · @YhosCore</span></div>
+        <div class="tm"><img src="./Diagrama_Gantt/assets/perfiles/cristopher.svg" alt="Cristopher"/><strong>Cristopher Escamilla</strong><span>Red Team · @CJEscamilla</span></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>XICODE · UNIVERSIDAD TECNOLÓGICA DE XICOTEPEC DE JUÁREZ (UTXJ)</span>
+      <span>MIDAS SIEM · IDENTIDAD NEO-BRUTALISTA TÉCNICA (#263EC5 / #EEF2F6 / #0B0D12 / #C8E636)</span>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        document.querySelectorAll('.doc-card').forEach(c => {
+          c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat);
+        });
+      });
+    });
+    const tbtn = document.getElementById('theme-toggle');
+    tbtn.addEventListener('click', () => {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+      tbtn.textContent = dark ? 'MODO OSCURO' : 'MODO CLARO';
+    });
+  </script>
+</body>
+</html>

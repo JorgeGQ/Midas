@@ -1,16 +1,24 @@
-<svg viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
-      <rect width="1200" height="720" fill="#f8fafc"/>
-      <rect x="32" y="32" width="740" height="656" rx="12" fill="#ffffff" stroke="#94a3b8"/>
-      <text x="52" y="66" fill="#0f172a" font-size="16" font-weight="700">Gestión de Bloqueos IP  [Pendientes | Activos | Historial]</text>
-      <rect x="52" y="90" width="700" height="110" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
-      <text x="72" y="118" fill="#0f172a" font-size="13" font-weight="700">Nueva propuesta: [IP / CIDR]  [Sistema]  [TTL min]  [Motivo]  [Proponer bloqueo]</text>
-      <rect x="52" y="220" width="700" height="90" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
-      <text x="72" y="252" fill="#0f172a" font-size="13" font-weight="700">Estado: propuesto · Botones ADMIN: [Aprobar] [Rechazar]</text>
-      <rect x="52" y="328" width="700" height="90" rx="8" fill="#ecfdf5" stroke="#10b981"/>
-      <text x="72" y="360" fill="#0f172a" font-size="13" font-weight="700">Estado: aplicado (nftables) · Botón ADMIN: [Revertir]</text>
-      <rect x="792" y="32" width="376" height="656" rx="12" fill="#ffffff" stroke="#94a3b8"/>
-      <text x="812" y="66" fill="#0f172a" font-size="16" font-weight="700">Allowlist (IPs Protegidas)</text>
-      <rect x="812" y="90" width="336" height="40" rx="6" fill="#f1f5f9"/>
-      <rect x="812" y="144" width="336" height="40" rx="6" fill="#f1f5f9"/>
-      <rect x="812" y="198" width="336" height="40" rx="6" fill="#f1f5f9"/>
+<svg viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg">
+      <rect width="1200" height="720" fill="#EEF2F6"/>
+      <rect x="32" y="32" width="744" height="656" fill="#0B0D12"/><rect x="28" y="28" width="744" height="656" fill="#FFFFFF" stroke="#0B0D12" stroke-width="2.5"/>
+      <rect x="28" y="28" width="744" height="44" fill="#263EC5"/>
+      <text x="48" y="55" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="900">BLOQUEOS NFTABLES // [PENDIENTES | ACTIVOS | HISTORIAL]</text>
+      <rect x="48" y="92" width="704" height="114" fill="#EEF2F6" stroke="#0B0D12" stroke-width="2"/>
+      <text x="66" y="122" fill="#0B0D12" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="800">NUEVA PROPUESTA: [IP/CIDR]  [SISTEMA]  [TTL 60M]  [MOTIVO]</text>
+      <rect x="66" y="144" width="220" height="40" fill="#C8E636" stroke="#0B0D12" stroke-width="2"/>
+      <text x="86" y="169" fill="#0B0D12" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="800">PROPONER BLOQUEO</text>
+      <rect x="48" y="228" width="704" height="96" fill="#FFFFFF" stroke="#0B0D12" stroke-width="2"/>
+      <text x="66" y="258" fill="#0B0D12" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="800">STATUS: PROPUESTO · SOLO ADMIN:</text>
+      <rect x="66" y="274" width="120" height="32" fill="#C8E636" stroke="#0B0D12" stroke-width="2"/><text x="90" y="294" fill="#0B0D12" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800">APROBAR</text>
+      <rect x="200" y="274" width="120" height="32" fill="#0B0D12"/><text x="220" y="294" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800">RECHAZAR</text>
+      <rect x="48" y="346" width="704" height="96" fill="#0B0D12"/>
+      <text x="66" y="378" fill="#C8E636" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="800">STATUS: APLICADO (INET MIDAS 80/443) · [REVERTIR ADMIN]</text>
+      <rect x="796" y="32" width="376" height="656" fill="#0B0D12"/><rect x="792" y="28" width="376" height="656" fill="#FFFFFF" stroke="#0B0D12" stroke-width="2.5"/>
+      <rect x="792" y="28" width="376" height="44" fill="#0B0D12"/>
+      <text x="812" y="55" fill="#C8E636" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="900">ALLOWLIST (IP-GUARD.TS)</text>
+      <rect x="812" y="92" width="336" height="46" fill="#EEF2F6" stroke="#0B0D12" stroke-width="2"/>
+      <rect x="812" y="152" width="336" height="46" fill="#EEF2F6" stroke="#0B0D12" stroke-width="2"/>
+      <rect x="812" y="212" width="336" height="46" fill="#EEF2F6" stroke="#0B0D12" stroke-width="2"/>
+      <rect x="812" y="282" width="336" height="44" fill="#C8E636" stroke="#0B0D12" stroke-width="2"/>
+      <text x="860" y="309" fill="#0B0D12" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">+ AÑADIR IP PROTEGIDA</text>
     </svg>

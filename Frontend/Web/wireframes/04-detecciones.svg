@@ -1,17 +1,22 @@
-<svg viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
-      <rect width="1200" height="720" fill="#f8fafc"/>
-      <rect x="32" y="32" width="1136" height="60" rx="10" fill="#ffffff" stroke="#94a3b8"/>
-      <text x="52" y="67" fill="#0f172a" font-size="16" font-weight="700">Incidentes Activos (Abierta / Reconocida)</text>
-      <rect x="950" y="44" width="196" height="36" rx="8" fill="#dc2626"/>
-      <text x="985" y="67" fill="#ffffff" font-size="13" font-weight="700">Cerrar todos (Sistema)</text>
-      <rect x="32" y="112" width="1136" height="140" rx="12" fill="#ffffff" stroke="#f87171" stroke-width="2"/>
-      <text x="52" y="144" fill="#0f172a" font-size="14" font-weight="700">[CRÍTICO · 0.94] IP 185.x.x.x · Reglas R01 + ML (z-score) · 42 eventos</text>
-      <rect x="52" y="164" width="760" height="24" rx="4" fill="#f1f5f9"/>
-      <rect x="52" y="200" width="130" height="34" rx="6" fill="#0284c7"/>
-      <rect x="196" y="200" width="130" height="34" rx="6" fill="#64748b"/>
-      <rect x="340" y="200" width="130" height="34" rx="6" fill="#0f172a"/>
-      <rect x="32" y="272" width="1136" height="140" rx="12" fill="#ffffff" stroke="#fbbf24" stroke-width="2"/>
-      <text x="52" y="304" fill="#0f172a" font-size="14" font-weight="700">[ALERTA · 0.76] IP 45.x.x.x · Escaneo 404 (R02) · 18 eventos</text>
-      <rect x="32" y="434" width="1136" height="240" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
-      <text x="52" y="468" fill="#475569" font-size="14" font-weight="700">Historial Cerrado / Falso Positivo (Colapsable)</text>
+<svg viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg">
+      <rect width="1200" height="720" fill="#EEF2F6"/>
+      <rect x="32" y="32" width="1136" height="66" fill="#0B0D12"/><rect x="28" y="28" width="1136" height="66" fill="#263EC5" stroke="#0B0D12" stroke-width="2"/>
+      <text x="48" y="68" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="20" font-weight="900">INCIDENTES ACTIVOS (ABIERTA / RECONOCIDA)</text>
+      <rect x="916" y="42" width="228" height="38" fill="#C8E636" stroke="#0B0D12" stroke-width="2"/>
+      <text x="936" y="66" fill="#0B0D12" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="800">CERRAR TODOS (SISTEMA)</text>
+      <rect x="32" y="120" width="1136" height="162" fill="#0B0D12"/><rect x="28" y="116" width="1136" height="162" fill="#FFFFFF" stroke="#0B0D12" stroke-width="2.5"/>
+      <rect x="28" y="116" width="1136" height="32" fill="#0B0D12"/>
+      <text x="44" y="137" fill="#C8E636" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="800">[CRÍTICO · 0.94] IP 185.x.x.x · R01 FUERZA BRUTA + ML Z-SCORE · 42 EVENTOS</text>
+      <rect x="48" y="168" width="840" height="24" fill="#EEF2F6" stroke="#0B0D12" stroke-width="1.5"/>
+      <rect x="48" y="214" width="150" height="40" fill="#C8E636" stroke="#0B0D12" stroke-width="2"/>
+      <text x="72" y="239" fill="#0B0D12" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">RECONOCER</text>
+      <rect x="214" y="214" width="166" height="40" fill="#263EC5" stroke="#0B0D12" stroke-width="2"/>
+      <text x="234" y="239" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">FALSO POSITIVO</text>
+      <rect x="396" y="214" width="190" height="40" fill="#0B0D12" stroke="#0B0D12" stroke-width="2"/>
+      <text x="414" y="239" fill="#C8E636" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">PROPONER BLOQUEO</text>
+      <rect x="32" y="304" width="1136" height="130" fill="#0B0D12"/><rect x="28" y="300" width="1136" height="130" fill="#FFFFFF" stroke="#0B0D12" stroke-width="2"/>
+      <text x="48" y="336" fill="#0B0D12" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="900">[ALERTA · 0.76] IP 45.x.x.x · ESCANEO 404 (R02) · 18 EVENTOS</text>
+      <rect x="48" y="356" width="700" height="22" fill="#EEF2F6" stroke="#0B0D12" stroke-width="1.5"/>
+      <rect x="32" y="458" width="1136" height="228" fill="#0B0D12"/><rect x="28" y="454" width="1136" height="228" fill="#0B0D12"/>
+      <text x="48" y="492" fill="#C8E636" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800">[ + ] HISTORIAL CERRADO / FALSO POSITIVO (COLAPSADO POR DEFECTO)</text>
     </svg>

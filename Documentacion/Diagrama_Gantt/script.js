@@ -5,23 +5,35 @@
   const teamStrip = document.getElementById('team-strip');
   const filterSelect = document.getElementById('filter-member');
   const memberMap = Object.fromEntries(plan.equipo.map(m => [m.id, m]));
+  let activeMember = 'all';
+
+  function renderTeam() {
+    teamStrip.innerHTML = '';
+    plan.equipo.forEach(m => {
+      const card = document.createElement('div');
+      card.className = 'member' + (activeMember === m.id ? ' active' : '');
+      card.innerHTML = `
+        <img src="${m.avatar}" alt="${m.nombre}" />
+        <div class="member-info">
+          <strong>${m.nombre.split(' ').slice(0, 2).join(' ')}</strong>
+          <span>${m.git ? '@' + m.git : m.rol.split('/')[0]}</span>
+        </div>
+      `;
+      card.addEventListener('click', () => {
+        activeMember = activeMember === m.id ? 'all' : m.id;
+        filterSelect.value = activeMember;
+        renderTeam();
+        renderTasks(activeMember);
+      });
+      teamStrip.appendChild(card);
+    });
+  }
 
   plan.equipo.forEach(m => {
     const opt = document.createElement('option');
     opt.value = m.id;
-    opt.textContent = m.nombre;
+    opt.textContent = m.nombre.toUpperCase();
     filterSelect.appendChild(opt);
-
-    const card = document.createElement('div');
-    card.className = 'member';
-    card.innerHTML = `
-      <div class="avatar" style="background:${m.color}">${m.iniciales}</div>
-      <div class="member-info">
-        <strong>${m.nombre.split(' ').slice(0, 2).join(' ')}</strong>
-        <span>${m.rol}</span>
-      </div>
-    `;
-    teamStrip.appendChild(card);
   });
 
   const rowsEl = document.getElementById('gantt-rows');
@@ -53,7 +65,8 @@
       const bar = document.createElement('div');
       bar.className = 'bar';
       bar.style.gridColumn = `${t.inicioSem} / ${t.finSem + 1}`;
-      bar.style.background = mainResp ? mainResp.color : '#38bdf8';
+      bar.style.background = mainResp ? mainResp.barBg : '#263EC5';
+      bar.style.color = mainResp ? mainResp.barFg : '#FFFFFF';
       bar.innerHTML = `<span>S${t.inicioSem}–S${t.finSem}</span><span>${respLabels}</span>`;
 
       track.appendChild(bar);
@@ -67,10 +80,23 @@
   plan.hitos.forEach(h => {
     const div = document.createElement('div');
     div.className = 'hito';
-    div.innerHTML = `<strong>${h.id} · Semana ${h.semana}</strong><span>${h.nombre}</span>`;
+    div.innerHTML = `<strong>${h.id} // SEMANA ${h.semana}</strong><span>${h.nombre}</span>`;
     milestonesEl.appendChild(div);
   });
 
-  filterSelect.addEventListener('change', e => renderTasks(e.target.value));
+  filterSelect.addEventListener('change', e => {
+    activeMember = e.target.value;
+    renderTeam();
+    renderTasks(activeMember);
+  });
+
+  const tbtn = document.getElementById('theme-toggle');
+  tbtn.addEventListener('click', () => {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+    tbtn.textContent = dark ? 'MODO OSCURO' : 'MODO CLARO';
+  });
+
+  renderTeam();
   renderTasks('all');
 })();

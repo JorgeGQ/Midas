@@ -1,26 +1,42 @@
-<svg viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
-      <rect width="1200" height="720" fill="#f8fafc"/>
-      <rect x="0" y="0" width="1200" height="64" fill="#ffffff" stroke="#cbd5e1"/>
-      <text x="32" y="38" fill="#0f172a" font-size="18" font-weight="700">MIDAS SIEM · Topbar (Selector Sistema · Tema · Cerrar sesión)</text>
-      <rect x="32" y="80" width="1136" height="44" rx="8" fill="#e2e8f0"/>
-      <text x="52" y="107" fill="#0f172a" font-size="13" font-weight="700">[Resumen]   Eventos   Detecciones   Bloqueos   Sistemas   Usuarios</text>
-      <rect x="32" y="144" width="270" height="110" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-      <text x="52" y="180" fill="#475569" font-size="12">Estado Global (Semáforo)</text>
-      <rect x="52" y="198" width="140" height="32" rx="16" fill="#dcfce7" stroke="#16a34a"/>
-      <rect x="320" y="144" width="270" height="110" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-      <text x="340" y="180" fill="#475569" font-size="12">Eventos Totales (24h)</text>
-      <rect x="608" y="144" width="270" height="110" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-      <text x="628" y="180" fill="#475569" font-size="12">Incidentes Activos</text>
-      <rect x="896" y="144" width="272" height="110" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-      <text x="916" y="180" fill="#475569" font-size="12">Bloqueos Aplicados (nftables)</text>
-      <rect x="32" y="274" width="740" height="260" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-      <text x="52" y="306" fill="#0f172a" font-size="14" font-weight="700">Serie Temporal de Tráfico por Minuto (minuteSeries)</text>
-      <polyline points="60,480 150,450 240,460 330,360 420,420 510,330 600,440 730,410" fill="none" stroke="#0284c7" stroke-width="3"/>
-      <rect x="792" y="274" width="376" height="260" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-      <text x="812" y="306" fill="#0f172a" font-size="14" font-weight="700">Top IPs y Vectores de Ataque</text>
-      <rect x="812" y="330" width="336" height="28" rx="6" fill="#f1f5f9"/>
-      <rect x="812" y="370" width="336" height="28" rx="6" fill="#f1f5f9"/>
-      <rect x="812" y="410" width="336" height="28" rx="6" fill="#f1f5f9"/>
-      <rect x="32" y="552" width="1136" height="136" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-      <text x="52" y="584" fill="#0f172a" font-size="14" font-weight="700">Últimas Detecciones / Actividad Reciente</text>
+<svg viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg">
+      <defs><pattern id="g2" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(11,13,18,0.06)" stroke-width="1"/></pattern></defs>
+      <rect width="1200" height="720" fill="#EEF2F6"/><rect width="1200" height="720" fill="url(#g2)"/>
+      <rect x="0" y="0" width="1200" height="60" fill="#263EC5" stroke="#0B0D12" stroke-width="2"/>
+      <text x="28" y="36" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="900">MIDAS SIEM // CONSOLA SOC</text>
+      <rect x="860" y="14" width="190" height="32" fill="#FFFFFF" stroke="#0B0D12" stroke-width="2"/>
+      <text x="872" y="34" fill="#0B0D12" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800">SISTEMA: ELCLUBDELATRIVIA</text>
+      <rect x="1064" y="14" width="110" height="32" fill="#C8E636" stroke="#0B0D12" stroke-width="2"/>
+      <text x="1080" y="34" fill="#0B0D12" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800">SALIR [X]</text>
+      <rect x="28" y="76" width="1144" height="44" fill="#0B0D12"/>
+      <rect x="34" y="82" width="130" height="32" fill="#C8E636"/>
+      <text x="58" y="102" fill="#0B0D12" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">RESUMEN</text>
+      <text x="194" y="102" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">EVENTOS   ·   DETECCIONES   ·   BLOQUEOS   ·   SISTEMAS   ·   USUARIOS</text>
+      <rect x="32" y="142" width="272" height="106" fill="#0B0D12"/><rect x="28" y="138" width="272" height="106" fill="#FFFFFF" stroke="#0B0D12" stroke-width="2"/>
+      <text x="44" y="164" fill="#263EC5" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800">ESTADO GLOBAL</text>
+      <rect x="44" y="182" width="150" height="36" fill="#C8E636" stroke="#0B0D12" stroke-width="2"/>
+      <text x="58" y="205" fill="#0B0D12" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="900">OPERATIVO</text>
+      <rect x="322" y="142" width="272" height="106" fill="#0B0D12"/><rect x="318" y="138" width="272" height="106" fill="#FFFFFF" stroke="#0B0D12" stroke-width="2"/>
+      <text x="334" y="164" fill="#263EC5" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800">EVENTOS INGESTADOS</text>
+      <text x="334" y="212" fill="#0B0D12" font-family="Space Grotesk, sans-serif" font-size="30" font-weight="900">12,480</text>
+      <rect x="612" y="142" width="272" height="106" fill="#0B0D12"/><rect x="608" y="138" width="272" height="106" fill="#FFFFFF" stroke="#0B0D12" stroke-width="2"/>
+      <text x="624" y="164" fill="#263EC5" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800">INCIDENTES ACTIVOS</text>
+      <text x="624" y="212" fill="#0B0D12" font-family="Space Grotesk, sans-serif" font-size="30" font-weight="900">03</text>
+      <rect x="902" y="142" width="270" height="106" fill="#0B0D12"/><rect x="898" y="138" width="270" height="106" fill="#0B0D12" stroke="#0B0D12" stroke-width="2"/>
+      <text x="914" y="164" fill="#C8E636" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800">BLOQUEOS NFTABLES</text>
+      <text x="914" y="212" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="30" font-weight="900">07</text>
+      <rect x="32" y="268" width="756" height="270" fill="#0B0D12"/><rect x="28" y="264" width="756" height="270" fill="#FFFFFF" stroke="#0B0D12" stroke-width="2"/>
+      <rect x="28" y="264" width="756" height="32" fill="#0B0D12"/>
+      <text x="42" y="285" fill="#C8E636" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">SERIE TEMPORAL POR MINUTO (MINUTESERIES · SSE LIVE)</text>
+      <polyline points="56,496 140,470 224,480 310,360 395,430 480,330 565,450 650,410 744,440" fill="none" stroke="#263EC5" stroke-width="4"/>
+      <rect x="808" y="268" width="364" height="270" fill="#0B0D12"/><rect x="804" y="264" width="364" height="270" fill="#FFFFFF" stroke="#0B0D12" stroke-width="2"/>
+      <rect x="804" y="264" width="364" height="32" fill="#263EC5"/>
+      <text x="818" y="285" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">TOP IPS &amp; VECTORES R01–R08</text>
+      <rect x="822" y="316" width="328" height="34" fill="#EEF2F6" stroke="#0B0D12" stroke-width="1.5"/>
+      <rect x="822" y="364" width="328" height="34" fill="#EEF2F6" stroke="#0B0D12" stroke-width="1.5"/>
+      <rect x="822" y="412" width="328" height="34" fill="#EEF2F6" stroke="#0B0D12" stroke-width="1.5"/>
+      <rect x="822" y="460" width="328" height="34" fill="#C8E636" stroke="#0B0D12" stroke-width="1.5"/>
+      <rect x="32" y="558" width="1140" height="132" fill="#0B0D12"/><rect x="28" y="554" width="1140" height="132" fill="#FFFFFF" stroke="#0B0D12" stroke-width="2"/>
+      <text x="44" y="584" fill="#0B0D12" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="900">ÚLTIMAS DETECCIONES ACTIVAS Y ESTADO ML-WORKER</text>
+      <rect x="44" y="602" width="1108" height="30" fill="#EEF2F6" stroke="#0B0D12" stroke-width="1.5"/>
+      <rect x="44" y="642" width="1108" height="30" fill="#EEF2F6" stroke="#0B0D12" stroke-width="1.5"/>
     </svg>

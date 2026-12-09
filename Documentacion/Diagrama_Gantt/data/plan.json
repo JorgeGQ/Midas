@@ -1,116 +1,116 @@
 {
-  "proyecto": "MIDAS SIEM — Monitor Inteligente de Defensa y Análisis de Sistemas",
-  "celula": "Xicode · Universidad Tecnológica de Xicotepec de Juárez (UTXJ)",
+  "proyecto": "MIDAS SIEM — MONITOR INTELIGENTE DE DEFENSA Y ANÁLISIS DE SISTEMAS",
+  "celula": "XICODE · UNIVERSIDAD TECNOLÓGICA DE XICOTEPEC DE JUÁREZ (UTXJ)",
   "periodo": {
     "inicio": "2026-09-21",
     "fin": "2026-12-15",
     "semanas": 12
   },
   "equipo": [
-    { "id": "uriel", "nombre": "Uriel Leonardo González Hernández", "rol": "Data & Cloud Engineer / Scrum Master", "git": "LeoGonz18", "iniciales": "UG", "color": "#38bdf8" },
-    { "id": "jorge", "nombre": "Jorge Olaf García Quiroga", "rol": "Machine Learning Engineer", "git": "JorgeGQ", "iniciales": "JG", "color": "#a78bfa" },
-    { "id": "yazmin", "nombre": "Yazmin Ariana Esquivel Márquez", "rol": "Backend & Integrations / Product Owner", "git": "yazmin0608", "iniciales": "YE", "color": "#34d399" },
-    { "id": "natalia", "nombre": "Ingrid Natalia Martínez Carrasco", "rol": "Frontend / UI Designer", "git": "", "iniciales": "IM", "color": "#f472b6" },
-    { "id": "yhostin", "nombre": "Yhostin Manuel Ramírez González", "rol": "Frontend Developer", "git": "YhosCore", "iniciales": "YR", "color": "#fbbf24" },
-    { "id": "cristopher", "nombre": "Cristopher Joseph Escamilla Vargas", "rol": "Cybersecurity Analyst / Red Team", "git": "CJEscamilla", "iniciales": "CE", "color": "#f87171" }
+    { "id": "uriel", "nombre": "Uriel Leonardo González Hernández", "rol": "Data & Cloud Engineer / Scrum Master", "git": "LeoGonz18", "iniciales": "UG", "avatar": "./assets/perfiles/uriel.svg", "barBg": "#263EC5", "barFg": "#FFFFFF" },
+    { "id": "jorge", "nombre": "Jorge Olaf García Quiroga", "rol": "Machine Learning Engineer", "git": "JorgeGQ", "iniciales": "JG", "avatar": "./assets/perfiles/jorge.svg", "barBg": "#0B0D12", "barFg": "#C8E636" },
+    { "id": "yazmin", "nombre": "Yazmin Ariana Esquivel Márquez", "rol": "Backend & Integrations / Product Owner", "git": "yazmin0608", "iniciales": "YE", "avatar": "./assets/perfiles/yazmin.svg", "barBg": "#C8E636", "barFg": "#0B0D12" },
+    { "id": "natalia", "nombre": "Ingrid Natalia Martínez Carrasco", "rol": "Frontend / UI Designer", "git": "NataliaMtz123", "iniciales": "IM", "avatar": "./assets/perfiles/natalia.svg", "barBg": "#263EC5", "barFg": "#FFFFFF" },
+    { "id": "yhostin", "nombre": "Yhostin Manuel Ramírez González", "rol": "Frontend Developer", "git": "YhosCore", "iniciales": "YR", "avatar": "./assets/perfiles/yhostin.svg", "barBg": "#0B0D12", "barFg": "#FFFFFF" },
+    { "id": "cristopher", "nombre": "Cristopher Joseph Escamilla Vargas", "rol": "Cybersecurity Analyst / Red Team", "git": "CJEscamilla", "iniciales": "CE", "avatar": "./assets/perfiles/cristopher.svg", "barBg": "#C8E636", "barFg": "#0B0D12" }
   ],
   "hitos": [
     { "id": "H1", "semana": 1, "nombre": "Constitución, alcance y stack Payload 3.93 + Supabase" },
-    { "id": "H2", "semana": 2, "nombre": "Base desacoplada de Figma, migración inicial y diseño UI" },
+    { "id": "H2", "semana": 2, "nombre": "Desacople de Figma, migración inicial y prototipo UI" },
     { "id": "H3", "semana": 9, "nombre": "Plataforma integrada: Ingesta + Reglas + ML + Bloqueos + Panel" },
-    { "id": "H4", "semana": 11, "nombre": "Auditoría Red Team, nftables (midas-blocker) y SSE en vivo" },
-    { "id": "H5", "semana": 12, "nombre": "QA Playwright, documentación y entrega final" }
+    { "id": "H4", "semana": 11, "nombre": "Auditoría Red Team, nftables (midas-blocker) y SSE" },
+    { "id": "H5", "semana": 12, "nombre": "QA Playwright, documentación técnica y cierre final" }
   ],
   "tareas": [
     {
       "id": "E1",
-      "etapa": "Etapa 1 · Base, desacople y VPS",
+      "etapa": "ETAPA 1 · BASE Y VPS",
       "nombre": "Desacople de Figma, Payload 3.93.0, Postgres UUID y Nginx/TLS",
       "responsables": ["yazmin", "uriel"],
       "inicioSem": 1,
       "finSem": 3,
-      "estado": "Completado",
-      "entregable": "Migración init_schema, login limpio, despliegue midas.xicode.site"
+      "estado": "COMPLETADO",
+      "entregable": "Migración init_schema, login limpio y despliegue en midas.xicode.site"
     },
     {
       "id": "E2",
-      "etapa": "Etapa 2 · Ingesta real Nginx",
-      "nombre": "Endpoint POST /ingest/v1/events, Vector y logs JSON con Cloudflare",
+      "etapa": "ETAPA 2 · INGESTA NGINX",
+      "nombre": "Endpoint POST /ingest/v1/events, Vector RO y logs JSON Cloudflare",
       "responsables": ["uriel", "yazmin"],
       "inicioSem": 3,
       "finSem": 5,
-      "estado": "Completado",
-      "entregable": "Migración etapa2_ingesta_telemetry, Vector RO, SQL por lotes"
+      "estado": "COMPLETADO",
+      "entregable": "Migración etapa2_ingesta_telemetry, Vector batch ≤1000, SQL parametrizado"
     },
     {
       "id": "E3",
-      "etapa": "Etapa 3 · Motor de reglas R01–R08",
-      "nombre": "Evaluador determinista (60s), allowlist e ip-guard.ts",
+      "etapa": "ETAPA 3 · MOTOR REGLAS",
+      "nombre": "Catálogo R01–R08 por ventana de 60s, Allowlist e ip-guard.ts",
       "responsables": ["yazmin", "cristopher"],
       "inicioSem": 4,
       "finSem": 6,
-      "estado": "Completado",
-      "entregable": "rules.ts, engine.ts, protección loopback/Cloudflare/VPS"
+      "estado": "COMPLETADO",
+      "entregable": "rules.ts, engine.ts, protección loopback, Cloudflare y VPS"
     },
     {
       "id": "E4",
-      "etapa": "Etapa 4 · Isolation Forest (ml-worker)",
-      "nombre": "Servicio FastAPI Python 3.12, 15 features, z-score y /train",
+      "etapa": "ETAPA 4 · ML-WORKER",
+      "nombre": "FastAPI Python 3.12, Isolation Forest (15 features), z-score y /train",
       "responsables": ["jorge"],
       "inicioSem": 4,
       "finSem": 7,
-      "estado": "Completado",
-      "entregable": "ml-worker/main.py, AUC 0.9642, F1 0.9372, reentreno semanal"
+      "estado": "COMPLETADO",
+      "entregable": "ml-worker/main.py, AUC 0.9642, F1 0.9372 y reentreno semanal"
     },
     {
       "id": "E5",
-      "etapa": "Etapa 5 · Alertas y flujo de bloqueo",
+      "etapa": "ETAPA 5 · ALERTAS Y BLOQUEOS",
       "nombre": "Nodemailer SMTP (dedup 15m), Slack, RBAC de bloqueos y rate limit",
       "responsables": ["yazmin", "uriel"],
       "inicioSem": 6,
       "finSem": 8,
-      "estado": "Completado",
+      "estado": "COMPLETADO",
       "entregable": "alerts.ts, Blocks.ts, auto-bloqueo R01/R05/R06"
     },
     {
       "id": "EF",
-      "etapa": "Etapa F · Frontend con datos reales",
+      "etapa": "ETAPA F · FRONTEND REAL",
       "nombre": "Modularización Dashboard, Eventos, Detecciones, Bloqueos y Allowlist",
       "responsables": ["natalia", "yhostin"],
       "inicioSem": 5,
       "finSem": 9,
-      "estado": "Completado",
-      "entregable": "Vistas en src/components/* conectadas a /soc-api/data"
+      "estado": "COMPLETADO",
+      "entregable": "src/components/* conectados a /soc-api/data sin datos simulados"
     },
     {
       "id": "I2",
-      "etapa": "Iteración 2 · Bloqueo real nftables",
+      "etapa": "ITERACIÓN 2 · NFTABLES",
       "nombre": "Servicio systemd midas-blocker (CAP_NET_ADMIN) y sets inet midas",
       "responsables": ["uriel", "cristopher"],
       "inicioSem": 8,
       "finSem": 10,
-      "estado": "Completado",
-      "entregable": "midas_blocker.py, puertos 80/443, protección SSH 22"
+      "estado": "COMPLETADO",
+      "entregable": "midas_blocker.py, filtrado puertos 80/443, SSH 22 intacto"
     },
     {
       "id": "I3",
-      "etapa": "Iteración 3 · SSE y escalado",
+      "etapa": "ITERACIÓN 3 · SSE Y ESCALADO",
       "nombre": "Canal Server-Sent Events (/soc-api/stream) y series por minuto",
-      "responsables": ["yazmin", "yhostin"],
+      "responsables": ["yhostin", "yazmin"],
       "inicioSem": 9,
       "finSem": 10,
-      "estado": "Completado",
-      "entregable": "soc-stream.ts (< 250 ms), minuteSeries, retención diaria"
+      "estado": "COMPLETADO",
+      "entregable": "soc-stream.ts (<250 ms), minuteSeries, retención diaria 30d/90d"
     },
     {
       "id": "E6",
-      "etapa": "Etapa 6 y Iteración 4 · QA, Red Team y cierre",
-      "nombre": "Pruebas unitarias/Playwright, auth.log SSH, Geo-IP y documentación",
+      "etapa": "ETAPA 6 / IT. 4 · QA Y CIERRE",
+      "nombre": "Tests unitarios/Playwright, auth.log SSH, Geo-IP y documentación",
       "responsables": ["cristopher", "jorge", "natalia", "yhostin", "uriel", "yazmin"],
       "inicioSem": 10,
       "finSem": 12,
-      "estado": "Completado",
-      "entregable": "soc.test.ts, ui.spec.ts, runbook, entregables Documentacion/ y Frontend/"
+      "estado": "COMPLETADO",
+      "entregable": "soc.test.ts, ui.spec.ts, runbook y entregables Documentacion/ y Frontend/"
     }
   ]
 }

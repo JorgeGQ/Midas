@@ -6,6 +6,7 @@ Cronograma interactivo de 12 semanas (**21 de septiembre al 15 de diciembre de 2
 
 ## Archivos incluidos
 
-- [index.html](./index.html), [styles.css](./styles.css), [script.js](./script.js) — Gantt interactivo con filtro por integrante
-- [data/plan.json](./data/plan.json) — Etapas, semanas, responsables, hitos H1–H5 y entregables
+- [index.html](./index.html), [styles.css](./styles.css), [script.js](./script.js) — Gantt interactivo en identidad XICODE con filtro por integrante y modo oscuro
+- [data/plan.json](./data/plan.json) — Etapas reales, semanas, responsables, hitos H1–H5 y entregables
+- [assets/perfiles/](./assets/perfiles/) — Avatares vectoriales SVG del equipo Xicode
 - [assets/Gantt.png](./assets/Gantt.png) — Exportación estática del cronograma

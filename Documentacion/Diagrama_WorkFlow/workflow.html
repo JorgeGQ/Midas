@@ -2,234 +2,331 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <title>Workflow Operativo — MIDAS SIEM</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WORKFLOW OPERATIVO — MIDAS SIEM · XICODE</title>
+  <link rel="stylesheet" href="../xicode-theme.css" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: #0b1220;
-      color: #e2e8f0;
-      padding: 32px;
-      display: flex;
-      justify-content: center;
-    }
-    .canvas {
-      width: 1280px;
-      background: #0f172a;
-      border: 1px solid #1e293b;
-      border-radius: 16px;
-      padding: 28px 32px;
-    }
-    .header {
+    body { padding: 28px; display: flex; justify-content: center; }
+    .shell { width: 1360px; max-width: 100%; }
+    .hero {
+      padding: 24px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #1e293b;
-      padding-bottom: 16px;
-      margin-bottom: 24px;
-    }
-    .brand { display: flex; align-items: center; gap: 14px; }
-    .brand img { width: 44px; height: 44px; object-fit: contain; }
-    .brand h1 { font-size: 21px; color: #f8fafc; }
-    .brand p { font-size: 12.5px; color: #94a3b8; margin-top: 3px; }
-    .pill {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: #1e293b;
-      color: #fbbf24;
-      border: 1px solid #78350f;
-    }
-    .pipeline {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 14px;
-      margin-bottom: 22px;
-      position: relative;
-    }
-    .step {
-      background: #111827;
-      border: 1px solid #1e293b;
-      border-radius: 12px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .step-num {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 6px;
-      width: fit-content;
-    }
-    .s1 .step-num { background: #1e3a8a; color: #93c5fd; }
-    .s2 .step-num { background: #064e3b; color: #6ee7b7; }
-    .s3 .step-num { background: #4c1d95; color: #ddd6fe; }
-    .s4 .step-num { background: #78350f; color: #fde68a; }
-    .s5 .step-num { background: #7f1d1d; color: #fecaca; }
-    .step h2 { font-size: 14.5px; color: #f8fafc; }
-    .step p { font-size: 11.5px; color: #94a3b8; line-height: 1.45; }
-    .step ul { list-style: none; display: flex; flex-direction: column; gap: 5px; margin-top: 4px; }
-    .step li { font-size: 11px; color: #cbd5e1; padding-left: 12px; position: relative; }
-    .step li::before { content: "›"; position: absolute; left: 0; color: #38bdf8; font-weight: 700; }
-
-    .decision-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 20px;
       margin-bottom: 20px;
     }
-    .panel {
-      background: #0b1324;
-      border: 1px solid #1e3a5f;
-      border-radius: 12px;
-      padding: 16px 18px;
+    .hero-left { display: flex; align-items: center; gap: 16px; }
+    .hero-logo { height: 44px; width: auto; }
+    .hero-bee { height: 42px; width: auto; border: 2px solid #0B0D12; background: #FFFFFF; padding: 3px; }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
     }
-    .panel h3 { font-size: 13.5px; color: #38bdf8; margin-bottom: 8px; }
-    .panel p, .panel li { font-size: 11.5px; color: #cbd5e1; line-height: 1.45; }
-    .panel ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
-    .panel li::before { content: "• "; color: #fbbf24; font-weight: 700; }
-
-    .rules-strip {
-      background: #111827;
-      border: 1px solid #1e293b;
-      border-radius: 12px;
-      padding: 14px 18px;
+    .hero p {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #D7E2FF;
+      margin-top: 5px;
+    }
+    .hero-right { display: flex; gap: 10px; align-items: center; }
+    .flow-frame {
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: var(--shadow-lg);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .flow-frame svg { width: 100%; height: auto; display: block; }
+    .wf-step { cursor: pointer; }
+    .wf-step:hover rect.card { fill: #C8E636 !important; }
+    .wf-step:hover text { fill: #0B0D12 !important; }
+    .detail-panel {
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .detail-panel img { width: 42px; height: 42px; flex-shrink: 0; }
+    .detail-panel h3 {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--cobalt);
+    }
+    [data-theme="dark"] .detail-panel h3 { color: #C8E636; }
+    .detail-panel p { font-size: 13px; color: var(--ink); margin-top: 2px; }
+    .rules-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      gap: 12px;
     }
-    .rule-item {
-      background: #0f172a;
-      border: 1px solid #1e293b;
-      border-radius: 8px;
-      padding: 8px 10px;
+    .rule-card {
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: 3px 3px 0px #0B0D12;
+      padding: 12px 14px;
     }
-    .rule-item strong { font-size: 11.5px; color: #fbbf24; display: block; }
-    .rule-item span { font-size: 10.5px; color: #94a3b8; }
-
+    .rule-card .rid {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: #0B0D12;
+      color: #C8E636;
+      padding: 2px 7px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    .rule-card.auto .rid { background: #263EC5; color: #FFFFFF; }
+    .rule-card h4 {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .rule-card p { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
     .footer {
       margin-top: 16px;
-      font-size: 11px;
-      color: #64748b;
       display: flex;
       justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <div class="canvas" id="workflow-root">
-    <div class="header">
-      <div class="brand">
-        <img src="./assets/logos/midas-bee-dark.png" alt="MIDAS" />
+  <div class="shell" id="workflow-root">
+    <header class="hero hero-cobalt">
+      <div class="hero-left">
+        <img class="hero-logo" src="./assets/logos/xicode-oscuro.svg" alt="XICODE" />
+        <img class="hero-bee" src="./assets/logos/midas-bee-light.png" alt="MIDAS" />
         <div>
           <h1>Workflow Operativo End-to-End — MIDAS SIEM</h1>
-          <p>Ingesta de Logs → Motor Híbrido (Reglas R01–R08 + Isolation Forest) → Alertas &amp; SSE → Aprobación SOC → Bloqueo nftables</p>
+          <p>INGESTA → DETECCIÓN HÍBRIDA (R01–R08 + ISOLATION FOREST) → ALERTA SMTP/SSE → DECISIÓN RBAC → NFTABLES</p>
         </div>
       </div>
-      <span class="pill">Latencia SSE &lt; 250 ms · Bloqueo &lt; 10 s</span>
+      <div class="hero-right">
+        <span class="nb-badge lime">SSE &lt; 250 MS</span>
+        <span class="nb-badge ink">BLOQUEO &lt; 10 S</span>
+        <button class="nb-btn" id="theme-toggle" type="button">MODO OSCURO</button>
+      </div>
+    </header>
+
+    <section class="flow-frame">
+      <svg viewBox="0 0 1300 520" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="wf-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(11,13,18,0.06)" stroke-width="1"/>
+          </pattern>
+          <marker id="w-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+            <polygon points="0,1 10,5 0,9" fill="#0B0D12"/>
+          </marker>
+          <marker id="w-cob" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+            <polygon points="0,1 10,5 0,9" fill="#263EC5"/>
+          </marker>
+        </defs>
+
+        <rect width="1300" height="520" fill="#EEF2F6"/>
+        <rect width="1300" height="520" fill="url(#wf-grid)"/>
+
+        <!-- ROW 1: PIPELINE PRINCIPAL -->
+        <!-- 1. NGINX + AUTH.LOG -->
+        <g class="wf-step" data-icon="./assets/icons/nginx.svg" data-title="01 // FUENTES DE LOGS" data-desc="Nginx genera /var/log/nginx/midas/access.json resolviendo CF-Connecting-IP; /var/log/auth.log aporta fallos SSH puerto 22.">
+          <rect x="24" y="34" width="210" height="122" fill="#0B0D12"/>
+          <rect class="card" x="20" y="30" width="210" height="122" fill="#FFFFFF" stroke="#0B0D12" stroke-width="2"/>
+          <rect x="20" y="30" width="210" height="24" fill="#263EC5"/>
+          <text x="30" y="46" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800">01 // CAPTURA HOST</text>
+          <image href="./assets/icons/nginx.svg" x="30" y="64" width="32" height="32"/>
+          <text x="70" y="78" fill="#0B0D12" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="800">NGINX + SSH</text>
+          <text x="70" y="94" fill="#3A4254" font-family="JetBrains Mono, monospace" font-size="9">ACCESS.JSON · AUTH.LOG</text>
+          <text x="30" y="120" fill="#0B0D12" font-family="JetBrains Mono, monospace" font-size="9.5">• IP REAL CLOUDFLARE</text>
+          <text x="30" y="136" fill="#263EC5" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">• LECTURA SOLO RO</text>
+        </g>
+
+        <!-- 2. VECTOR -->
+        <g class="wf-step" data-icon="./assets/icons/vector.svg" data-title="02 // INGESTA BATCH VECTOR" data-desc="Vector agrupa hasta 1,000 eventos, autentica con MIDAS_INGEST_TOKEN (timingSafeEqual) y sanitiza URIs en POST /ingest/v1/events.">
+          <rect x="274" y="34" width="214" height="122" fill="#0B0D12"/>
+          <rect class="card" x="270" y="30" width="214" height="122" fill="#FFFFFF" stroke="#0B0D12" stroke-width="2"/>
+          <rect x="270" y="30" width="214" height="24" fill="#0B0D12"/>
+          <text x="280" y="46" fill="#C8E636" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800">02 // INGESTA HTTP</text>
+          <image href="./assets/icons/vector.svg" x="280" y="64" width="32" height="32"/>
+          <text x="320" y="78" fill="#0B0D12" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="800">VECTOR → API</text>
+          <text x="320" y="94" fill="#263EC5" font-family="JetBrains Mono, monospace" font-size="9">/INGEST/V1/EVENTS</text>
+          <text x="280" y="120" fill="#0B0D12" font-family="JetBrains Mono, monospace" font-size="9.5">• SQL BATCH ≤ 1,000</text>
+          <text x="280" y="136" fill="#3A4254" font-family="JetBrains Mono, monospace" font-size="9.5">• UPDATE LASTSEEN</text>
+        </g>
+
+        <!-- 3. MOTOR HÍBRIDO: REGLAS + ML -->
+        <g class="wf-step" data-icon="./assets/icons/rules.svg" data-title="03A // MOTOR DETERMINISTA R01–R08" data-desc="Evalúa ventanas de 60s por IP + sistema, protege Allowlist/Cloudflare con ip-guard.ts y clasifica Geo-IP/RIR.">
+          <rect x="530" y="24" width="234" height="82" fill="#0B0D12"/>
+          <rect class="card" x="526" y="20" width="234" height="82" fill="#263EC5" stroke="#0B0D12" stroke-width="2"/>
+          <image href="./assets/icons/rules.svg" x="536" y="34" width="32" height="32"/>
+          <text x="576" y="48" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="800">REGLAS R01–R08</text>
+          <text x="576" y="64" fill="#C8E636" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">ENGINE.TS · VENTANA 60S</text>
+          <text x="536" y="88" fill="#EEF2F6" font-family="JetBrains Mono, monospace" font-size="9">DEDUP IP+SISTEMA · IP-GUARD.TS</text>
+        </g>
+
+        <g class="wf-step" data-icon="./assets/icons/ml.svg" data-title="03B // ML-WORKER ISOLATION FOREST" data-desc="Extrae 15 features por ventana de 60s, calcula mlScore con 200 árboles y explica top-3 desviaciones z-score en español.">
+          <rect x="530" y="124" width="234" height="82" fill="#0B0D12"/>
+          <rect class="card" x="526" y="120" width="234" height="82" fill="#0B0D12" stroke="#0B0D12" stroke-width="2"/>
+          <image href="./assets/icons/ml.svg" x="536" y="134" width="32" height="32"/>
+          <text x="576" y="148" fill="#C8E636" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="800">ISOLATION FOREST</text>
+          <text x="576" y="164" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="9.5">15 FEATURES · TOP-3 Z-SCORE</text>
+          <text x="536" y="188" fill="#A4B0C4" font-family="JetBrains Mono, monospace" font-size="9">AUC 0.9642 · REENTRENO SEMANAL</text>
+        </g>
+
+        <!-- DECISION DIAMOND 1: SCORE >= 0.65? -->
+        <polygon points="880,58 974,112 880,166 786,112" fill="#C8E636" stroke="#0B0D12" stroke-width="2.5"/>
+        <text x="880" y="106" text-anchor="middle" fill="#0B0D12" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800">FINAL_SCORE</text>
+        <text x="880" y="122" text-anchor="middle" fill="#0B0D12" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">≥ 0.65 ?</text>
+
+        <!-- NO -> LOG NORMAL -->
+        <rect x="1044" y="34" width="236" height="68" fill="#0B0D12"/>
+        <rect x="1040" y="30" width="236" height="68" fill="#FFFFFF" stroke="#0B0D12" stroke-width="2"/>
+        <text x="1054" y="54" fill="#0B0D12" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="800">LOG NORMAL (&lt; 0.65)</text>
+        <text x="1054" y="72" fill="#3A4254" font-family="JetBrains Mono, monospace" font-size="9.5">SIN BADGE DE ALERTA</text>
+        <text x="1054" y="88" fill="#263EC5" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">RETENCIÓN: 30 DÍAS</text>
+
+        <!-- YES -> ALERTA + DETECTIONS + SSE -->
+        <g class="wf-step" data-icon="./assets/icons/alert.svg" data-title="04 // ALERTA, DETECCIÓN Y SSE" data-desc="Registra en detections, dispara correo SMTP (dedup 15m) + Slack Webhook y empuja actualización SSE (<250ms) al panel SOC.">
+          <rect x="1044" y="138" width="236" height="114" fill="#0B0D12"/>
+          <rect class="card" x="1040" y="134" width="236" height="114" fill="#FFFFFF" stroke="#0B0D12" stroke-width="2"/>
+          <rect x="1040" y="134" width="236" height="24" fill="#263EC5"/>
+          <text x="1050" y="150" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800">04 // INCIDENTE &amp; ALERTA</text>
+          <image href="./assets/icons/alert.svg" x="1050" y="168" width="32" height="32"/>
+          <text x="1090" y="182" fill="#0B0D12" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="800">SMTP + SSE</text>
+          <text x="1090" y="198" fill="#3A4254" font-family="JetBrains Mono, monospace" font-size="9">DEDUP 15 MIN · SLACK</text>
+          <text x="1050" y="222" fill="#0B0D12" font-family="JetBrains Mono, monospace" font-size="9.5">• UPSERT EN DETECTIONS</text>
+          <text x="1050" y="238" fill="#263EC5" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">• RETENCIÓN: 90 DÍAS</text>
+        </g>
+
+        <!-- ROW 2: DECISIÓN DE CONTENCIÓN Y BLOQUEO -->
+        <!-- DECISION DIAMOND 2: R01 / R05 / R06? -->
+        <polygon points="880,292 984,352 880,412 776,352" fill="#263EC5" stroke="#0B0D12" stroke-width="2.5"/>
+        <text x="880" y="345" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800">ALTA CERTEZA</text>
+        <text x="880" y="362" text-anchor="middle" fill="#C8E636" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800">R01 / R05 / R06?</text>
+
+        <!-- AUTO-APROBADO -->
+        <rect x="478" y="286" width="248" height="74" fill="#0B0D12"/>
+        <rect x="474" y="282" width="248" height="74" fill="#C8E636" stroke="#0B0D12" stroke-width="2"/>
+        <text x="486" y="306" fill="#0B0D12" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="800">AUTO-BLOQUEO (AUTO=TRUE)</text>
+        <text x="486" y="324" fill="#0B0D12" font-family="JetBrains Mono, monospace" font-size="9.5">STATUS = 'APROBADO' · TTL 60 MIN</text>
+        <text x="486" y="342" fill="#0B0D12" font-family="JetBrains Mono, monospace" font-size="9">VALIDADO CON IP-GUARD.TS</text>
+
+        <!-- FLUJO MANUAL RBAC -->
+        <rect x="478" y="388" width="248" height="98" fill="#0B0D12"/>
+        <rect x="474" y="384" width="248" height="98" fill="#FFFFFF" stroke="#0B0D12" stroke-width="2"/>
+        <rect x="474" y="384" width="248" height="22" fill="#0B0D12"/>
+        <text x="484" y="399" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800">FLUJO HUMANO RBAC</text>
+        <text x="486" y="425" fill="#0B0D12" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="800">ANALISTA PROPONE → ADMIN APRUEBA</text>
+        <text x="486" y="444" fill="#3A4254" font-family="JetBrains Mono, monospace" font-size="9.5">• TRIAJE + SOC_ACTIONS</text>
+        <text x="486" y="462" fill="#263EC5" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">• RATE LIMIT 20/H · MÁX 50 ACTIVOS</text>
+
+        <!-- 5. MIDAS-BLOCKER -> NFTABLES -->
+        <g class="wf-step" data-icon="./assets/icons/nftables.svg" data-title="05 // CONTENCIÓN REAL EN NFTABLES" data-desc="midas-blocker lee bloqueos 'aprobado' cada 5s, revalida Allowlist/Cloudflare y aplica drop en inet midas (solo puertos 80 y 443; SSH 22 intacto).">
+          <rect x="24" y="302" width="390" height="174" fill="#0B0D12"/>
+          <rect class="card" x="20" y="298" width="390" height="174" fill="#0B0D12" stroke="#0B0D12" stroke-width="2"/>
+          <rect x="20" y="298" width="390" height="28" fill="#C8E636"/>
+          <text x="32" y="316" fill="#0B0D12" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800">05 // MIDAS-BLOCKER → NFTABLES (HOST)</text>
+          <image href="./assets/icons/nftables.svg" x="32" y="340" width="44" height="44"/>
+          <text x="88" y="358" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="800">BLOQUEO ATÓMICO INET MIDAS</text>
+          <text x="88" y="376" fill="#C8E636" font-family="JetBrains Mono, monospace" font-size="10">SETS: MIDAS_BLOCK_V4 / MIDAS_BLOCK_V6</text>
+          <text x="32" y="408" fill="#EEF2F6" font-family="JetBrains Mono, monospace" font-size="10">• CICLO 5S → MARCA 'APLICADO' EN &lt; 10 SEGUNDOS</text>
+          <text x="32" y="427" fill="#EEF2F6" font-family="JetBrains Mono, monospace" font-size="10">• FILTRA PUERTOS 80/443 — NUNCA PUERTO 22 (SSH)</text>
+          <text x="32" y="446" fill="#C8E636" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">• EXPIRACIÓN AUTOMÁTICA POR TTL O REVERSIÓN ADMIN</text>
+        </g>
+
+        <!-- CONNECTORS -->
+        <path d="M 230 91 L 268 91" stroke="#0B0D12" stroke-width="2.5" fill="none" marker-end="url(#w-ink)"/>
+        <!-- Vector -> Rules & ML -->
+        <path d="M 484 91 L 504 91 L 504 61 L 524 61" stroke="#0B0D12" stroke-width="2.5" fill="none" marker-end="url(#w-ink)"/>
+        <path d="M 504 91 L 504 161 L 524 161" stroke="#0B0D12" stroke-width="2.5" fill="none" marker-end="url(#w-ink)"/>
+        <!-- Rules & ML -> Diamond 1 -->
+        <path d="M 760 61 L 774 61 L 774 112 L 784 112" stroke="#0B0D12" stroke-width="2.5" fill="none" marker-end="url(#w-ink)"/>
+        <path d="M 760 161 L 774 161 L 774 112" stroke="#0B0D12" stroke-width="2.5" fill="none"/>
+        <!-- Diamond 1 -> NO (Log Normal) -->
+        <path d="M 974 112 L 1004 112 L 1004 64 L 1038 64" stroke="#0B0D12" stroke-width="2.5" fill="none" marker-end="url(#w-ink)"/>
+        <rect x="985" y="76" width="28" height="16" fill="#FFFFFF" stroke="#0B0D12" stroke-width="1.5"/>
+        <text x="991" y="88" fill="#0B0D12" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800">NO</text>
+        <!-- Diamond 1 -> SI (Alerta) -->
+        <path d="M 1004 112 L 1004 191 L 1038 191" stroke="#263EC5" stroke-width="2.5" fill="none" marker-end="url(#w-cob)"/>
+        <rect x="985" y="142" width="28" height="16" fill="#C8E636" stroke="#0B0D12" stroke-width="1.5"/>
+        <text x="992" y="154" fill="#0B0D12" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800">SÍ</text>
+
+        <!-- Alerta -> Diamond 2 -->
+        <path d="M 1158 248 L 1158 352 L 986 352" stroke="#263EC5" stroke-width="2.5" fill="none" marker-end="url(#w-cob)"/>
+        <!-- Diamond 2 -> SÍ (Auto) -->
+        <path d="M 776 352 L 750 352 L 750 319 L 724 319" stroke="#0B0D12" stroke-width="2.5" fill="none" marker-end="url(#w-ink)"/>
+        <rect x="735" y="300" width="28" height="16" fill="#C8E636" stroke="#0B0D12" stroke-width="1.5"/>
+        <text x="742" y="312" fill="#0B0D12" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800">SÍ</text>
+        <!-- Diamond 2 -> NO (Manual RBAC) -->
+        <path d="M 750 352 L 750 433 L 724 433" stroke="#0B0D12" stroke-width="2.5" fill="none" marker-end="url(#w-ink)"/>
+        <rect x="735" y="388" width="28" height="16" fill="#FFFFFF" stroke="#0B0D12" stroke-width="1.5"/>
+        <text x="741" y="400" fill="#0B0D12" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800">NO</text>
+
+        <!-- Auto & Manual -> nftables -->
+        <path d="M 474 319 L 444 319 L 444 385 L 412 385" stroke="#0B0D12" stroke-width="2.5" fill="none" marker-end="url(#w-ink)"/>
+        <path d="M 474 433 L 444 433 L 444 385" stroke="#0B0D12" stroke-width="2.5" fill="none"/>
+
+        <!-- Feedback loop: nftables -> Nginx drop -->
+        <path d="M 125 298 L 125 154" stroke="#263EC5" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#w-cob)"/>
+        <rect x="52" y="216" width="146" height="20" fill="#263EC5" stroke="#0B0D12" stroke-width="1.5"/>
+        <text x="60" y="230" fill="#C8E636" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800">DROP TRÁFICO 80 / 443</text>
+      </svg>
+    </section>
+
+    <div class="detail-panel">
+      <img id="detail-icon" src="./assets/icons/rules.svg" alt="Icono" />
+      <div>
+        <h3 id="detail-title">INSPECTOR DE ETAPA — HAZ CLIC EN CUALQUIER NODO DEL FLUJO</h3>
+        <p id="detail-desc">Flujo verificado sobre la implementación real de MIDAS SIEM: separación estricta entre el plano web (Next.js/Payload) y el plano de firewall del kernel (midas-blocker + nftables).</p>
+      </div>
     </div>
 
-    <div class="pipeline">
-      <div class="step s1">
-        <span class="step-num">1. Ingesta</span>
-        <h2>Nginx + auth.log → Vector</h2>
-        <p>Captura de tráfico HTTP/HTTPS y SSH del VPS en tiempo real.</p>
-        <ul>
-          <li><code>access.json</code> (IP real Cloudflare)</li>
-          <li><code>/var/log/auth.log</code> (SSH puerto 22)</li>
-          <li>Lotes ≤ 1,000 eventos vía <code>POST /ingest/v1/events</code></li>
-          <li>Sanitización y truncado anti-inyección</li>
-        </ul>
-      </div>
+    <section class="rules-grid">
+      <div class="rule-card auto"><span class="rid">R01 · AUTO-BLOQUEO</span><h4>Fuerza bruta Auth/SSH</h4><p>Intentos repetidos HTTP 401/403 o fallos en /var/log/auth.log.</p></div>
+      <div class="rule-card"><span class="rid">R02 · REVISIÓN</span><h4>Escaneo masivo 404</h4><p>Enumeración de rutas inexistentes por IP en ventana de 60 s.</p></div>
+      <div class="rule-card"><span class="rid">R03 · REVISIÓN</span><h4>Rutas sensibles</h4><p>Sondeo de /.env, /.git, /wp-admin o archivos de respaldo.</p></div>
+      <div class="rule-card"><span class="rid">R04 · REVISIÓN</span><h4>Saturación HTTP / DoS</h4><p>Ráfaga de peticiones por minuto superior al umbral calibrado.</p></div>
+      <div class="rule-card auto"><span class="rid">R05 · AUTO-BLOQUEO</span><h4>Inyección SQL / XSS</h4><p>Firmas de ataque en URI o parámetros de consulta.</p></div>
+      <div class="rule-card auto"><span class="rid">R06 · AUTO-BLOQUEO</span><h4>Path Traversal / RCE</h4><p>Secuencias ../ o intentos de ejecución remota de comandos.</p></div>
+      <div class="rule-card"><span class="rid">R07 · REVISIÓN</span><h4>User-Agent ofensivo</h4><p>Herramientas automatizadas (sqlmap, nikto, nuclei, gobuster).</p></div>
+      <div class="rule-card"><span class="rid">R08 · REVISIÓN</span><h4>Errores 5xx sostenidos</h4><p>Degradación del servicio o explotación de fallos internos.</p></div>
+    </section>
 
-      <div class="step s2">
-        <span class="step-num">2. Reglas (60s)</span>
-        <h2>Motor Determinista</h2>
-        <p>Evaluación por ventana de 60 s con deduplicación <code>IP + sistema</code>.</p>
-        <ul>
-          <li>Reglas <code>R01–R08</code> (<code>rules.ts</code>)</li>
-          <li>Verificación en <code>ip-guard.ts</code> (Allowlist / CF / VPS)</li>
-          <li>Clasificación Geo-IP / RIR (<code>geo.ts</code>)</li>
-          <li>Persistencia en <code>detections</code></li>
-        </ul>
-      </div>
-
-      <div class="step s3">
-        <span class="step-num">3. IA (ML)</span>
-        <h2>Isolation Forest</h2>
-        <p><code>ml-worker</code> extrae 15 features por ventana de 60 s.</p>
-        <ul>
-          <li><code>n_estimators=200</code>, <code>random_state=42</code></li>
-          <li>Cálculo de <code>mlScore</code> y <code>finalScore</code></li>
-          <li>Explicación automática en español (top-3 <em>z-score</em>)</li>
-          <li>Reentreno semanal (<code>AUC ≥ 0.85</code>)</li>
-        </ul>
-      </div>
-
-      <div class="step s4">
-        <span class="step-num">4. Alerta &amp; Triaje</span>
-        <h2>Correo, Slack y Panel</h2>
-        <p>Notificación inmediata y actualización en vivo por SSE.</p>
-        <ul>
-          <li>Nodemailer SMTP (dedup 15 min) + Slack</li>
-          <li>Push SSE <code>GET /soc-api/stream</code></li>
-          <li>Triaje SOC: <code>abierta → reconocida / falso_positivo / cerrada</code></li>
-          <li>Bitácora inmutable <code>soc-actions</code></li>
-        </ul>
-      </div>
-
-      <div class="step s5">
-        <span class="step-num">5. Contención</span>
-        <h2>Bloqueo con Aprobación</h2>
-        <p>Separación estricta entre web y firewall del kernel.</p>
-        <ul>
-          <li>Alta certeza (<code>R01, R05, R06</code>): auto-aprobado (TTL 60m)</li>
-          <li>Manual: <code>ANALISTA_SOC</code> propone → <code>ADMIN</code> aprueba</li>
-          <li><code>midas-blocker</code> aplica en <code>nftables</code> (80/443)</li>
-          <li>Reversión o expiración automática por TTL</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="decision-grid">
-      <div class="panel">
-        <h3>Umbrales de Severidad y Semáforo SOC</h3>
-        <ul>
-          <li><strong>Normal / LOG (&lt; 0.65):</strong> Tráfico habitual sin badge de alerta; retención 30 días.</li>
-          <li><strong>Alerta (0.65 – 0.84):</strong> Anomalía moderada o regla preventiva; revisión en bandeja de incidentes.</li>
-          <li><strong>Crítico (≥ 0.85):</strong> Amenaza confirmada; dispara correo/Slack, SSE y propuesta de bloqueo.</li>
-        </ul>
-      </div>
-      <div class="panel">
-        <h3>Salvaguardas de Bloqueo (Anti-Lockout)</h3>
-        <ul>
-          <li><strong>Puerto 22 (SSH) nunca bloqueado:</strong> <code>nftables</code> filtra solo HTTP/HTTPS (80, 443).</li>
-          <li><strong>Doble validación:</strong> Web (<code>ip-guard.ts</code>) + Host (<code>midas_blocker.py</code>) protegen Allowlist, Cloudflare y VPS.</li>
-          <li><strong>Rate Limits:</strong> Máx. 50 bloqueos activos y 20 propuestas/hora; kill switch <code>MIDAS_BLOCKER_ENABLED</code>.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="rules-strip">
-      <div class="rule-item"><strong>R01 · Fuerza bruta Auth/SSH</strong><span>Múltiples 401/403 o fallos SSH (auto-bloqueo)</span></div>
-      <div class="rule-item"><strong>R02 · Escaneo 404</strong><span>Enumeración masiva de rutas inexistentes</span></div>
-      <div class="rule-item"><strong>R03 · Rutas sensibles</strong><span>Acceso a <code>/.env</code>, <code>/wp-admin</code>, <code>/.git</code></span></div>
-      <div class="rule-item"><strong>R04 · Saturación / DoS</strong><span>Ráfaga anómala de peticiones por minuto</span></div>
-      <div class="rule-item"><strong>R05 · Inyección SQL/XSS</strong><span>Patrones maliciosos en URI/query (auto-bloqueo)</span></div>
-      <div class="rule-item"><strong>R06 · Path Traversal / RCE</strong><span>Intentos <code>../</code> o ejecución remota (auto-bloqueo)</span></div>
-      <div class="rule-item"><strong>R07 · User-Agent escáner</strong><span>Herramientas ofensivas (sqlmap, nikto, nuclei)</span></div>
-      <div class="rule-item"><strong>R08 · Errores 5xx sostenidos</strong><span>Degradación o explotación de fallos de servidor</span></div>
-    </div>
-
-    <div class="footer">
-      <span>MIDAS SIEM · Flujo operativo verificado en src/detection/rules.ts, engine.ts, src/lib/alerts.ts y deploy/blocker/midas_blocker.py</span>
-      <span>Célula Xicode · UTXJ</span>
-    </div>
+    <footer class="footer">
+      <span>XICODE · MIDAS SIEM · WORKFLOW OPERATIVO</span>
+      <span>ARCHIVOS: ASSETS/LOGOS/ · ASSETS/ICONS/ · CAPTURAS/</span>
+    </footer>
   </div>
+
+  <script>
+    document.querySelectorAll('.wf-step').forEach(el => {
+      el.addEventListener('click', () => {
+        document.getElementById('detail-icon').src = el.dataset.icon;
+        document.getElementById('detail-title').textContent = el.dataset.title;
+        document.getElementById('detail-desc').textContent = el.dataset.desc;
+      });
+    });
+    const tbtn = document.getElementById('theme-toggle');
+    tbtn.addEventListener('click', () => {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+      tbtn.textContent = dark ? 'MODO OSCURO' : 'MODO CLARO';
+    });
+  </script>
 </body>
 </html>

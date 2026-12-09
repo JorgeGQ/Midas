@@ -1,17 +1,21 @@
-<svg viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
-      <rect width="1200" height="720" fill="#f8fafc"/>
-      <rect x="32" y="32" width="556" height="656" rx="12" fill="#ffffff" stroke="#94a3b8"/>
-      <text x="52" y="66" fill="#0f172a" font-size="16" font-weight="700">Sistemas Monitoreados</text>
-      <rect x="52" y="90" width="516" height="120" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
-      <text x="72" y="122" fill="#0f172a" font-size="13" font-weight="700">elclubdelatrivia.xicode.site · Status: online · Umbral: 0.85</text>
-      <rect x="52" y="226" width="516" height="120" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
-      <text x="72" y="258" fill="#0f172a" font-size="13" font-weight="700">xicode.site (VPS Default) · Status: online · Umbral: 0.85</text>
-      <rect x="612" y="32" width="556" height="656" rx="12" fill="#ffffff" stroke="#94a3b8"/>
-      <text x="632" y="66" fill="#0f172a" font-size="16" font-weight="700">Operadores SOC (RBAC) y Alertas</text>
-      <rect x="632" y="90" width="516" height="72" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
-      <text x="652" y="122" fill="#0f172a" font-size="13" font-weight="700">ADMIN · Correo [ON] · Slack [ON] · Último acceso UTC</text>
-      <rect x="632" y="178" width="516" height="72" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
-      <text x="652" y="210" fill="#0f172a" font-size="13" font-weight="700">ANALISTA_SOC · Correo [ON] · Slack [OFF]</text>
-      <rect x="632" y="266" width="516" height="72" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
-      <text x="652" y="298" fill="#0f172a" font-size="13" font-weight="700">AUDITOR · Solo lectura</text>
+<svg viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg">
+      <rect width="1200" height="720" fill="#EEF2F6"/>
+      <rect x="32" y="32" width="556" height="656" fill="#0B0D12"/><rect x="28" y="28" width="556" height="656" fill="#FFFFFF" stroke="#0B0D12" stroke-width="2.5"/>
+      <rect x="28" y="28" width="556" height="44" fill="#263EC5"/>
+      <text x="48" y="55" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="900">SISTEMAS MONITOREADOS</text>
+      <rect x="48" y="92" width="516" height="128" fill="#EEF2F6" stroke="#0B0D12" stroke-width="2"/>
+      <text x="66" y="124" fill="#0B0D12" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="900">ELCLUBDELATRIVIA.XICODE.SITE</text>
+      <text x="66" y="148" fill="#263EC5" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">STATUS: ONLINE · UMBRAL: 0.85 · 127.0.0.1:3001</text>
+      <rect x="48" y="240" width="516" height="128" fill="#EEF2F6" stroke="#0B0D12" stroke-width="2"/>
+      <text x="66" y="272" fill="#0B0D12" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="900">XICODE.SITE (VPS DEFAULT)</text>
+      <text x="66" y="296" fill="#263EC5" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">STATUS: ONLINE · UMBRAL: 0.85 · VHOST RAÍZ</text>
+      <rect x="616" y="32" width="556" height="656" fill="#0B0D12"/><rect x="612" y="28" width="556" height="656" fill="#FFFFFF" stroke="#0B0D12" stroke-width="2.5"/>
+      <rect x="612" y="28" width="556" height="44" fill="#0B0D12"/>
+      <text x="632" y="55" fill="#C8E636" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="900">OPERADORES SOC (RBAC)</text>
+      <rect x="632" y="92" width="516" height="82" fill="#C8E636" stroke="#0B0D12" stroke-width="2"/>
+      <text x="650" y="126" fill="#0B0D12" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800">ADMIN · SMTP [ON] · SLACK [ON] · ACCESO UTC</text>
+      <rect x="632" y="192" width="516" height="82" fill="#EEF2F6" stroke="#0B0D12" stroke-width="2"/>
+      <text x="650" y="226" fill="#0B0D12" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800">ANALISTA_SOC · SMTP [ON] · SLACK [OFF]</text>
+      <rect x="632" y="292" width="516" height="82" fill="#EEF2F6" stroke="#0B0D12" stroke-width="2"/>
+      <text x="650" y="326" fill="#0B0D12" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800">AUDITOR · SOLO LECTURA (HTTP 403 MUTACIONES)</text>
     </svg>

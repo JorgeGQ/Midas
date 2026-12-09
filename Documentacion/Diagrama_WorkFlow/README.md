@@ -12,5 +12,7 @@
 
 ## Archivos y recursos
 
-- [workflow.html](./workflow.html) — Diagrama visual del flujo operativo
-- [assets/logos/](./assets/logos/) — Recursos de marca de MIDAS
+- [workflow.html](./workflow.html) — Diagrama interactivo con inspector de nodos y modo claro/oscuro
+- [capturas/workflow-claro.png](./capturas/workflow-claro.png) y [capturas/workflow-oscuro.png](./capturas/workflow-oscuro.png) — Capturas del diagrama en ambos temas
+- [assets/logos/](./assets/logos/) — Logotipos oficiales de XICODE y MIDAS
+- [assets/icons/](./assets/icons/) — 6 íconos vectoriales SVG del flujo operativo

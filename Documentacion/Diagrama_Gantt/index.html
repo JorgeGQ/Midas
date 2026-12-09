@@ -3,28 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Diagrama de Gantt — MIDAS SIEM</title>
+  <title>DIAGRAMA DE GANTT — MIDAS SIEM · XICODE</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <div class="container" id="gantt-root">
-    <div class="header">
-      <div>
-        <h1>Cronograma Maestro (Gantt 12 Semanas) — MIDAS SIEM</h1>
-        <p>Célula Xicode (UTXJ) · Del 21 de septiembre al 15 de diciembre de 2026 · Etapas 1–6 e Iteraciones 2–4</p>
+    <header class="hero hero-cobalt">
+      <div class="hero-left">
+        <img class="hero-logo" src="../../xicode-logos/oscuro/xicode.svg" alt="XICODE" />
+        <div class="hero-divider"></div>
+        <div>
+          <h1>Cronograma Maestro (Gantt 12 Semanas) — MIDAS SIEM</h1>
+          <p>21 SEP – 15 DIC 2026 · CÉLULA XICODE (UTXJ) · ETAPAS 1–6 E ITERACIONES 2–4 REALES</p>
+        </div>
       </div>
       <div class="controls">
         <select id="filter-member" aria-label="Filtrar por integrante">
-          <option value="all">Todos los integrantes (6)</option>
+          <option value="all">TODOS LOS INTEGRANTES (6)</option>
         </select>
+        <button class="nb-btn" id="theme-toggle" type="button">MODO OSCURO</button>
       </div>
-    </div>
+    </header>
 
     <div class="team-strip" id="team-strip"></div>
 
     <div class="gantt-wrap">
       <div class="gantt-head">
-        <div>Etapa / Paquete de Trabajo Real</div>
+        <div>ETAPA // PAQUETE DE TRABAJO REAL</div>
         <div>S1</div><div>S2</div><div>S3</div><div>S4</div>
         <div>S5</div><div>S6</div><div>S7</div><div>S8</div>
         <div>S9</div><div>S10</div><div>S11</div><div>S12</div>
@@ -34,10 +39,10 @@
 
     <div class="milestones" id="milestones"></div>
 
-    <div class="footer">
-      <span>MIDAS SIEM · Alineado 100 % a Backend/backend/docs/plan.md y CHANGELOG.md</span>
-      <span>Fuente de datos: data/plan.json</span>
-    </div>
+    <footer class="footer">
+      <span>XICODE · MIDAS SIEM · ALINEADO 100 % A BACKEND/BACKEND/DOCS/PLAN.MD Y CHANGELOG.MD</span>
+      <span>FUENTE: DATA/PLAN.JSON · ASSETS/PERFILES/</span>
+    </footer>
   </div>
   <script src="./script.js"></script>
 </body>
