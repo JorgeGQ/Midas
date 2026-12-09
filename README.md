@@ -447,19 +447,19 @@ El control de acceso vive en [`Backend/backend/src/access/soc.ts`](./Backend/bac
 
 ### 🧭 Diagrama General de Pantallas
 
-<!-- TODO (@NataliaMtz123 / @YhosCore): Insertar imagen de vista previa y enlace interactivo al mapa general de pantallas -->
+El visor reúne las pantallas principales y sus subpantallas por etapa y secuencia, y permite abrir las capturas para recorrerlas.
 
-> _[Espacio reservado: insertar diagrama general de navegación/pantallas e imagen de vista previa en `Frontend/img/`.]_
+![Diagrama general de pantallas de MIDAS SIEM](./Frontend/Web/Diagrama_general_pantallas.png)
 
-📂 [Ver carpeta de Frontend](./Frontend/)
+🚀 [Abrir el visor interactivo](./Frontend/Web/index.html) · 📂 [Ver carpeta de Frontend](./Frontend/Web/)
 
 <a id="sketches"></a>
 
 ### ✏️ Sketches de la aplicación
 
-<!-- TODO (@NataliaMtz123 / @YhosCore): Agregar imágenes de sketches o mantener la constancia formal de omisión documentada en Frontend/Web/sketches/README.md -->
+Los sketches muestran la organización inicial de las pantallas antes de definir el diseño visual final.
 
-> _[Espacio reservado: agregar bocetos iniciales o referenciar la constancia formal de omisión de sketches (Apartado 3.5).]_
+![Sketches de la aplicación MIDAS SIEM](./Frontend/Web/sketches_aplicacion.png)
 
 📂 [Ver carpeta de Sketches](./Frontend/Web/sketches/) · 📂 [Ver Práctica de Sketches (GUI)](./Documentacion/GUI/Practica_Sketches/)
 
@@ -467,9 +467,9 @@ El control de acceso vive en [`Backend/backend/src/access/soc.ts`](./Backend/bac
 
 ### 📐 Wireframes de la aplicación
 
-<!-- TODO (@NataliaMtz123 / @YhosCore): Insertar vista previa y descripción de wireframes finales -->
+Los wireframes resumen la jerarquía visual y la distribución de controles e información en las pantallas.
 
-> _[Espacio reservado: agregar vistas previas y explicación de jerarquía visual / navegación de los wireframes.]_
+![Wireframes de la aplicación MIDAS SIEM](./Frontend/Web/wireframes_de_la_aplicacion.png)
 
 📂 [Ver carpeta de Wireframes](./Frontend/Web/wireframes/)
 
@@ -479,12 +479,13 @@ El control de acceso vive en [`Backend/backend/src/access/soc.ts`](./Backend/bac
 
 El prototipo interactivo visual de **MIDAS SIEM** está publicado en Figma Site y sirve como referencia de diseño para los estados operativos del semáforo, telemetría y gestión de incidentes.
 
-<!-- TODO (@NataliaMtz123 / @YhosCore): Insertar aquí la captura de vista previa del prototipo en Figma -->
-> _[Espacio reservado: insertar captura de previsualización de Figma en `Frontend/Web/prototipo/capturas/`.]_
+La captura muestra la vista general de los mockups. El visor permite explorarlos junto con los sketches y wireframes.
 
-🎨 **[Abrir Prototipo Interactivo en Figma](https://vector-ease-59978987.figma.site)**
+![Vista general de los mockups de MIDAS SIEM](./Frontend/Web/figma/mockups.png)
 
-📂 [Ver carpeta de Prototipo](./Frontend/Web/prototipo/)
+🎨 **[Abrir Prototipo Interactivo en Figma](https://www.figma.com/design/58NBYHmLxKM0kkT2zOEwaH/MIDAS-Xicode?node-id=2-4&t=2SEZnq5XU2xZ62oR-1)**
+
+📂 [Ver capturas de mockups y prototipos](./Frontend/Web/mokups_prototipos/) · [Ver recursos visuales de esta sección](./Frontend/Web/figma/)
 
 [Volver al índice](#indice)
 

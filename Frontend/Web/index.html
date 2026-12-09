@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f8">
+  <title>MIDAS · Recorrido de pantallas</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f6f8;
+      --surface: #fff;
+      --ink: #17202f;
+      --navy: #183e5b;
+      --red: #e11d48;
+      --muted: #7a818e;
+      --line: #cfd5de;
+      --green: #26b77b;
+      --shadow: 3px 4px 0 #171d27;
+      font-family: "DM Sans", "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    .topbar { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px clamp(18px, 4vw, 56px); background: var(--surface); border-bottom: 2px solid #171d27; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border: 2px solid #171d27; border-radius: 12px; background: var(--navy); color: #fff; box-shadow: 2px 2px 0 #171d27; font-size: 20px; }
+    .brand-name { font: 700 21px/1 "Space Grotesk", "Segoe UI", sans-serif; letter-spacing: -.6px; }
+    .brand-name span { display: block; margin-top: 5px; font: 700 9px/1 "DM Sans", "Segoe UI", sans-serif; letter-spacing: 2px; }
+    .top-note { color: var(--muted); font-size: 12px; }
+    main { width: min(1440px, 100%); margin: 0 auto; padding: 30px clamp(18px, 4vw, 56px) 56px; }
+    h1, h2, h3 { font-family: "Space Grotesk", "Segoe UI", sans-serif; }
+    .intro { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin: 8px 0 24px; }
+    .eyebrow { color: var(--navy); font-size: 10px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+    h1 { margin: 7px 0 5px; font-size: clamp(26px, 3vw, 36px); letter-spacing: -1px; }
+    .intro p { margin: 0; color: var(--muted); font-size: 14px; }
+    .count { flex: none; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--navy); font-size: 12px; font-weight: 700; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 22px 0 18px; }
+    .stages, .filters { display: flex; gap: 9px; flex-wrap: wrap; }
+    .pill { min-height: 38px; padding: 8px 15px; border: 1.5px solid #171d27; border-radius: 999px; background: var(--surface); box-shadow: 2px 3px 0 #171d27; font-size: 12px; font-weight: 700; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+    .pill:hover { transform: translate(-1px,-1px); box-shadow: 3px 4px 0 #171d27; }
+    .pill:active { transform: translate(2px,2px); box-shadow: none; }
+    .pill[aria-pressed="true"] { color: #fff; background: var(--navy); }
+    .pill[disabled] { color: #9ca3ad; border-color: #d7dbe1; box-shadow: none; cursor: default; }
+    .filters .pill { min-height: 32px; padding: 6px 12px; font-size: 11px; }
+    .search { width: min(250px, 100%); min-height: 38px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); outline: none; font-size: 12px; }
+    .search:focus { border-color: var(--navy); box-shadow: 0 0 0 3px #183e5b20; }
+    .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 24px 0 12px; }
+    .section-heading h2 { margin: 0; font-size: 17px; }
+    .section-heading span { color: var(--muted); font-size: 11px; }
+    .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+    .screen-card { min-width: 0; overflow: hidden; border: 1.5px solid #171d27; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); cursor: pointer; transition: transform .16s, box-shadow .16s; }
+    .screen-card:hover { transform: translate(-2px,-2px); box-shadow: 5px 6px 0 #171d27; }
+    .thumb { aspect-ratio: 16 / 10; display: grid; place-items: center; overflow: hidden; padding: 8px; background: #e9edf2; }
+    .thumb img { width: 100%; height: 100%; object-fit: contain; border-radius: 5px; }
+    .card-caption { display: flex; align-items: center; gap: 11px; padding: 12px 14px; }
+    .sequence { flex: none; display: grid; place-items: center; min-width: 31px; height: 28px; padding: 0 5px; border: 1px solid #cfd5de; border-radius: 8px; background: #f5f6f8; color: var(--navy); font: 700 10px "Space Grotesk", sans-serif; }
+    .card-title { min-width: 0; margin: 0; font-size: 13px; font-weight: 700; }
+    .card-subtitle { margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .empty { display: none; padding: 30px 20px; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); text-align: center; font-size: 13px; }
+    .empty.visible { display: block; }
+    .info { margin-top: 28px; padding: 15px 17px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .info strong { color: var(--ink); }
+    dialog { width: min(1200px, calc(100vw - 30px)); max-width: none; max-height: calc(100dvh - 32px); padding: 0; overflow: hidden; border: 1.5px solid #171d27; border-radius: 17px; background: var(--surface); box-shadow: 0 18px 70px #11182755; }
+    dialog::backdrop { background: #121b2acc; backdrop-filter: blur(4px); }
+    .viewer-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 17px; border-bottom: 1px solid var(--line); }
+    .viewer-title { margin: 0; font-size: 14px; }
+    .viewer-meta { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .viewer-actions { display: flex; gap: 8px; }
+    .icon-button { width: 36px; height: 34px; border: 1.5px solid #171d27; border-radius: 10px; background: #fff; box-shadow: 2px 2px 0 #171d27; font-weight: 700; cursor: pointer; }
+    .viewer-content { max-height: calc(100dvh - 102px); overflow: auto; display: grid; place-items: center; padding: 12px; background: #e9edf2; }
+    .viewer-content img { display: block; max-width: 100%; max-height: calc(100dvh - 130px); object-fit: contain; }
+    footer { margin-top: 28px; color: #89919d; font-size: 10px; }
+    @media (max-width: 980px) { .gallery { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+    @media (max-width: 600px) { .topbar { align-items: flex-start; } .top-note { max-width: 130px; text-align: right; } main { padding-top: 21px; } .intro { align-items: flex-start; flex-direction: column; gap: 10px; } .toolbar { align-items: flex-start; flex-direction: column; } .search { width: 100%; } .gallery { grid-template-columns: 1fr; gap: 13px; } .thumb { aspect-ratio: 16/9; } }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" aria-label="MIDAS SIEM">
+      <div class="brand-mark" aria-hidden="true">⬡</div>
+      <div class="brand-name">MIDAS<span>SIEM · DISEÑO</span></div>
+    </div>
+    <div class="top-note">Recorrido visual de pantallas</div>
+  </header>
+  <main>
+    <div class="intro">
+      <div><div class="eyebrow">MIDAS · Interfaz</div><h1>Pantallas del proyecto</h1><p>Explora las capturas en el orden del flujo y abre cada una para verla en grande.</p></div>
+      <div class="count" id="count">13 pantallas</div>
+    </div>
+
+    <div class="toolbar">
+      <div class="stages" role="group" aria-label="Etapa de diseño">
+        <button class="pill" data-stage="sketches" aria-pressed="false">Sketches <span class="stage-count"></span></button>
+        <button class="pill" data-stage="wireframes" aria-pressed="false">Wireframes <span class="stage-count"></span></button>
+        <button class="pill" data-stage="prototipos" aria-pressed="true">Mockups y prototipos <span class="stage-count"></span></button>
+      </div>
+      <input class="search" id="search" type="search" placeholder="Buscar pantalla…" aria-label="Buscar pantalla">
+    </div>
+    <nav class="filters" id="filters" aria-label="Filtrar por sección"></nav>
+    <div class="section-heading"><h2 id="stageTitle">Mockups y prototipos</h2><span id="shown"></span></div>
+    <section class="gallery" id="gallery" aria-live="polite"></section>
+    <div class="empty" id="empty"></div>
+    <div class="info"><strong>Avance:</strong> la galería reúne sketches, wireframes y mockups/prototipos. Las etapas comparten la numeración del flujo, desde 0 y con decimales para subpantallas; no requiere configuración de roles.</div>
+    <footer>MIDAS SIEM · Xicode</footer>
+  </main>
+
+  <dialog id="viewer" aria-label="Vista ampliada de pantalla">
+    <div class="viewer-head">
+      <div><h2 class="viewer-title" id="viewerTitle"></h2><span class="viewer-meta" id="viewerMeta"></span></div>
+      <div class="viewer-actions"><button class="icon-button" id="prev" aria-label="Pantalla anterior">←</button><button class="icon-button" id="next" aria-label="Pantalla siguiente">→</button><button class="icon-button" id="close" aria-label="Cerrar">×</button></div>
+    </div>
+    <div class="viewer-content"><img id="viewerImage" alt=""></div>
+  </dialog>
+
+  <script>
+    // Agrega aquí las capturas futuras conservando su orden y etapa.
+    const SCREENS = [
+      { stage: 'sketches', seq: '0', section: 'Acceso', title: 'Sketch · Inicio de sesión', file: 'login_0.png' },
+      { stage: 'sketches', seq: '1', section: 'Resumen', title: 'Sketch · Resumen del sistema', file: 'resumen_01.png' },
+      { stage: 'sketches', seq: '2', section: 'Eventos', title: 'Sketch · Bitácora de eventos', file: 'eventos.png' },
+      { stage: 'sketches', seq: '3', section: 'Detecciones', title: 'Sketch · Detecciones e incidentes', file: 'detecciones.png' },
+      { stage: 'sketches', seq: '3.1', section: 'Detecciones', title: 'Sketch · Panel de opciones de detección', file: '03.1-Panel flotante de opciones.png' },
+      { stage: 'sketches', seq: '4', section: 'Bloqueos', title: 'Sketch · Gestión de bloqueos', file: 'bloqueos.png' },
+      { stage: 'sketches', seq: '5', section: 'Sistemas', title: 'Sketch · Directorio de sistemas', file: 'sistemas.png' },
+      { stage: 'sketches', seq: '5.1', section: 'Sistemas', title: 'Sketch · Panel de opciones de sistemas', file: '05.1-Panel flotante de opciones.png' },
+      { stage: 'sketches', seq: '6', section: 'Usuarios', title: 'Sketch · Directorio de usuarios', file: 'usuarios.png' },
+      { stage: 'sketches', seq: '6.1', section: 'Usuarios', title: 'Sketch · Panel de opciones de usuarios', file: '06.1-Panel flotante de opciones.png' },
+      { stage: 'prototipos', seq: '0', section: 'Acceso', title: 'Inicio de sesión', file: 'login_0.png' },
+      { stage: 'prototipos', seq: '1', section: 'Resumen', title: 'Resumen del sistema', file: 'resumen_01.png' },
+      { stage: 'prototipos', seq: '2', section: 'Eventos', title: 'Bitácora de eventos', file: 'eventos02.png' },
+      { stage: 'prototipos', seq: '2.2', section: 'Eventos', title: 'Visualizar incidente', file: 'eventos02_2_visualizar incidente.png' },
+      { stage: 'prototipos', seq: '3', section: 'Detecciones', title: 'Detecciones e incidentes', file: 'detecciones03.png' },
+      { stage: 'prototipos', seq: '3.1', section: 'Detecciones', title: 'Visualizar amenaza', file: 'visualizar_Amenaza.png' },
+      { stage: 'prototipos', seq: '4', section: 'Bloqueos', title: 'Gestión de bloqueos', file: 'bloqueos04.png' },
+      { stage: 'prototipos', seq: '5', section: 'Sistemas', title: 'Directorio de sistemas', file: 'sistemas05.png' },
+      { stage: 'prototipos', seq: '5.2', section: 'Sistemas', title: 'Editar sistema', file: 'sistema_editar5.2.png' },
+      { stage: 'prototipos', seq: '5.3', section: 'Sistemas', title: 'Agregar sistema', file: 'sistema_agg_sistema5.3.png' },
+      { stage: 'prototipos', seq: '6', section: 'Usuarios', title: 'Directorio de usuarios', file: 'usuarios06.png' },
+      { stage: 'prototipos', seq: '6.2', section: 'Usuarios', title: 'Agregar usuario', file: 'usuarios6.2_agg_user.png' },
+      { stage: 'prototipos', seq: '6.3', section: 'Usuarios', title: 'Editar usuario', file: 'usuarios_6.3_editar.png' },
+      { stage: 'wireframes', seq: '0', section: 'Acceso', title: 'Inicio de sesión', file: 'login.png' },
+      { stage: 'wireframes', seq: '1', section: 'Resumen', title: 'Resumen del sistema', file: 'resumen.png' },
+      { stage: 'wireframes', seq: '2', section: 'Eventos', title: 'Bitácora de eventos', file: 'bitacora_eventos.png' },
+      { stage: 'wireframes', seq: '2.2', section: 'Eventos', title: 'Gestión del incidente', file: 'incidentes_gestion.png' },
+      { stage: 'wireframes', seq: '3', section: 'Detecciones', title: 'Lista de incidentes', file: 'detecciones_listaDeIncidentes.png' },
+      { stage: 'wireframes', seq: '3.1', section: 'Detecciones', title: 'Inspección forense', file: 'inspeccion_forence.png' },
+      { stage: 'wireframes', seq: '4', section: 'Bloqueos', title: 'Gestión de bloqueos', file: 'bloqueo.png' },
+      { stage: 'wireframes', seq: '5', section: 'Sistemas', title: 'Directorio de sistemas', file: 'sistemas.png' },
+      { stage: 'wireframes', seq: '5.2', section: 'Sistemas', title: 'Editar sistema', file: 'editar_sistemas.png' },
+      { stage: 'wireframes', seq: '5.3', section: 'Sistemas', title: 'Agregar sistema', file: 'agg_sistemas.png' },
+      { stage: 'wireframes', seq: '6', section: 'Usuarios', title: 'Directorio de usuarios', file: 'usuarios.png' },
+      { stage: 'wireframes', seq: '6.2', section: 'Usuarios', title: 'Agregar operador', file: 'agg_operador.png' },
+      { stage: 'wireframes', seq: '6.3', section: 'Usuarios', title: 'Editar operador', file: 'editar_operador.png' },
+      // Próximas capturas: { stage: 'wireframes'|'sketches', seq: '01', section: 'Acceso', title: '...', file: 'archivo.png' }
+    ];
+
+    const stageNames = { sketches: 'Sketches', wireframes: 'Wireframes', prototipos: 'Mockups y prototipos' };
+    let stage = 'prototipos', section = 'Todas', currentIndex = 0;
+    const gallery = document.querySelector('#gallery');
+    const search = document.querySelector('#search');
+    const dialog = document.querySelector('#viewer');
+
+    function esc(value) { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function stageItems() { return SCREENS.filter(item => item.stage === stage); }
+    function render() {
+      const q = search.value.trim().toLocaleLowerCase('es');
+      const items = stageItems();
+      const visible = items.filter(item => (section === 'Todas' || item.section === section) && (!q || `${item.title} ${item.section} ${item.seq} ${item.file}`.toLocaleLowerCase('es').includes(q)));
+      document.querySelector('#stageTitle').textContent = stageNames[stage];
+      document.querySelector('#count').textContent = `${items.length} ${items.length === 1 ? 'pantalla' : 'pantallas'}`;
+      document.querySelector('#shown').textContent = `Mostrando ${visible.length} de ${items.length}`;
+      gallery.innerHTML = visible.map(item => {
+        const realIndex = SCREENS.indexOf(item);
+        const src = `${item.stage === 'prototipos' ? 'mokups_prototipos' : item.stage}/${encodeURIComponent(item.file).replace(/%2F/g, '/')}`;
+        return `<button class="screen-card" data-open="${realIndex}" aria-label="Abrir ${esc(item.title)}">
+          <span class="thumb"><img src="${src}" alt="Captura de ${esc(item.title)}" loading="lazy"></span>
+          <span class="card-caption"><span class="sequence">${esc(item.seq)}</span><span><span class="card-title">${esc(item.title)}</span><span class="card-subtitle">${esc(item.section)}</span></span></span>
+        </button>`;
+      }).join('');
+      const empty = document.querySelector('#empty');
+      empty.classList.toggle('visible', visible.length === 0);
+      empty.textContent = items.length === 0 ? `Aún no hay capturas de ${stageNames[stage].toLowerCase()}. Agrégalas a su carpeta y a la lista SCREENS de index.html.` : 'No se encontraron pantallas con ese filtro.';
+      const sections = ['Todas', ...new Set(items.map(item => item.section))];
+      document.querySelector('#filters').innerHTML = sections.map(name => `<button class="pill" data-section="${esc(name)}" aria-pressed="${section === name}">${esc(name)}</button>`).join('');
+      document.querySelectorAll('[data-stage]').forEach(button => {
+        const key = button.dataset.stage, count = SCREENS.filter(item => item.stage === key).length;
+        button.setAttribute('aria-pressed', String(stage === key));
+        button.querySelector('.stage-count').textContent = count ? `(${count})` : '';
+      });
+    }
+    function show(index) {
+      currentIndex = (index + SCREENS.length) % SCREENS.length;
+      const item = SCREENS[currentIndex];
+      document.querySelector('#viewerTitle').textContent = item.title;
+      document.querySelector('#viewerMeta').textContent = `${item.seq} · ${item.section} · ${stageNames[item.stage]}`;
+      document.querySelector('#viewerImage').src = `${item.stage === 'prototipos' ? 'mokups_prototipos' : item.stage}/${encodeURIComponent(item.file).replace(/%2F/g, '/')}`;
+      document.querySelector('#viewerImage').alt = `Captura de ${item.title}`;
+    }
+    document.addEventListener('click', event => {
+      const stageButton = event.target.closest('[data-stage]');
+      if (stageButton) { stage = stageButton.dataset.stage; section = 'Todas'; search.value = ''; render(); return; }
+      const sectionButton = event.target.closest('[data-section]');
+      if (sectionButton) { section = sectionButton.dataset.section; render(); return; }
+      const card = event.target.closest('[data-open]');
+      if (card) { show(Number(card.dataset.open)); dialog.showModal(); }
+    });
+    search.addEventListener('input', render);
+    document.querySelector('#prev').addEventListener('click', () => show(currentIndex - 1));
+    document.querySelector('#next').addEventListener('click', () => show(currentIndex + 1));
+    document.querySelector('#close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    document.addEventListener('keydown', event => {
+      if (!dialog.open) return;
+      if (event.key === 'ArrowLeft') show(currentIndex - 1);
+      if (event.key === 'ArrowRight') show(currentIndex + 1);
+    });
+    render();
+  </script>
+</body>
+</html>
