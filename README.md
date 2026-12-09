@@ -582,9 +582,7 @@ pnpm test:e2e         # Pruebas E2E de interfaz con Playwright
 | **Yhostin Manuel Ramírez González** | Frontend Developer | Development Team | [@YhosCore](https://github.com/YhosCore) |
 | **Cristopher Joseph Escamilla Vargas** | Cybersecurity Analyst | Red Team | [@CJEscamilla](https://github.com/CJEscamilla) |
 
-Proyecto desarrollado por **Uriel Leonardo González Hernández**, **Jorge Olaf García Quiroga**, **Yazmin Ariana Esquivel Márquez**, **Ingrid Natalia Martínez Carrasco**, **Yhostin Manuel Ramírez González** y **Cristopher Joseph Escamilla Vargas**, integrantes de **XICODE** y estudiantes de **7.° cuatrimestre** del programa educativo **Ingeniería en Tecnologías de la Información e Innovación Digital**.
-
-- **Organización desarrolladora:** XICODE
+- **Desarrollado por:** XICODE
 - **Institución:** Universidad Tecnológica de Xicotepec de Juárez (UTXJ)
 - **Programa educativo:** Ingeniería en Tecnologías de la Información e Innovación Digital — 7.° cuatrimestre
 - **Docente evaluador:** Marco Antonio Ramírez Hernández ([@MTI-MarcoRH](https://github.com/MTI-MarcoRH))
@@ -598,15 +596,7 @@ Proyecto desarrollado por **Uriel Leonardo González Hernández**, **Jorge Olaf 
 ### MIDAS SIEM
 **MONITOR INTELIGENTE DE DEFENSA Y ANÁLISIS DE SISTEMAS**
 
-<sub>Desarrollado por **XICODE** · Detección transparente, respuesta auditable y contención perimetral controlada</sub>
-
-<br>
-
 <sub>Next.js 16 · Payload 3.93.0 · PostgreSQL 16 · Isolation Forest · nftables</sub>
-
-<br>
-
-<sub>Universidad Tecnológica de Xicotepec de Juárez (UTXJ) — Ingeniería en Tecnologías de la Información e Innovación Digital (7.° cuatrimestre)</sub>
 
 <br>
 
