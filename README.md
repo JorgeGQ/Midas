@@ -101,7 +101,7 @@
 
 </div>
 
-[Portal Unificado de Documentación (`Documentacion/index.html`)](./Documentacion/index.html) · [Volver al índice](#indice)
+[Portal Unificado de Documentación (en vivo)](https://midasdocs.xicode.site/Documentacion/) · [Volver al índice](#indice)
 
 ---
 
@@ -273,7 +273,7 @@ Desarrollar, desplegar y validar **MIDAS SIEM**, un sistema ligero de detección
 
 <sub>*Existe perfil opcional <code>--profile local-db</code> en <code>Backend/backend/docker-compose.yml</code> para desplegar PostgreSQL 16 local (1.25 GB) dentro del tope total de 5 GB.</sub>
 
-**[Ver diagrama HTML de Arquitectura](./Documentacion/DiagramaDeArquitectura/diagramaArquitectura.html)** · [Ver carpeta](./Documentacion/DiagramaDeArquitectura/) · [Volver al índice](#indice)
+**[Abrir diagrama interactivo de Arquitectura](https://midasdocs.xicode.site/Documentacion/DiagramaDeArquitectura/diagramaArquitectura.html)** · [Ver carpeta](./Documentacion/DiagramaDeArquitectura/) · [Volver al índice](#indice)
 
 ---
 
@@ -289,8 +289,8 @@ Base de datos **PostgreSQL 16** alojada en Supabase con identificadores `uuid`, 
 
 </div>
 
-- **[Ver Diagrama MER (HTML)](./Documentacion/ModeloDeDatos/DiagramaMER.html)**
-- **[Ver Diccionario de Datos (HTML)](./Documentacion/ModeloDeDatos/diccionario_de_datos.html)**
+- **[Abrir Diagrama MER interactivo](https://midasdocs.xicode.site/Documentacion/ModeloDeDatos/DiagramaMER.html)**
+- **[Abrir Diccionario de Datos interactivo (HTML)](https://midasdocs.xicode.site/Documentacion/ModeloDeDatos/diccionario_de_datos.html)**
 - **[Descargar Diccionario de Datos (PDF)](./Documentacion/ModeloDeDatos/diccionario_de_datos.pdf)**
 - **[Descargar Diccionario de Datos (Excel .xlsx)](./Documentacion/ModeloDeDatos/diccionario_de_datos.xlsx)**
 - **[Consultar Script SQL del esquema (`schema.sql`)](./Documentacion/ModeloDeDatos/schema.sql)**
@@ -316,7 +316,7 @@ Recorrido completo de un evento desde su captura en Nginx/SSH hasta la alerta al
 
 </div>
 
-**[Ver diagrama HTML de Workflow](./Documentacion/Diagrama_WorkFlow/workflow.html)** · [Ver carpeta](./Documentacion/Diagrama_WorkFlow/)
+**[Abrir diagrama interactivo de Workflow](https://midasdocs.xicode.site/Documentacion/Diagrama_WorkFlow/workflow.html)** · [Ver carpeta](./Documentacion/Diagrama_WorkFlow/)
 
 <a id="gantt"></a>
 
@@ -330,7 +330,7 @@ Cronograma maestro interactivo con filtro por integrante, hitos `H1–H5` y traz
 
 </div>
 
-**[Ver diagrama HTML de Gantt](./Documentacion/Diagrama_Gantt/index.html)** · [Ver carpeta](./Documentacion/Diagrama_Gantt/) · [Volver al índice](#indice)
+**[Abrir diagrama interactivo de Gantt](https://midasdocs.xicode.site/Documentacion/Diagrama_Gantt/)** · [Ver carpeta](./Documentacion/Diagrama_Gantt/) · [Volver al índice](#indice)
 
 ---
 
@@ -373,7 +373,7 @@ El control de acceso vive en [`Backend/backend/src/access/soc.ts`](./Backend/bac
 | **`AUDITOR`** | Solo lectura en todas las colecciones y vistas SOC; cualquier mutación retorna `HTTP 403`. |
 | **Servicios M2M** | Vector (`MIDAS_INGEST_TOKEN`), `ml-worker` (inferencia y retención) y `midas-blocker` (`CAP_NET_ADMIN` sobre `nftables`). |
 
-**[Ver diagrama HTML de Roles y Matriz RBAC](./Documentacion/DiagramaRolesUsuario/diagramaRoles.html)** · [Ver carpeta](./Documentacion/DiagramaRolesUsuario/) · [Volver al índice](#indice)
+**[Abrir diagrama interactivo de Roles y Matriz RBAC](https://midasdocs.xicode.site/Documentacion/DiagramaRolesUsuario/diagramaRoles.html)** · [Ver carpeta](./Documentacion/DiagramaRolesUsuario/) · [Volver al índice](#indice)
 
 ---
 
@@ -389,7 +389,7 @@ El control de acceso vive en [`Backend/backend/src/access/soc.ts`](./Backend/bac
 
 </div>
 
-**[Ver diagrama HTML de Arquitectura Frontend](./Frontend/img/arquitectura-frontend.html)**
+**[Abrir diagrama interactivo de Arquitectura Frontend](https://midasdocs.xicode.site/Frontend/img/arquitectura-frontend.html)**
 
 ### Diagramas de secuencia UML (Mermaid · SVG · PNG)
 
@@ -488,7 +488,7 @@ El proyecto integra un **Business Model Canvas interactivo** de 9 bloques que ar
 
 </div>
 
-**[Ver Business Model Canvas (HTML)](./Documentacion/ModelBusinesCanvas/index.html)** · [Ver carpeta](./Documentacion/ModelBusinesCanvas/) · [Volver al índice](#indice)
+**[Abrir Business Model Canvas interactivo](https://midasdocs.xicode.site/Documentacion/ModelBusinesCanvas/)** · [Ver carpeta](./Documentacion/ModelBusinesCanvas/) · [Volver al índice](#indice)
 
 ---
 
