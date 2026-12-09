@@ -451,7 +451,7 @@ El visor reúne las pantallas principales y sus subpantallas por etapa y secuenc
 
 ![Diagrama general de pantallas de MIDAS SIEM](./Frontend/Web/Diagrama_general_pantallas.png)
 
-🚀 [Abrir el visor interactivo](./Frontend/Web/index.html) · 📂 [Ver carpeta de Frontend](./Frontend/Web/)
+🚀 [Abrir el visor interactivo](https://yhoscore.github.io/index_midas/) · 📂 [Ver carpeta de Frontend](./Frontend/Web/)
 
 <a id="sketches"></a>
 
