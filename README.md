@@ -82,10 +82,10 @@
 
 <img src="https://img.shields.io/badge/01-IDENTIDAD_DEL_PROYECTO-263EC5?style=for-the-badge&labelColor=0B0D12" alt="01 Identidad del proyecto" />
 
-**XICODE** es la empresa desarrolladora (célula de ingeniería de la **Universidad Tecnológica de Xicotepec de Juárez, UTXJ**). **MIDAS** (*Monitor Inteligente de Defensa y Análisis de Sistemas*) es el sistema producto documentado en este repositorio.
+**XICODE** es la organización desarrolladora del proyecto. **MIDAS** (*Monitor Inteligente de Defensa y Análisis de Sistemas*) es el sistema producto documentado en este repositorio.
 
-- **Estilo de la documentación (XICODE):** el diseño de este expediente, portal y diagramas pertenece a la identidad visual de la empresa: Neo-brutalismo técnico con bordes de `2px` y sombras duras.
-- **Paleta de colores (MIDAS):** la paleta documentada abajo corresponde exclusivamente al producto (Navy `#183E5B`, superficies claro/oscuro y semáforo Verde/Ámbar/Rojo de la consola SOC).
+- **Estilo de la documentación (XICODE):** el diseño de este expediente, portal y diagramas responde a la identidad visual de la empresa: Neo-brutalismo técnico con bordes de `2px` y sombras duras.
+- **Paleta de colores (MIDAS):** la paleta presentada a continuación corresponde exclusivamente al producto (Navy `#183E5B`, superficies claro/oscuro y semáforo Verde/Ámbar/Rojo de la consola SOC).
 
 ### Logotipos
 
@@ -582,8 +582,12 @@ pnpm test:e2e         # Pruebas E2E de interfaz con Playwright
 | **Yhostin Manuel Ramírez González** | Frontend Developer | Development Team | [@YhosCore](https://github.com/YhosCore) |
 | **Cristopher Joseph Escamilla Vargas** | Cybersecurity Analyst | Red Team | [@CJEscamilla](https://github.com/CJEscamilla) |
 
-**Entidad académica:** Universidad Tecnológica de Xicotepec de Juárez (UTXJ) — Ingeniería en Tecnologías de la Información e Innovación Digital
-**Docente evaluador:** M.A.I.E. Héctor Valderrábano González
+Proyecto desarrollado por **Uriel Leonardo González Hernández**, **Jorge Olaf García Quiroga**, **Yazmin Ariana Esquivel Márquez**, **Ingrid Natalia Martínez Carrasco**, **Yhostin Manuel Ramírez González** y **Cristopher Joseph Escamilla Vargas**, integrantes de **XICODE** y estudiantes de **7.° cuatrimestre** del programa educativo **Ingeniería en Tecnologías de la Información e Innovación Digital**.
+
+- **Organización desarrolladora:** XICODE
+- **Institución:** Universidad Tecnológica de Xicotepec de Juárez (UTXJ)
+- **Programa educativo:** Ingeniería en Tecnologías de la Información e Innovación Digital — 7.° cuatrimestre
+- **Docente evaluador:** Marco Antonio Ramírez Hernández ([@MTI-MarcoRH](https://github.com/MTI-MarcoRH))
 
 [Volver al índice](#indice)
 
@@ -591,15 +595,21 @@ pnpm test:e2e         # Pruebas E2E de interfaz con Playwright
 
 <div align="center">
 
-### MIDAS SIEM // EMPRESA XICODE
-**DETECCIÓN TRANSPARENTE · RESPUESTA AUDITABLE · SOBERANÍA TECNOLÓGICA**
+### MIDAS SIEM
+**MONITOR INTELIGENTE DE DEFENSA Y ANÁLISIS DE SISTEMAS**
+
+<sub>Desarrollado por **XICODE** · Detección transparente, respuesta auditable y contención perimetral controlada</sub>
 
 <br>
 
-<sub>NEXT.JS 16 · PAYLOAD 3.93.0 · POSTGRESQL 16 · ISOLATION FOREST · NFTABLES</sub>
+<sub>Next.js 16 · Payload 3.93.0 · PostgreSQL 16 · Isolation Forest · nftables</sub>
 
 <br>
 
-<sub>© 2026 XICODE · Universidad Tecnológica de Xicotepec de Juárez (UTXJ)</sub>
+<sub>Universidad Tecnológica de Xicotepec de Juárez (UTXJ) — Ingeniería en Tecnologías de la Información e Innovación Digital (7.° cuatrimestre)</sub>
+
+<br>
+
+<sub>© 2026 XICODE</sub>
 
 </div>
