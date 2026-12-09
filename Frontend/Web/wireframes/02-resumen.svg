@@ -1,0 +1,26 @@
+<svg viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+      <rect width="1200" height="720" fill="#f8fafc"/>
+      <rect x="0" y="0" width="1200" height="64" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="32" y="38" fill="#0f172a" font-size="18" font-weight="700">MIDAS SIEM · Topbar (Selector Sistema · Tema · Cerrar sesión)</text>
+      <rect x="32" y="80" width="1136" height="44" rx="8" fill="#e2e8f0"/>
+      <text x="52" y="107" fill="#0f172a" font-size="13" font-weight="700">[Resumen]   Eventos   Detecciones   Bloqueos   Sistemas   Usuarios</text>
+      <rect x="32" y="144" width="270" height="110" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="52" y="180" fill="#475569" font-size="12">Estado Global (Semáforo)</text>
+      <rect x="52" y="198" width="140" height="32" rx="16" fill="#dcfce7" stroke="#16a34a"/>
+      <rect x="320" y="144" width="270" height="110" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="340" y="180" fill="#475569" font-size="12">Eventos Totales (24h)</text>
+      <rect x="608" y="144" width="270" height="110" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="628" y="180" fill="#475569" font-size="12">Incidentes Activos</text>
+      <rect x="896" y="144" width="272" height="110" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="916" y="180" fill="#475569" font-size="12">Bloqueos Aplicados (nftables)</text>
+      <rect x="32" y="274" width="740" height="260" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="52" y="306" fill="#0f172a" font-size="14" font-weight="700">Serie Temporal de Tráfico por Minuto (minuteSeries)</text>
+      <polyline points="60,480 150,450 240,460 330,360 420,420 510,330 600,440 730,410" fill="none" stroke="#0284c7" stroke-width="3"/>
+      <rect x="792" y="274" width="376" height="260" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="812" y="306" fill="#0f172a" font-size="14" font-weight="700">Top IPs y Vectores de Ataque</text>
+      <rect x="812" y="330" width="336" height="28" rx="6" fill="#f1f5f9"/>
+      <rect x="812" y="370" width="336" height="28" rx="6" fill="#f1f5f9"/>
+      <rect x="812" y="410" width="336" height="28" rx="6" fill="#f1f5f9"/>
+      <rect x="32" y="552" width="1136" height="136" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="52" y="584" fill="#0f172a" font-size="14" font-weight="700">Últimas Detecciones / Actividad Reciente</text>
+    </svg>

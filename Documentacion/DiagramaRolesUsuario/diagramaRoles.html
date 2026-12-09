@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Diagrama de Roles y Permisos — MIDAS SIEM</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0b1220;
+      color: #e2e8f0;
+      padding: 32px;
+      display: flex;
+      justify-content: center;
+    }
+    .canvas {
+      width: 1280px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 28px 32px;
+    }
+    .header {
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .header h1 { font-size: 21px; color: #f8fafc; }
+    .header p { font-size: 12.5px; color: #94a3b8; margin-top: 4px; }
+    .tag {
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #38bdf8;
+      border: 1px solid #334155;
+      font-weight: 600;
+    }
+    .grid-roles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .card {
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card.admin { border-top: 4px solid #f59e0b; }
+    .card.analyst { border-top: 4px solid #38bdf8; }
+    .card.auditor { border-top: 4px solid #94a3b8; }
+    .card h2 { font-size: 16px; color: #f8fafc; margin-bottom: 4px; }
+    .card .role-sub { font-size: 11.5px; color: #94a3b8; margin-bottom: 12px; }
+    .card ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .card li {
+      font-size: 12px;
+      line-height: 1.4;
+      color: #cbd5e1;
+      padding-left: 16px;
+      position: relative;
+    }
+    .card li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #38bdf8;
+      font-weight: 700;
+    }
+    .card.admin li::before { color: #f59e0b; }
+    .card.auditor li::before { color: #94a3b8; }
+    .sys-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .sys-box {
+      background: #0b1324;
+      border: 1px solid #1e3a5f;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .sys-box h3 { font-size: 12.5px; color: #38bdf8; margin-bottom: 4px; }
+    .sys-box p { font-size: 11px; color: #94a3b8; line-height: 1.35; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      background: #111827;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 9px 12px;
+      text-align: left;
+      border-bottom: 1px solid #1e293b;
+    }
+    th {
+      background: #1e293b;
+      color: #f8fafc;
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .ok { color: #34d399; font-weight: 600; }
+    .no { color: #f87171; font-weight: 600; }
+    .part { color: #fbbf24; font-weight: 600; }
+    .footer {
+      margin-top: 16px;
+      font-size: 11px;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas" id="roles-root">
+    <div class="header">
+      <div>
+        <h1>Diagrama de Roles de Usuario y Control de Acceso (RBAC) — MIDAS SIEM</h1>
+        <p>Políticas implementadas en Backend/backend/src/access/soc.ts y colecciones Payload 3.93.0 (overrideAccess: false + user)</p>
+      </div>
+      <span class="tag">3 Roles SOC + 4 Actores de Sistema</span>
+    </div>
+
+    <div class="grid-roles">
+      <div class="card admin">
+        <h2>ADMIN (Administrador SOC)</h2>
+        <div class="role-sub">administrator(req) · Control total operativo</div>
+        <ul>
+          <li>Lectura completa de telemetría, detecciones, bloqueos y bitácora</li>
+          <li>Único rol autorizado para <strong>aprobar, rechazar o revertir</strong> bloqueos</li>
+          <li>Gestión completa de <strong>Allowlist</strong> (IPs/CIDR protegidos)</li>
+          <li>Alta, edición y activación/desactivación de operadores (<code>users</code>)</li>
+          <li>Gestión de <code>ml-models</code> y disparo de reentrenamiento</li>
+          <li>Protección anti-lockout: siempre debe quedar ≥ 1 ADMIN activo</li>
+        </ul>
+      </div>
+
+      <div class="card analyst">
+        <h2>ANALISTA_SOC (Analista)</h2>
+        <div class="role-sub">writer(req) · Monitoreo, triaje y propuestas</div>
+        <ul>
+          <li>Lectura de dashboard, eventos, detecciones, bloqueos y allowlist</li>
+          <li>Triaje de detecciones: <code>abierta → reconocida / falso_positivo / cerrada</code></li>
+          <li>Cierre masivo de alertas activas por sistema</li>
+          <li><strong>Proponer bloqueos</strong> (<code>status: 'propuesto'</code>, máx. 20/h)</li>
+          <li>Registrar notas y acciones forenses en <code>soc-actions</code></li>
+          <li>Crear/actualizar sistemas y sus propios toggles de notificación</li>
+        </ul>
+      </div>
+
+      <div class="card auditor">
+        <h2>AUDITOR (Solo lectura)</h2>
+        <div class="role-sub">operator(req) · Supervisión y cumplimiento</div>
+        <ul>
+          <li>Lectura de todas las colecciones operativas del SOC</li>
+          <li>Visualización en tiempo real mediante SSE (<code>/soc-api/stream</code>)</li>
+          <li>Edición restringida únicamente a su propio documento en <code>users</code></li>
+          <li><strong>Bloqueado (HTTP 403)</strong> para proponer o aprobar bloqueos</li>
+          <li><strong>Bloqueado</strong> para modificar detecciones, sistemas o allowlist</li>
+          <li>Botones de mutación deshabilitados en UI</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sys-row">
+      <div class="sys-box">
+        <h3>Admins CMS (/admin)</h3>
+        <p>Colección <code>admins</code>. Acceso al panel administrativo Payload; único con permiso directo CMS para crear <code>telemetry</code> y <code>notifications</code>.</p>
+      </div>
+      <div class="sys-box">
+        <h3>Ingesta (Vector)</h3>
+        <p>Token M2M <code>MIDAS_INGEST_TOKEN</code> validado con <code>timingSafeEqual</code> en <code>POST /ingest/v1/events</code> (<code>overrideAccess: true</code>).</p>
+      </div>
+      <div class="sys-box">
+        <h3>ml-worker (Python)</h3>
+        <p>Lee ventanas de 60s en Postgres, escribe <code>mlScore</code>/<code>detections</code>, registra <code>ml_models</code> y ejecuta retención diaria.</p>
+      </div>
+      <div class="sys-box">
+        <h3>midas-blocker (Host)</h3>
+        <p>Servicio <code>systemd</code> con <code>CAP_NET_ADMIN</code>. Lee bloqueos <code>aprobado</code> y aplica reglas en <code>nftables</code> (puertos 80/443).</p>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Colección</th>
+          <th>ADMIN</th>
+          <th>ANALISTA_SOC</th>
+          <th>AUDITOR</th>
+          <th>CMS Admin (admins)</th>
+          <th>Eliminación (Delete)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>users</strong> (Operadores)</td>
+          <td class="ok">Leer / Crear / Editar</td>
+          <td class="part">Leer / Editar propio</td>
+          <td class="part">Leer / Editar propio</td>
+          <td class="ok">Leer / Crear / Editar</td>
+          <td class="no">Deshabilitada (false)</td>
+        </tr>
+        <tr>
+          <td><strong>systems</strong></td>
+          <td class="ok">Leer / Crear / Editar</td>
+          <td class="ok">Leer / Crear / Editar</td>
+          <td class="part">Solo lectura</td>
+          <td class="ok">Control total</td>
+          <td class="no">Deshabilitada (false)</td>
+        </tr>
+        <tr>
+          <td><strong>telemetry</strong></td>
+          <td class="part">Solo lectura</td>
+          <td class="part">Solo lectura</td>
+          <td class="part">Solo lectura</td>
+          <td class="ok">Leer / Crear (Ingesta)</td>
+          <td class="no">Solo retención worker</td>
+        </tr>
+        <tr>
+          <td><strong>detections</strong></td>
+          <td class="ok">Leer / Crear / Editar</td>
+          <td class="ok">Leer / Crear / Editar</td>
+          <td class="part">Solo lectura</td>
+          <td class="ok">Leer / Crear / Editar</td>
+          <td class="no">Solo retención worker</td>
+        </tr>
+        <tr>
+          <td><strong>blocks</strong></td>
+          <td class="ok">Leer / Proponer / Aprobar / Revertir</td>
+          <td class="part">Leer / Proponer (sin aprobar)</td>
+          <td class="part">Solo lectura</td>
+          <td class="ok">Control total</td>
+          <td class="no">Deshabilitada (false)</td>
+        </tr>
+        <tr>
+          <td><strong>allowlist</strong></td>
+          <td class="ok">Leer / Crear / Editar / Borrar</td>
+          <td class="part">Solo lectura</td>
+          <td class="part">Solo lectura</td>
+          <td class="ok">Control total</td>
+          <td class="ok">Solo ADMIN / CMS</td>
+        </tr>
+        <tr>
+          <td><strong>soc-actions</strong></td>
+          <td class="ok">Leer / Crear (inmutable)</td>
+          <td class="ok">Leer / Crear (inmutable)</td>
+          <td class="part">Solo lectura</td>
+          <td class="ok">Leer / Crear</td>
+          <td class="no">Deshabilitada (inmutable)</td>
+        </tr>
+        <tr>
+          <td><strong>notifications</strong></td>
+          <td class="part">Solo lectura</td>
+          <td class="part">Solo lectura</td>
+          <td class="part">Solo lectura</td>
+          <td class="ok">Leer / Crear (Alerts)</td>
+          <td class="no">Deshabilitada (false)</td>
+        </tr>
+        <tr>
+          <td><strong>ml-models</strong></td>
+          <td class="ok">Leer / Crear / Editar</td>
+          <td class="part">Solo lectura</td>
+          <td class="part">Solo lectura</td>
+          <td class="ok">Control total</td>
+          <td class="no">Deshabilitada (false)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="footer">
+      <span>MIDAS SIEM · RBAC verificado en Backend/backend/src/access/soc.ts</span>
+      <span>Archivo fuente: Documentacion/DiagramaRolesUsuario/roles.json</span>
+    </div>
+  </div>
+</body>
+</html>

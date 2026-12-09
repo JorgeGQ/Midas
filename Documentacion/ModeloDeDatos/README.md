@@ -1,11 +1,10 @@
 # Modelo de datos — MIDAS SIEM
 
-## ¿Qué contiene esta carpeta?
+![Diagrama Entidad-Relación de MIDAS SIEM](./DiagramaMER.png)
 
-Base de datos Postgres de MIDAS (colecciones de Payload y migraciones en `Backend/backend/src/migrations`).
+## Entregables incluidos
 
-## Pendiente por elaborar
-
-- [ ] `DiagramaMER.png`
-- [ ] Diccionario de datos (pdf / xlsx / html)
-- [ ] Script SQL del esquema (p. ej. `pg_dump --schema-only`)
+- [DiagramaMER.png](./DiagramaMER.png) — Diagrama Entidad-Relación de las 11 colecciones en PostgreSQL 16 (Supabase)
+- [DiagramaMER.html](./DiagramaMER.html) — Fuente HTML/CSS del diagrama MER
+- [diccionario_de_datos.md](./diccionario_de_datos.md) — Diccionario de datos completo (tablas, tipos, restricciones e índices)
+- [schema.sql](./schema.sql) — Script DDL PostgreSQL equivalente a las migraciones de `Backend/backend/src/migrations/`

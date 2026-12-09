@@ -1,0 +1,75 @@
+{
+  "sistema": "MIDAS SIEM",
+  "fuente_verificada": [
+    "Backend/backend/src/access/soc.ts",
+    "Backend/backend/src/collections/*.ts"
+  ],
+  "roles_operadores_soc": [
+    {
+      "id": "ADMIN",
+      "nombre": "Administrador SOC",
+      "coleccion": "users",
+      "descripcion": "Control total de operaciones SOC, gestión de operadores, aprobación/reversión de bloqueos, allowlist y modelos ML.",
+      "funcionalidades": [
+        "Consultar dashboard, eventos, detecciones, bloqueos, allowlist, notificaciones y modelos ML",
+        "Crear y administrar operadores SOC (ADMIN, ANALISTA_SOC, AUDITOR) y su estado activo/inactivo",
+        "Proponer, aprobar, rechazar y revertir bloqueos de IP",
+        "Gestionar la Allowlist (crear, editar, desactivar IPs/CIDR protegidos)",
+        "Administrar sistemas monitoreados, umbrales y rotación de tokens de ingesta",
+        "Gestionar detecciones (reconocer, falso positivo, cerrar, cierre masivo) y disparar reentrenamiento ML"
+      ]
+    },
+    {
+      "id": "ANALISTA_SOC",
+      "nombre": "Analista SOC",
+      "coleccion": "users",
+      "descripcion": "Operador de monitoreo e investigación de incidentes; puede proponer bloqueos pero no aprobarlos ni revertirlos.",
+      "funcionalidades": [
+        "Consultar dashboard, eventos, detecciones, bloqueos, allowlist y bitácora",
+        "Cambiar estado de detecciones (abierta, reconocida, falso_positivo, cerrada) y cierre masivo",
+        "Proponer nuevos bloqueos de IP (status inicial 'propuesto', límite 20/hora)",
+        "Registrar acciones y notas forenses en soc-actions",
+        "Gestionar sistemas monitoreados (crear, actualizar umbral/arquitectura)",
+        "Actualizar sus propias preferencias de alertas (emailAlerts / slackAlerts)"
+      ]
+    },
+    {
+      "id": "AUDITOR",
+      "nombre": "Auditor (Solo lectura)",
+      "coleccion": "users",
+      "descripcion": "Acceso estrictamente de solo lectura para revisión forense, cumplimiento y auditoría.",
+      "funcionalidades": [
+        "Consultar dashboard, eventos de telemetría, detecciones, bloqueos, allowlist, notificaciones y soc-actions",
+        "Visualizar estado en tiempo real vía SSE (/soc-api/stream)",
+        "Actualizar únicamente sus propias preferencias de perfil en users",
+        "Bloqueado (HTTP 403) para proponer/aprobar bloqueos, cerrar incidentes o modificar sistemas"
+      ]
+    }
+  ],
+  "actores_sistema_y_cms": [
+    {
+      "id": "CMS_ADMIN",
+      "nombre": "Admin CMS (/admin)",
+      "coleccion": "admins",
+      "descripcion": "Superusuario del panel administrativo de Payload (/admin). Único con permiso de creación directa sobre telemetry y notifications vía CMS."
+    },
+    {
+      "id": "INGEST_VECTOR",
+      "nombre": "Servicio de Ingesta (Vector)",
+      "autenticacion": "Bearer MIDAS_INGEST_TOKEN (timingSafeEqual)",
+      "descripcion": "Envía lotes de hasta 1,000 eventos a POST /ingest/v1/events usando overrideAccess: true documentado."
+    },
+    {
+      "id": "ML_WORKER",
+      "nombre": "Worker ML (ml-worker)",
+      "autenticacion": "Conexión directa Postgres + /train",
+      "descripcion": "Evalúa ventanas de 60s con Isolation Forest, registra modelos en ml_models y ejecuta retención diaria."
+    },
+    {
+      "id": "MIDAS_BLOCKER",
+      "nombre": "Agente Host (midas-blocker)",
+      "autenticacion": "Rol mínimo Postgres + CAP_NET_ADMIN",
+      "descripcion": "Lee bloqueos 'aprobado', los aplica en nftables (80/443) y los actualiza a 'aplicado'/'expirado'."
+    }
+  ]
+}

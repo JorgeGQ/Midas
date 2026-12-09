@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Model Canvas — MIDAS SIEM</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="canvas-shell" id="bmc-root">
+    <div class="header">
+      <div class="brand">
+        <img src="./assets/imagenes/midas-bee-dark.png" alt="MIDAS" />
+        <div>
+          <h1>Business Model Canvas — MIDAS SIEM</h1>
+          <p>Modelo de Negocio de 9 Bloques · Célula Xicode · Universidad Tecnológica de Xicotepec de Juárez (UTXJ)</p>
+        </div>
+      </div>
+      <div class="meta-pills">
+        <span class="pill">0 Licencias Propietarias</span>
+        <span class="pill gold">SROI 1.65 : 1 · VAN $245,553 MXN</span>
+      </div>
+    </div>
+
+    <div class="bmc-grid">
+      <div class="block kp" data-key="kp">
+        <h2>Socios Clave <span>1</span></h2>
+        <ul>
+          <li><strong>UTXJ:</strong> Entidad académica, asesoría y laboratorio vivo de pruebas.</li>
+          <li><strong>Supabase:</strong> PostgreSQL 16 administrado (ahorra 1.25 GB RAM).</li>
+          <li><strong>Cloudflare &amp; Let's Encrypt:</strong> TLS, proxy e IP real de clientes.</li>
+          <li><strong>Ecosistema OSS:</strong> Next.js, Payload 3.93, Scikit-Learn, Vector, nftables.</li>
+        </ul>
+      </div>
+
+      <div class="block ka" data-key="ka">
+        <h2>Actividades Clave <span>2</span></h2>
+        <ul>
+          <li>Ingesta de logs Nginx y <code>auth.log</code> vía Vector.</li>
+          <li>Detección híbrida (reglas <code>R01–R08</code> + Isolation Forest).</li>
+          <li>Reentrenamiento semanal automático (<code>AUC ≥ 0.85</code>).</li>
+          <li>Contención segura en <code>nftables</code> con aprobación humana.</li>
+        </ul>
+      </div>
+
+      <div class="block kr" data-key="kr">
+        <h2>Recursos Clave <span>3</span></h2>
+        <ul>
+          <li>Pipeline ML reproducible (15 features, explicación <em>z-score</em>).</li>
+          <li>Servicio host <code>midas-blocker</code> (50 MB RAM, <code>CAP_NET_ADMIN</code>).</li>
+          <li>Célula Xicode (6 especialistas en Cloud, ML, Backend, UI, Red Team).</li>
+        </ul>
+      </div>
+
+      <div class="block vp" data-key="vp">
+        <h2>Propuesta de Valor <span>4</span></h2>
+        <ul>
+          <li><strong>Accesible:</strong> $0 MXN en licencias; corre en VPS ≤ 5 GB RAM.</li>
+          <li><strong>Transparente:</strong> Modelo Isolation Forest auditable con explicación en español (sin cajas negras).</li>
+          <li><strong>Operable sin experto:</strong> Semáforo de 3 estados, SSE en vivo (&lt; 250 ms) y bitácora forense.</li>
+          <li><strong>Bloqueo seguro:</strong> Aprobación RBAC + protección anti-lockout (SSH 22 y Allowlist).</li>
+        </ul>
+      </div>
+
+      <div class="block cr" data-key="cr">
+        <h2>Relación con Clientes <span>5</span></h2>
+        <ul>
+          <li>Autoservicio guiado en español (UI intuitiva Dark/Light).</li>
+          <li>Alertas proactivas por correo SMTP y Slack (dedup 15 min).</li>
+          <li>Control de acceso por roles (<code>ADMIN</code>, <code>ANALISTA_SOC</code>, <code>AUDITOR</code>).</li>
+        </ul>
+      </div>
+
+      <div class="block ch" data-key="ch">
+        <h2>Canales <span>6</span></h2>
+        <ul>
+          <li>Consola web HTTPS (<code>https://midas.xicode.site</code>).</li>
+          <li>Repositorio abierto en GitHub con guías de despliegue Docker.</li>
+          <li>Notificaciones SMTP (Nodemailer) y Slack Webhook.</li>
+        </ul>
+      </div>
+
+      <div class="block cs" data-key="cs">
+        <h2>Segmentos de Clientes <span>7</span></h2>
+        <ul>
+          <li><strong>PyMEs mexicanas:</strong> Sin presupuesto para Splunk/ELK Enterprise.</li>
+          <li><strong>Instituciones educativas:</strong> Universidades y laboratorios de TI (UTXJ).</li>
+          <li><strong>Administradores de VPS:</strong> Equipos con múltiples apps tras Nginx/Docker.</li>
+        </ul>
+      </div>
+
+      <div class="block cost" data-key="cost">
+        <h2>Estructura de Costos <span>8</span></h2>
+        <ul>
+          <li><strong>Capex desarrollo nivelado:</strong> $210,000.00 MXN (750 h a $280 MXN/h; ahorro 73.96 % vs lineal).</li>
+          <li><strong>Opex anual proyectado:</strong> $60,324.00 MXN (nube post-subsidio, mantenimiento y reentrenamiento).</li>
+          <li><strong>TCO a 3 años:</strong> $400,171.41 MXN (consumo VPS ≤ 5 GB RAM).</li>
+        </ul>
+      </div>
+
+      <div class="block rev" data-key="rev">
+        <h2>Fuentes de Ingresos / Retorno de Valor <span>9</span></h2>
+        <ul>
+          <li><strong>Ahorro por sustitución de licencia:</strong> $689,328.59 MXN de ahorro en TCO a 3 años frente a SIEM comercial.</li>
+          <li><strong>Indicadores financieros:</strong> VAN $245,553.10 MXN (TMAR 18 %) · TIR 73.09 % · ROI 211.18 % · Payback 16.0 meses.</li>
+          <li><strong>Impacto Social (SROI ajustado):</strong> 1.65 : 1 ($346,500 MXN de valor social neto anual).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="detail-bar">
+      <strong>Detalle del bloque seleccionado:</strong>
+      <span id="detail-text">Haz clic en cualquier bloque del Business Model Canvas para ver su síntesis ejecutiva.</span>
+    </div>
+
+    <div class="footer">
+      <span>MIDAS SIEM · Business Model Canvas (9 bloques)</span>
+      <span>Fuente: Backend/backend/ (implementación real) y MIDAS_SPM_u4.pdf (modelo financiero y SROI)</span>
+    </div>
+  </div>
+  <script src="./js/canvas.js"></script>
+</body>
+</html>

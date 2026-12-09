@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Workflow Operativo — MIDAS SIEM</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0b1220;
+      color: #e2e8f0;
+      padding: 32px;
+      display: flex;
+      justify-content: center;
+    }
+    .canvas {
+      width: 1280px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 28px 32px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { width: 44px; height: 44px; object-fit: contain; }
+    .brand h1 { font-size: 21px; color: #f8fafc; }
+    .brand p { font-size: 12.5px; color: #94a3b8; margin-top: 3px; }
+    .pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #fbbf24;
+      border: 1px solid #78350f;
+    }
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+      position: relative;
+    }
+    .step {
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .step-num {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      width: fit-content;
+    }
+    .s1 .step-num { background: #1e3a8a; color: #93c5fd; }
+    .s2 .step-num { background: #064e3b; color: #6ee7b7; }
+    .s3 .step-num { background: #4c1d95; color: #ddd6fe; }
+    .s4 .step-num { background: #78350f; color: #fde68a; }
+    .s5 .step-num { background: #7f1d1d; color: #fecaca; }
+    .step h2 { font-size: 14.5px; color: #f8fafc; }
+    .step p { font-size: 11.5px; color: #94a3b8; line-height: 1.45; }
+    .step ul { list-style: none; display: flex; flex-direction: column; gap: 5px; margin-top: 4px; }
+    .step li { font-size: 11px; color: #cbd5e1; padding-left: 12px; position: relative; }
+    .step li::before { content: "›"; position: absolute; left: 0; color: #38bdf8; font-weight: 700; }
+
+    .decision-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .panel {
+      background: #0b1324;
+      border: 1px solid #1e3a5f;
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .panel h3 { font-size: 13.5px; color: #38bdf8; margin-bottom: 8px; }
+    .panel p, .panel li { font-size: 11.5px; color: #cbd5e1; line-height: 1.45; }
+    .panel ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+    .panel li::before { content: "• "; color: #fbbf24; font-weight: 700; }
+
+    .rules-strip {
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .rule-item {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .rule-item strong { font-size: 11.5px; color: #fbbf24; display: block; }
+    .rule-item span { font-size: 10.5px; color: #94a3b8; }
+
+    .footer {
+      margin-top: 16px;
+      font-size: 11px;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas" id="workflow-root">
+    <div class="header">
+      <div class="brand">
+        <img src="./assets/logos/midas-bee-dark.png" alt="MIDAS" />
+        <div>
+          <h1>Workflow Operativo End-to-End — MIDAS SIEM</h1>
+          <p>Ingesta de Logs → Motor Híbrido (Reglas R01–R08 + Isolation Forest) → Alertas &amp; SSE → Aprobación SOC → Bloqueo nftables</p>
+        </div>
+      </div>
+      <span class="pill">Latencia SSE &lt; 250 ms · Bloqueo &lt; 10 s</span>
+    </div>
+
+    <div class="pipeline">
+      <div class="step s1">
+        <span class="step-num">1. Ingesta</span>
+        <h2>Nginx + auth.log → Vector</h2>
+        <p>Captura de tráfico HTTP/HTTPS y SSH del VPS en tiempo real.</p>
+        <ul>
+          <li><code>access.json</code> (IP real Cloudflare)</li>
+          <li><code>/var/log/auth.log</code> (SSH puerto 22)</li>
+          <li>Lotes ≤ 1,000 eventos vía <code>POST /ingest/v1/events</code></li>
+          <li>Sanitización y truncado anti-inyección</li>
+        </ul>
+      </div>
+
+      <div class="step s2">
+        <span class="step-num">2. Reglas (60s)</span>
+        <h2>Motor Determinista</h2>
+        <p>Evaluación por ventana de 60 s con deduplicación <code>IP + sistema</code>.</p>
+        <ul>
+          <li>Reglas <code>R01–R08</code> (<code>rules.ts</code>)</li>
+          <li>Verificación en <code>ip-guard.ts</code> (Allowlist / CF / VPS)</li>
+          <li>Clasificación Geo-IP / RIR (<code>geo.ts</code>)</li>
+          <li>Persistencia en <code>detections</code></li>
+        </ul>
+      </div>
+
+      <div class="step s3">
+        <span class="step-num">3. IA (ML)</span>
+        <h2>Isolation Forest</h2>
+        <p><code>ml-worker</code> extrae 15 features por ventana de 60 s.</p>
+        <ul>
+          <li><code>n_estimators=200</code>, <code>random_state=42</code></li>
+          <li>Cálculo de <code>mlScore</code> y <code>finalScore</code></li>
+          <li>Explicación automática en español (top-3 <em>z-score</em>)</li>
+          <li>Reentreno semanal (<code>AUC ≥ 0.85</code>)</li>
+        </ul>
+      </div>
+
+      <div class="step s4">
+        <span class="step-num">4. Alerta &amp; Triaje</span>
+        <h2>Correo, Slack y Panel</h2>
+        <p>Notificación inmediata y actualización en vivo por SSE.</p>
+        <ul>
+          <li>Nodemailer SMTP (dedup 15 min) + Slack</li>
+          <li>Push SSE <code>GET /soc-api/stream</code></li>
+          <li>Triaje SOC: <code>abierta → reconocida / falso_positivo / cerrada</code></li>
+          <li>Bitácora inmutable <code>soc-actions</code></li>
+        </ul>
+      </div>
+
+      <div class="step s5">
+        <span class="step-num">5. Contención</span>
+        <h2>Bloqueo con Aprobación</h2>
+        <p>Separación estricta entre web y firewall del kernel.</p>
+        <ul>
+          <li>Alta certeza (<code>R01, R05, R06</code>): auto-aprobado (TTL 60m)</li>
+          <li>Manual: <code>ANALISTA_SOC</code> propone → <code>ADMIN</code> aprueba</li>
+          <li><code>midas-blocker</code> aplica en <code>nftables</code> (80/443)</li>
+          <li>Reversión o expiración automática por TTL</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="decision-grid">
+      <div class="panel">
+        <h3>Umbrales de Severidad y Semáforo SOC</h3>
+        <ul>
+          <li><strong>Normal / LOG (&lt; 0.65):</strong> Tráfico habitual sin badge de alerta; retención 30 días.</li>
+          <li><strong>Alerta (0.65 – 0.84):</strong> Anomalía moderada o regla preventiva; revisión en bandeja de incidentes.</li>
+          <li><strong>Crítico (≥ 0.85):</strong> Amenaza confirmada; dispara correo/Slack, SSE y propuesta de bloqueo.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Salvaguardas de Bloqueo (Anti-Lockout)</h3>
+        <ul>
+          <li><strong>Puerto 22 (SSH) nunca bloqueado:</strong> <code>nftables</code> filtra solo HTTP/HTTPS (80, 443).</li>
+          <li><strong>Doble validación:</strong> Web (<code>ip-guard.ts</code>) + Host (<code>midas_blocker.py</code>) protegen Allowlist, Cloudflare y VPS.</li>
+          <li><strong>Rate Limits:</strong> Máx. 50 bloqueos activos y 20 propuestas/hora; kill switch <code>MIDAS_BLOCKER_ENABLED</code>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rules-strip">
+      <div class="rule-item"><strong>R01 · Fuerza bruta Auth/SSH</strong><span>Múltiples 401/403 o fallos SSH (auto-bloqueo)</span></div>
+      <div class="rule-item"><strong>R02 · Escaneo 404</strong><span>Enumeración masiva de rutas inexistentes</span></div>
+      <div class="rule-item"><strong>R03 · Rutas sensibles</strong><span>Acceso a <code>/.env</code>, <code>/wp-admin</code>, <code>/.git</code></span></div>
+      <div class="rule-item"><strong>R04 · Saturación / DoS</strong><span>Ráfaga anómala de peticiones por minuto</span></div>
+      <div class="rule-item"><strong>R05 · Inyección SQL/XSS</strong><span>Patrones maliciosos en URI/query (auto-bloqueo)</span></div>
+      <div class="rule-item"><strong>R06 · Path Traversal / RCE</strong><span>Intentos <code>../</code> o ejecución remota (auto-bloqueo)</span></div>
+      <div class="rule-item"><strong>R07 · User-Agent escáner</strong><span>Herramientas ofensivas (sqlmap, nikto, nuclei)</span></div>
+      <div class="rule-item"><strong>R08 · Errores 5xx sostenidos</strong><span>Degradación o explotación de fallos de servidor</span></div>
+    </div>
+
+    <div class="footer">
+      <span>MIDAS SIEM · Flujo operativo verificado en src/detection/rules.ts, engine.ts, src/lib/alerts.ts y deploy/blocker/midas_blocker.py</span>
+      <span>Célula Xicode · UTXJ</span>
+    </div>
+  </div>
+</body>
+</html>

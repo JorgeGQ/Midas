@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagrama de Arquitectura — MIDAS SIEM</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0b1220;
+      color: #e2e8f0;
+      padding: 32px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .canvas {
+      width: 1320px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 28px 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+    }
+    .title h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: -0.02em;
+    }
+    .title p {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+    .badges {
+      display: flex;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #38bdf8;
+      border: 1px solid #334155;
+    }
+    .badge.amber { color: #fbbf24; border-color: #78350f; background: #1c1917; }
+    .badge.green { color: #34d399; border-color: #065f46; background: #064e3b33; }
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #1e293b;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas" id="diagram-root">
+    <div class="header">
+      <div class="title">
+        <h1>Arquitectura de Componentes y Flujo de Datos — MIDAS SIEM</h1>
+        <p>VPS Producción (148.113.247.81) · Nginx + Vector → Next.js 16 / Payload 3.93.0 → PostgreSQL (Supabase) + ml-worker → midas-blocker (nftables)</p>
+      </div>
+      <div class="badges">
+        <span class="badge green">RAM Total ≤ 5 GB</span>
+        <span class="badge">TLS Let's Encrypt</span>
+        <span class="badge amber">Célula Xicode · UTXJ</span>
+      </div>
+    </div>
+
+    <svg viewBox="0 0 1256 640" xmlns="http://www.w3.org/2000/svg" id="arch-svg">
+      <defs>
+        <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+        </marker>
+        <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
+        </marker>
+        <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171" />
+        </marker>
+        <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+        </marker>
+        <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa" />
+        </marker>
+      </defs>
+
+      <!-- Zone: Internet / Cloudflare / Operadores -->
+      <rect x="12" y="16" width="230" height="250" rx="12" fill="#111827" stroke="#334155" stroke-dasharray="6 4" />
+      <text x="26" y="40" fill="#94a3b8" font-size="11" font-weight="700" letter-spacing="0.06em">TRÁFICO EXTERNO Y OPERADORES</text>
+
+      <rect x="28" y="58" width="198" height="72" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
+      <text x="42" y="82" fill="#f8fafc" font-size="13" font-weight="700">Cloudflare / Clientes HTTP</text>
+      <text x="42" y="100" fill="#94a3b8" font-size="11">CF-Connecting-IP · X-Forwarded-For</text>
+      <text x="42" y="116" fill="#38bdf8" font-size="10.5">elclubdelatrivia.xicode.site · xicode.site</text>
+
+      <rect x="28" y="152" width="198" height="92" rx="8" fill="#1e293b" stroke="#a78bfa" stroke-width="1.5" />
+      <text x="42" y="176" fill="#f8fafc" font-size="13" font-weight="700">Operadores SOC (Browser)</text>
+      <text x="42" y="194" fill="#cbd5e1" font-size="11">ADMIN · ANALISTA_SOC · AUDITOR</text>
+      <text x="42" y="212" fill="#a78bfa" font-size="10.5">https://midas.xicode.site (TLS)</text>
+      <text x="42" y="228" fill="#94a3b8" font-size="10">Panel SIEM + SSE en tiempo real</text>
+
+      <!-- Zone: Host VPS -->
+      <rect x="276" y="16" width="968" height="608" rx="14" fill="#0b1324" stroke="#1e3a5f" stroke-width="1.5" />
+      <text x="296" y="40" fill="#38bdf8" font-size="11.5" font-weight="700" letter-spacing="0.06em">VPS HOST LINUX (148.113.247.81 · 7.6 GiB RAM)</text>
+
+      <!-- Nginx Host -->
+      <rect x="300" y="60" width="236" height="122" rx="10" fill="#172554" stroke="#3b82f6" stroke-width="1.5" />
+      <text x="316" y="84" fill="#eff6ff" font-size="13.5" font-weight="700">Nginx Reverse Proxy (Host)</text>
+      <text x="316" y="103" fill="#bfdbfe" font-size="11">Puertos 80/443 · Certbot Let's Encrypt</text>
+      <text x="316" y="121" fill="#93c5fd" font-size="10.5">• /var/log/nginx/midas/access.json</text>
+      <text x="316" y="137" fill="#93c5fd" font-size="10.5">• /var/log/auth.log (SSH puerto 22)</text>
+      <text x="316" y="156" fill="#60a5fa" font-size="10">Proxy a 127.0.0.1:3000 y :3001</text>
+
+      <!-- Apps Monitoreadas -->
+      <rect x="300" y="206" width="236" height="72" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.2" />
+      <text x="316" y="230" fill="#f1f5f9" font-size="12.5" font-weight="700">Proyectos Monitoreados</text>
+      <text x="316" y="248" fill="#cbd5e1" font-size="11">El Club de la Trivia (127.0.0.1:3001)</text>
+      <text x="316" y="264" fill="#94a3b8" font-size="10.5">VHost Raíz (xicode.site)</text>
+
+      <!-- Docker Compose Zone -->
+      <rect x="572" y="56" width="650" height="398" rx="12" fill="#0f172a" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="6 3" />
+      <text x="590" y="78" fill="#38bdf8" font-size="11" font-weight="700" letter-spacing="0.06em">DOCKER COMPOSE MIDAS (PUERTOS SOLO EN 127.0.0.1 · MEM_LIMIT ≤ 5 GB)</text>
+
+      <!-- Vector -->
+      <rect x="594" y="98" width="204" height="104" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5" />
+      <text x="610" y="122" fill="#fef3c7" font-size="13.5" font-weight="700">Vector (Agente Logs)</text>
+      <text x="610" y="140" fill="#fde68a" font-size="10.5">mem_limit: 0.15 GB · Lectura RO</text>
+      <text x="610" y="158" fill="#cbd5e1" font-size="10.5">Parseo JSON + filtro ruido</text>
+      <text x="610" y="174" fill="#cbd5e1" font-size="10.5">Batching ≤ 1000 eventos</text>
+      <text x="610" y="190" fill="#fbbf24" font-size="10">Bearer MIDAS_INGEST_TOKEN</text>
+
+      <!-- Next.js + Payload -->
+      <rect x="842" y="98" width="358" height="194" rx="10" fill="#132a2e" stroke="#10b981" stroke-width="1.8" />
+      <text x="860" y="122" fill="#ecfdf5" font-size="14" font-weight="700">Next.js 16 + Payload 3.93.0</text>
+      <text x="860" y="140" fill="#6ee7b7" font-size="11">127.0.0.1:3000 · mem_limit: 1.0 GB · Node 22</text>
+      <rect x="860" y="152" width="156" height="58" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1" />
+      <text x="870" y="170" fill="#ecfdf5" font-size="11" font-weight="700">Ingesta &amp; Reglas</text>
+      <text x="870" y="186" fill="#a7f3d0" font-size="10">POST /ingest/v1/events</text>
+      <text x="870" y="200" fill="#a7f3d0" font-size="10">Motor R01–R08 (60s)</text>
+
+      <rect x="1028" y="152" width="156" height="58" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1" />
+      <text x="1038" y="170" fill="#ecfdf5" font-size="11" font-weight="700">API SOC &amp; SSE</text>
+      <text x="1038" y="186" fill="#a7f3d0" font-size="10">GET /soc-api/stream</text>
+      <text x="1038" y="200" fill="#a7f3d0" font-size="10">overrideAccess: false</text>
+
+      <rect x="860" y="220" width="324" height="56" rx="6" fill="#0f2922" stroke="#10b981" stroke-width="1" />
+      <text x="870" y="238" fill="#ecfdf5" font-size="11" font-weight="700">Alertas, Bloqueos y UI en Español</text>
+      <text x="870" y="254" fill="#a7f3d0" font-size="10">Nodemailer SMTP + Slack · ip-guard.ts · Dashboard / Eventos / Detecciones / Bloqueos</text>
+      <text x="870" y="268" fill="#6ee7b7" font-size="9.5">Sin ejecución directa de comandos del sistema (aislamiento web)</text>
+
+      <!-- ml-worker -->
+      <rect x="594" y="314" width="320" height="122" rx="10" fill="#2e1065" stroke="#a78bfa" stroke-width="1.5" />
+      <text x="612" y="338" fill="#f5f3ff" font-size="13.5" font-weight="700">ml-worker (Python 3.12 · FastAPI)</text>
+      <text x="612" y="356" fill="#ddd6fe" font-size="10.5">mem_limit: 0.9 GB · scikit-learn · joblib</text>
+      <text x="612" y="375" fill="#e9d5ff" font-size="10.5">• IsolationForest (200 árboles, 15 features, z-score)</text>
+      <text x="612" y="392" fill="#e9d5ff" font-size="10.5">• GET /health · POST /train · Reentreno semanal</text>
+      <text x="612" y="409" fill="#c4b5fd" font-size="10.5">• Retención diaria (30d normal / 90d alertas)</text>
+      <text x="612" y="425" fill="#a78bfa" font-size="10">Volumen persistente: ml_models (.pkl)</text>
+
+      <!-- midas-blocker (Host systemd) -->
+      <rect x="300" y="486" width="440" height="118" rx="10" fill="#450a0a" stroke="#f87171" stroke-width="1.6" />
+      <text x="318" y="510" fill="#fef2f2" font-size="13.5" font-weight="700">midas-blocker (Servicio systemd en el Host)</text>
+      <text x="318" y="528" fill="#fecaca" font-size="10.5">Usuario sin login · CAP_NET_ADMIN · MemoryMax=50M · Ciclo cada 5s</text>
+      <text x="318" y="546" fill="#fee2e2" font-size="10.5">• Lee bloqueos 'aprobado' → aplica en &lt; 10s → marca 'aplicado'</text>
+      <text x="318" y="563" fill="#fee2e2" font-size="10.5">• Validación doble local: Allowlist + Cloudflare + MIDAS_SELF_IPS</text>
+      <text x="318" y="580" fill="#fca5a5" font-size="10">• Soporta --dry-run y kill switch (MIDAS_BLOCKER_ENABLED)</text>
+
+      <!-- nftables -->
+      <rect x="774" y="486" width="448" height="118" rx="10" fill="#1c1917" stroke="#fb923c" stroke-width="1.5" />
+      <text x="792" y="510" fill="#fff7ed" font-size="13.5" font-weight="700">nftables (Firewall del Kernel Linux)</text>
+      <text x="792" y="528" fill="#fed7aa" font-size="10.5">Tabla atómica: inet midas · Carga sin corte de conexiones</text>
+      <text x="792" y="546" fill="#ffedd5" font-size="10.5">• Sets con timeout: midas_block_v4 y midas_block_v6</text>
+      <text x="792" y="563" fill="#ffedd5" font-size="10.5">• Filtra exclusivamente HTTP/HTTPS (puertos 80 y 443)</text>
+      <text x="792" y="580" fill="#fb923c" font-size="10">• Puerto 22 (SSH) protegido — nunca bloqueado</text>
+
+      <!-- Supabase Postgres (External Managed) -->
+      <rect x="12" y="302" width="230" height="184" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="1.8" />
+      <text x="28" y="328" fill="#ecfdf5" font-size="13.5" font-weight="700">PostgreSQL 16 (Supabase)</text>
+      <text x="28" y="346" fill="#a7f3d0" font-size="10.5">Base de datos administrada (UUID)</text>
+      <text x="28" y="366" fill="#d1fae5" font-size="10.5">• systems, telemetry, detections</text>
+      <text x="28" y="383" fill="#d1fae5" font-size="10.5">• blocks, allowlist, notifications</text>
+      <text x="28" y="400" fill="#d1fae5" font-size="10.5">• users, admins, soc-actions</text>
+      <text x="28" y="417" fill="#d1fae5" font-size="10.5">• ml-models, media</text>
+      <text x="28" y="440" fill="#6ee7b7" font-size="10">Ahorra 1.25 GB RAM en el VPS</text>
+      <text x="28" y="456" fill="#6ee7b7" font-size="10">(Perfil --local-db opcional)</text>
+
+      <!-- Correo / Slack -->
+      <rect x="12" y="508" width="230" height="96" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="1.4" />
+      <text x="28" y="534" fill="#fef3c7" font-size="13" font-weight="700">Notificaciones Externas</text>
+      <text x="28" y="554" fill="#fde68a" font-size="10.5">• Correo SMTP (Nodemailer)</text>
+      <text x="28" y="571" fill="#fde68a" font-size="10.5">  Dedup 15 min por IP + sistema</text>
+      <text x="28" y="588" fill="#cbd5e1" font-size="10.5">• Slack Webhook (opcional)</text>
+
+      <!-- Arrows -->
+      <!-- Clientes -> Nginx -->
+      <path d="M 226 94 L 296 94" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arrow-blue)" />
+      <!-- Operadores -> Nginx -->
+      <path d="M 226 178 L 260 178 L 260 144 L 296 144" stroke="#a78bfa" stroke-width="2" fill="none" marker-end="url(#arrow-purple)" />
+      <!-- Nginx <-> Apps -->
+      <path d="M 418 182 L 418 202" stroke="#38bdf8" stroke-width="1.8" fill="none" marker-end="url(#arrow-blue)" />
+      <!-- Nginx -> Vector (access.json + auth.log) -->
+      <path d="M 536 120 L 590 120" stroke="#fbbf24" stroke-width="2" fill="none" marker-end="url(#arrow-amber)" />
+      <text x="542" y="112" fill="#fde68a" font-size="9.5">logs RO</text>
+      <!-- Vector -> Next.js -->
+      <path d="M 798 150 L 838 150" stroke="#fbbf24" stroke-width="2" fill="none" marker-end="url(#arrow-amber)" />
+      <!-- Nginx -> Next.js (HTTPS proxy) -->
+      <path d="M 536 88 L 838 88 L 838 112" stroke="#a78bfa" stroke-width="1.8" fill="none" marker-end="url(#arrow-purple)" />
+      <text x="650" y="82" fill="#c4b5fd" font-size="9.5">proxy 127.0.0.1:3000</text>
+      <!-- Next.js <-> Supabase -->
+      <path d="M 960 292 L 960 462 L 246 462 L 246 394" stroke="#34d399" stroke-width="2" fill="none" marker-end="url(#arrow-green)" />
+      <text x="530" y="454" fill="#6ee7b7" font-size="10">SQL / Payload ORM (TLS)</text>
+      <!-- ml-worker <-> Supabase -->
+      <path d="M 594 374 L 246 374" stroke="#a78bfa" stroke-width="2" fill="none" marker-end="url(#arrow-purple)" />
+      <text x="340" y="366" fill="#ddd6fe" font-size="9.5">lee ventanas 60s / escribe scores</text>
+      <!-- Next.js -> ml-worker (/train) -->
+      <path d="M 914 292 L 914 314" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="4 3" fill="none" />
+      <!-- Next.js -> Correo/Slack -->
+      <path d="M 1080 292 L 1080 474 L 180 474 L 180 504" stroke="#fbbf24" stroke-width="1.8" fill="none" marker-end="url(#arrow-amber)" />
+      <!-- Supabase -> midas-blocker -->
+      <path d="M 242 440 L 270 440 L 270 545 L 296 545" stroke="#f87171" stroke-width="2" fill="none" marker-end="url(#arrow-red)" />
+      <!-- midas-blocker -> nftables -->
+      <path d="M 740 545 L 770 545" stroke="#f87171" stroke-width="2.2" fill="none" marker-end="url(#arrow-red)" />
+      <text x="742" y="536" fill="#fca5a5" font-size="9.5">nft</text>
+    </svg>
+
+    <div class="footer">
+      <span>MIDAS SIEM · Universidad Tecnológica de Xicotepec de Juárez (UTXJ)</span>
+      <span>Fuente verificada: Backend/backend/docker-compose.yml · src/app/ingest/v1/events/route.ts · ml-worker/main.py · deploy/blocker/midas_blocker.py</span>
+    </div>
+  </div>
+</body>
+</html>

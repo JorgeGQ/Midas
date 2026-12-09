@@ -1,0 +1,17 @@
+<svg viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+      <rect width="1200" height="720" fill="#f8fafc"/>
+      <rect x="32" y="32" width="556" height="656" rx="12" fill="#ffffff" stroke="#94a3b8"/>
+      <text x="52" y="66" fill="#0f172a" font-size="16" font-weight="700">Sistemas Monitoreados</text>
+      <rect x="52" y="90" width="516" height="120" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="72" y="122" fill="#0f172a" font-size="13" font-weight="700">elclubdelatrivia.xicode.site · Status: online · Umbral: 0.85</text>
+      <rect x="52" y="226" width="516" height="120" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="72" y="258" fill="#0f172a" font-size="13" font-weight="700">xicode.site (VPS Default) · Status: online · Umbral: 0.85</text>
+      <rect x="612" y="32" width="556" height="656" rx="12" fill="#ffffff" stroke="#94a3b8"/>
+      <text x="632" y="66" fill="#0f172a" font-size="16" font-weight="700">Operadores SOC (RBAC) y Alertas</text>
+      <rect x="632" y="90" width="516" height="72" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="652" y="122" fill="#0f172a" font-size="13" font-weight="700">ADMIN · Correo [ON] · Slack [ON] · Último acceso UTC</text>
+      <rect x="632" y="178" width="516" height="72" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="652" y="210" fill="#0f172a" font-size="13" font-weight="700">ANALISTA_SOC · Correo [ON] · Slack [OFF]</text>
+      <rect x="632" y="266" width="516" height="72" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="652" y="298" fill="#0f172a" font-size="13" font-weight="700">AUDITOR · Solo lectura</text>
+    </svg>

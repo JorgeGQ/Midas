@@ -1,0 +1,16 @@
+<svg viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+      <rect width="1200" height="720" fill="#f8fafc"/>
+      <rect x="32" y="32" width="740" height="656" rx="12" fill="#ffffff" stroke="#94a3b8"/>
+      <text x="52" y="66" fill="#0f172a" font-size="16" font-weight="700">Gestión de Bloqueos IP  [Pendientes | Activos | Historial]</text>
+      <rect x="52" y="90" width="700" height="110" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="72" y="118" fill="#0f172a" font-size="13" font-weight="700">Nueva propuesta: [IP / CIDR]  [Sistema]  [TTL min]  [Motivo]  [Proponer bloqueo]</text>
+      <rect x="52" y="220" width="700" height="90" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
+      <text x="72" y="252" fill="#0f172a" font-size="13" font-weight="700">Estado: propuesto · Botones ADMIN: [Aprobar] [Rechazar]</text>
+      <rect x="52" y="328" width="700" height="90" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+      <text x="72" y="360" fill="#0f172a" font-size="13" font-weight="700">Estado: aplicado (nftables) · Botón ADMIN: [Revertir]</text>
+      <rect x="792" y="32" width="376" height="656" rx="12" fill="#ffffff" stroke="#94a3b8"/>
+      <text x="812" y="66" fill="#0f172a" font-size="16" font-weight="700">Allowlist (IPs Protegidas)</text>
+      <rect x="812" y="90" width="336" height="40" rx="6" fill="#f1f5f9"/>
+      <rect x="812" y="144" width="336" height="40" rx="6" fill="#f1f5f9"/>
+      <rect x="812" y="198" width="336" height="40" rx="6" fill="#f1f5f9"/>
+    </svg>

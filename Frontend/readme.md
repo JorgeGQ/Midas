@@ -1,10 +1,19 @@
 # Frontend · diseño y prototipos — MIDAS SIEM
 
-## ¿Qué contiene esta carpeta?
+Entregables de experiencia de usuario e interfaz web del panel SOC. El código productivo vive en [`Backend/backend/src/components/`](../Backend/backend/src/components/).
 
-Entregables de experiencia de la interfaz web. El código real de la UI vive en `Backend/backend/src/components`.
+## Arquitectura del Frontend
 
-## Pendiente por elaborar
+```mermaid
+flowchart LR
+  UI["App.tsx (Estado + SSE /soc-api/stream)"] --> R["DashboardView (Resumen)"]
+  UI --> E["EventsView (Eventos / LOG)"]
+  UI --> D["DetectionsView (Incidentes + Cierre)"]
+  UI --> B["BlocksView (Bloqueos + Allowlist)"]
+  UI --> M["SocManagement (Sistemas + Usuarios)"]
+```
 
-- [ ] Ver `Web/`, `Prompts/` e `img/`
-- [ ] Diagrama general del frontend
+## Carpetas incluidas
+
+- [`Web/`](./Web/) — Wireframes, capturas del prototipo real y diagramas de secuencia
+- [`Prompts/`](./Prompts/) — Ficha del modelo de IA, compilación de prompts y bitácora

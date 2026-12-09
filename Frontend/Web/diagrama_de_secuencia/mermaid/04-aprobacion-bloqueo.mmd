@@ -1,0 +1,24 @@
+sequenceDiagram
+    autonumber
+    actor AN as ANALISTA_SOC
+    actor AD as ADMIN
+    participant API as /soc-api/blocks
+    participant GUARD as ip-guard.ts
+    participant DB as PostgreSQL (blocks / soc_actions)
+    participant BLK as midas-blocker (systemd)
+    participant NFT as nftables (inet midas)
+
+    AN->>API: POST /soc-api/blocks { ip, reason, ttlMinutes }
+    API->>GUARD: Valida IP/CIDR, Allowlist, Cloudflare y VPS
+    GUARD-->>API: IP permitida para bloqueo
+    API->>DB: Crea bloqueo (status='propuesto', rate limit 20/h)
+    API->>DB: Registra 'Bloqueo solicitado' en soc_actions
+    AD->>API: PATCH /soc-api/blocks { id, action: 'aprobar' }
+    API->>DB: Actualiza status='aprobado', approvedBy, expiresAt
+    API->>DB: Registra 'Bloqueo aprobado' en soc_actions
+    loop Ciclo cada 5 segundos
+        BLK->>DB: Consulta blocks con status='aprobado'
+        BLK->>BLK: Doble validación local (Allowlist / CF / MIDAS_SELF_IPS)
+        BLK->>NFT: Agrega IP a midas_block_v4/v6 (puertos 80 y 443)
+        BLK->>DB: Actualiza status='aplicado', appliedAt
+    end

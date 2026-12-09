@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    participant ENG as Motor Reglas (engine.ts)
+    participant ML as ml-worker (FastAPI + IsolationForest)
+    participant DB as PostgreSQL (telemetry / detections)
+    participant AL as Alertas (alerts.ts)
+    participant EXT as SMTP (Nodemailer) / Slack
+
+    ENG->>DB: Consulta eventos no procesados (ventana 60s)
+    ENG->>ENG: Evalúa reglas R01–R08 por IP + sistema
+    ML->>DB: Extrae 15 features por ventana de 60s
+    ML->>ML: IsolationForest.predict() + top-3 z-score
+    ML->>DB: Escribe mlScore, finalScore y explicación en español
+    alt finalScore >= 0.65 (alerta o crítico)
+        ENG->>DB: Upsert en detections (dedup IP + sistema + ventana)
+        ENG->>AL: Notifica incidente crítico
+        AL->>DB: Verifica deduplicación (15 min por IP + sistema)
+        AL->>EXT: Envía correo HTML escapado + Webhook Slack
+        AL->>DB: Registra envío en notifications
+    end

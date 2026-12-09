@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    actor Op as Operador SOC (Browser)
+    participant UI as Next.js UI (App.tsx)
+    participant API as POST /soc-api/session
+    participant DB as PostgreSQL (users)
+    participant SSE as GET /soc-api/stream
+
+    Op->>UI: Ingresa correo y contraseña
+    UI->>API: POST /soc-api/session { email, password }
+    API->>DB: payload.login({ collection: 'users' })
+    alt Credenciales inválidas o inactivo
+        DB-->>API: Error de autenticación
+        API-->>UI: HTTP 401 (Credenciales inválidas)
+        UI-->>Op: Muestra mensaje de error en español
+    else Autenticación exitosa
+        DB-->>API: Usuario + JWT (tokenExpiration: 7200s)
+        API->>DB: Actualiza lastAccessLabel (fecha UTC + IP real)
+        API-->>UI: HTTP 200 + Cookie HttpOnly app-session
+        UI->>SSE: Abre EventSource GET /soc-api/stream
+        SSE-->>UI: Eventos en tiempo real (< 250 ms)
+        UI-->>Op: Renderiza Resumen, Eventos, Incidentes y Bloqueos
+    end

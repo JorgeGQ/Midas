@@ -1,0 +1,18 @@
+<svg viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+      <rect width="1200" height="720" fill="#f8fafc"/>
+      <rect x="40" y="40" width="540" height="640" rx="16" fill="#0f172a"/>
+      <circle cx="100" cy="110" r="24" fill="#fbbf24"/>
+      <text x="140" y="117" fill="#f8fafc" font-size="22" font-weight="700">MIDAS SIEM</text>
+      <rect x="80" y="180" width="380" height="24" rx="4" fill="#334155"/>
+      <rect x="80" y="220" width="320" height="16" rx="4" fill="#1e293b"/>
+      <rect x="80" y="280" width="440" height="90" rx="10" fill="#1e293b" stroke="#334155"/>
+      <rect x="80" y="390" width="440" height="90" rx="10" fill="#1e293b" stroke="#334155"/>
+      <rect x="640" y="120" width="480" height="480" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+      <text x="680" y="175" fill="#0f172a" font-size="22" font-weight="700">Acceso Operadores SOC</text>
+      <text x="680" y="225" fill="#475569" font-size="13">Correo electrónico</text>
+      <rect x="680" y="238" width="400" height="44" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+      <text x="680" y="315" fill="#475569" font-size="13">Contraseña</text>
+      <rect x="680" y="328" width="400" height="44" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+      <rect x="680" y="408" width="400" height="48" rx="8" fill="#0f172a"/>
+      <text x="855" y="438" fill="#ffffff" font-size="15" font-weight="700">Entrar</text>
+    </svg>

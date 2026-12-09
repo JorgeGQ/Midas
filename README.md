@@ -27,6 +27,13 @@ Ingesta de logs de Nginx, detección (reglas + Isolation Forest), alertas por co
 
 Guía técnica: [`Backend/backend/README.md`](./Backend/backend/README.md).
 
-## Equipo
+## Equipo — Célula de Desarrollo Xicode (UTXJ)
 
-_Pendiente: integrantes y roles._
+| Integrante | Rol técnico | Rol ágil | GitHub |
+|---|---|---|---|
+| Uriel Leonardo González Hernández | Data & Cloud Engineer | Scrum Master | [@LeoGonz18](https://github.com/LeoGonz18) |
+| Jorge Olaf García Quiroga | Machine Learning Engineer | Development Team | [@JorgeGQ](https://github.com/JorgeGQ) |
+| Yazmin Ariana Esquivel Márquez | Backend & Integrations | Product Owner | [@yazmin0608](https://github.com/yazmin0608) |
+| Ingrid Natalia Martínez Carrasco | Frontend / UI Designer | Development Team | — |
+| Yhostin Manuel Ramírez González | Frontend Developer | Development Team | [@YhosCore](https://github.com/YhosCore) |
+| Cristopher Joseph Escamilla Vargas | Cybersecurity Analyst | Red Team | [@CJEscamilla](https://github.com/CJEscamilla) |

@@ -1,0 +1,17 @@
+<svg viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+      <rect width="1200" height="720" fill="#f8fafc"/>
+      <rect x="32" y="32" width="1136" height="60" rx="10" fill="#ffffff" stroke="#94a3b8"/>
+      <text x="52" y="67" fill="#0f172a" font-size="16" font-weight="700">Incidentes Activos (Abierta / Reconocida)</text>
+      <rect x="950" y="44" width="196" height="36" rx="8" fill="#dc2626"/>
+      <text x="985" y="67" fill="#ffffff" font-size="13" font-weight="700">Cerrar todos (Sistema)</text>
+      <rect x="32" y="112" width="1136" height="140" rx="12" fill="#ffffff" stroke="#f87171" stroke-width="2"/>
+      <text x="52" y="144" fill="#0f172a" font-size="14" font-weight="700">[CRÍTICO · 0.94] IP 185.x.x.x · Reglas R01 + ML (z-score) · 42 eventos</text>
+      <rect x="52" y="164" width="760" height="24" rx="4" fill="#f1f5f9"/>
+      <rect x="52" y="200" width="130" height="34" rx="6" fill="#0284c7"/>
+      <rect x="196" y="200" width="130" height="34" rx="6" fill="#64748b"/>
+      <rect x="340" y="200" width="130" height="34" rx="6" fill="#0f172a"/>
+      <rect x="32" y="272" width="1136" height="140" rx="12" fill="#ffffff" stroke="#fbbf24" stroke-width="2"/>
+      <text x="52" y="304" fill="#0f172a" font-size="14" font-weight="700">[ALERTA · 0.76] IP 45.x.x.x · Escaneo 404 (R02) · 18 eventos</text>
+      <rect x="32" y="434" width="1136" height="240" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+      <text x="52" y="468" fill="#475569" font-size="14" font-weight="700">Historial Cerrado / Falso Positivo (Colapsable)</text>
+    </svg>

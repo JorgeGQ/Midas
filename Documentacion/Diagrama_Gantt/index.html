@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagrama de Gantt — MIDAS SIEM</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="container" id="gantt-root">
+    <div class="header">
+      <div>
+        <h1>Cronograma Maestro (Gantt 12 Semanas) — MIDAS SIEM</h1>
+        <p>Célula Xicode (UTXJ) · Del 21 de septiembre al 15 de diciembre de 2026 · Etapas 1–6 e Iteraciones 2–4</p>
+      </div>
+      <div class="controls">
+        <select id="filter-member" aria-label="Filtrar por integrante">
+          <option value="all">Todos los integrantes (6)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="team-strip" id="team-strip"></div>
+
+    <div class="gantt-wrap">
+      <div class="gantt-head">
+        <div>Etapa / Paquete de Trabajo Real</div>
+        <div>S1</div><div>S2</div><div>S3</div><div>S4</div>
+        <div>S5</div><div>S6</div><div>S7</div><div>S8</div>
+        <div>S9</div><div>S10</div><div>S11</div><div>S12</div>
+      </div>
+      <div id="gantt-rows"></div>
+    </div>
+
+    <div class="milestones" id="milestones"></div>
+
+    <div class="footer">
+      <span>MIDAS SIEM · Alineado 100 % a Backend/backend/docs/plan.md y CHANGELOG.md</span>
+      <span>Fuente de datos: data/plan.json</span>
+    </div>
+  </div>
+  <script src="./script.js"></script>
+</body>
+</html>

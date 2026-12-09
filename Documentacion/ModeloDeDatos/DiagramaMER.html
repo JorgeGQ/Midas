@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Diagrama Entidad-Relación (MER) — MIDAS SIEM</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0b1220;
+      color: #e2e8f0;
+      padding: 28px;
+      display: flex;
+      justify-content: center;
+    }
+    .canvas {
+      width: 1360px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 24px 28px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .header h1 { font-size: 20px; color: #f8fafc; }
+    .header p { font-size: 12px; color: #94a3b8; margin-top: 3px; }
+    .badge {
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #064e3b;
+      color: #6ee7b7;
+      border: 1px solid #10b981;
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .entity {
+      background: #111827;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 11px;
+    }
+    .entity-head {
+      background: #1e293b;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #38bdf8;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #334155;
+    }
+    .entity-head span { font-size: 10px; color: #94a3b8; font-weight: 500; }
+    .entity.core .entity-head { color: #34d399; }
+    .entity.sec .entity-head { color: #fbbf24; }
+    .entity.auth .entity-head { color: #a78bfa; }
+    .fields { padding: 8px 12px; display: flex; flex-direction: column; gap: 4px; }
+    .field { display: flex; justify-content: space-between; gap: 8px; }
+    .fname { color: #e2e8f0; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; }
+    .ftype { color: #94a3b8; font-size: 10px; }
+    .pk { color: #fbbf24; font-weight: 700; }
+    .fk { color: #38bdf8; font-weight: 600; }
+    .rel-box {
+      margin-top: 16px;
+      background: #0b1324;
+      border: 1px solid #1e3a5f;
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px 16px;
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+    .rel-box strong { color: #38bdf8; }
+    .footer {
+      margin-top: 14px;
+      font-size: 11px;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas" id="mer-root">
+    <div class="header">
+      <div>
+        <h1>Modelo Entidad-Relación (MER) — PostgreSQL 16 (Supabase) · MIDAS SIEM</h1>
+        <p>11 colecciones Payload 3.93.0 con claves primarias UUID e índices compuestos para consultas de series temporales</p>
+      </div>
+      <span class="badge">Postgres 16 · idType: uuid</span>
+    </div>
+
+    <div class="grid">
+      <div class="entity core">
+        <div class="entity-head">systems <span>Proyectos</span></div>
+        <div class="fields">
+          <div class="field"><span class="fname pk">PK id</span><span class="ftype">uuid</span></div>
+          <div class="field"><span class="fname">code (UQ)</span><span class="ftype">varchar</span></div>
+          <div class="field"><span class="fname">name</span><span class="ftype">varchar(100)</span></div>
+          <div class="field"><span class="fname">host (UQ)</span><span class="ftype">varchar</span></div>
+          <div class="field"><span class="fname">architecture</span><span class="ftype">varchar(200)</span></div>
+          <div class="field"><span class="fname">threshold</span><span class="ftype">numeric</span></div>
+          <div class="field"><span class="fname">threshold_label</span><span class="ftype">enum</span></div>
+          <div class="field"><span class="fname">token_hint / hash</span><span class="ftype">varchar</span></div>
+          <div class="field"><span class="fname">status / last_seen</span><span class="ftype">enum / ts</span></div>
+          <div class="field"><span class="fname">event / normal / anomaly_count</span><span class="ftype">numeric</span></div>
+        </div>
+      </div>
+
+      <div class="entity core">
+        <div class="entity-head">telemetry <span>Logs ingesta</span></div>
+        <div class="fields">
+          <div class="field"><span class="fname pk">PK id</span><span class="ftype">uuid</span></div>
+          <div class="field"><span class="fname fk">FK system_id</span><span class="ftype">uuid → systems</span></div>
+          <div class="field"><span class="fname">event_number</span><span class="ftype">numeric</span></div>
+          <div class="field"><span class="fname">timestamp (IDX)</span><span class="ftype">timestamptz</span></div>
+          <div class="field"><span class="fname">host / ip (IDX)</span><span class="ftype">varchar</span></div>
+          <div class="field"><span class="fname">method / endpoint / code</span><span class="ftype">enum / text / int</span></div>
+          <div class="field"><span class="fname">bytes / request_time</span><span class="ftype">numeric</span></div>
+          <div class="field"><span class="fname">rule_hits</span><span class="ftype">jsonb</span></div>
+          <div class="field"><span class="fname">ml_score / final_score / score</span><span class="ftype">numeric</span></div>
+          <div class="field"><span class="fname">severity / processed</span><span class="ftype">enum / bool</span></div>
+        </div>
+      </div>
+
+      <div class="entity sec">
+        <div class="entity-head">detections <span>Incidentes</span></div>
+        <div class="fields">
+          <div class="field"><span class="fname pk">PK id</span><span class="ftype">uuid</span></div>
+          <div class="field"><span class="fname fk">FK system_id</span><span class="ftype">uuid → systems</span></div>
+          <div class="field"><span class="fname">ip (IDX)</span><span class="ftype">varchar</span></div>
+          <div class="field"><span class="fname">window_start / end</span><span class="ftype">timestamptz</span></div>
+          <div class="field"><span class="fname">source</span><span class="ftype">rule|ml|both</span></div>
+          <div class="field"><span class="fname">rule_ids</span><span class="ftype">jsonb</span></div>
+          <div class="field"><span class="fname">ml_score / final_score</span><span class="ftype">numeric</span></div>
+          <div class="field"><span class="fname">severity</span><span class="ftype">normal|alerta|critico</span></div>
+          <div class="field"><span class="fname">explanation</span><span class="ftype">text</span></div>
+          <div class="field"><span class="fname">event_count / status</span><span class="ftype">int / enum</span></div>
+        </div>
+      </div>
+
+      <div class="entity sec">
+        <div class="entity-head">blocks <span>Contención IP</span></div>
+        <div class="fields">
+          <div class="field"><span class="fname pk">PK id</span><span class="ftype">uuid</span></div>
+          <div class="field"><span class="fname fk">FK system_id</span><span class="ftype">uuid → systems</span></div>
+          <div class="field"><span class="fname fk">FK detection_id</span><span class="ftype">uuid → detections</span></div>
+          <div class="field"><span class="fname">ip (IDX)</span><span class="ftype">varchar</span></div>
+          <div class="field"><span class="fname">reason</span><span class="ftype">varchar(500)</span></div>
+          <div class="field"><span class="fname">ttl_minutes / expires_at</span><span class="ftype">int / ts</span></div>
+          <div class="field"><span class="fname">status (IDX)</span><span class="ftype">enum(7)</span></div>
+          <div class="field"><span class="fname">requested_by / approved_by</span><span class="ftype">varchar</span></div>
+          <div class="field"><span class="fname">applied_at / auto</span><span class="ftype">ts / bool</span></div>
+          <div class="field"><span class="fname">last_error</span><span class="ftype">text</span></div>
+        </div>
+      </div>
+
+      <div class="entity sec">
+        <div class="entity-head">allowlist <span>IPs protegidas</span></div>
+        <div class="fields">
+          <div class="field"><span class="fname pk">PK id</span><span class="ftype">uuid</span></div>
+          <div class="field"><span class="fname">ip (UQ, IDX)</span><span class="ftype">varchar</span></div>
+          <div class="field"><span class="fname">reason</span><span class="ftype">varchar(240)</span></div>
+          <div class="field"><span class="fname">active (IDX)</span><span class="ftype">boolean</span></div>
+        </div>
+      </div>
+
+      <div class="entity sec">
+        <div class="entity-head">notifications <span>Alertas</span></div>
+        <div class="fields">
+          <div class="field"><span class="fname pk">PK id</span><span class="ftype">uuid</span></div>
+          <div class="field"><span class="fname fk">FK detection_id</span><span class="ftype">uuid → detections</span></div>
+          <div class="field"><span class="fname fk">FK system_id</span><span class="ftype">uuid → systems</span></div>
+          <div class="field"><span class="fname">ip / recipient</span><span class="ftype">varchar</span></div>
+          <div class="field"><span class="fname">channel / status</span><span class="ftype">email|slack / enum</span></div>
+          <div class="field"><span class="fname">subject / error</span><span class="ftype">varchar / text</span></div>
+          <div class="field"><span class="fname">sent_at (IDX)</span><span class="ftype">timestamptz</span></div>
+        </div>
+      </div>
+
+      <div class="entity auth">
+        <div class="entity-head">users <span>Operadores SOC</span></div>
+        <div class="fields">
+          <div class="field"><span class="fname pk">PK id</span><span class="ftype">uuid</span></div>
+          <div class="field"><span class="fname">email (UQ)</span><span class="ftype">varchar</span></div>
+          <div class="field"><span class="fname">name</span><span class="ftype">varchar(100)</span></div>
+          <div class="field"><span class="fname">role</span><span class="ftype">ADMIN|ANALISTA|AUDITOR</span></div>
+          <div class="field"><span class="fname">status</span><span class="ftype">active|inactive</span></div>
+          <div class="field"><span class="fname">email_alerts / slack_alerts</span><span class="ftype">boolean</span></div>
+          <div class="field"><span class="fname">last_access_label</span><span class="ftype">varchar</span></div>
+          <div class="field"><span class="fname fk">FK active_system_id</span><span class="ftype">uuid → systems</span></div>
+        </div>
+      </div>
+
+      <div class="entity auth">
+        <div class="entity-head">soc_actions <span>Bitácora</span></div>
+        <div class="fields">
+          <div class="field"><span class="fname pk">PK id</span><span class="ftype">uuid</span></div>
+          <div class="field"><span class="fname fk">FK event_id</span><span class="ftype">uuid → telemetry</span></div>
+          <div class="field"><span class="fname fk">FK detection_id</span><span class="ftype">uuid → detections</span></div>
+          <div class="field"><span class="fname fk">FK block_id</span><span class="ftype">uuid → blocks</span></div>
+          <div class="field"><span class="fname fk">FK operator_id</span><span class="ftype">uuid → users</span></div>
+          <div class="field"><span class="fname">action</span><span class="ftype">enum(9)</span></div>
+          <div class="field"><span class="fname">message</span><span class="ftype">varchar(2000)</span></div>
+        </div>
+      </div>
+
+      <div class="entity core">
+        <div class="entity-head">ml_models <span>Modelos IA</span></div>
+        <div class="fields">
+          <div class="field"><span class="fname pk">PK id</span><span class="ftype">uuid</span></div>
+          <div class="field"><span class="fname">version (UQ)</span><span class="ftype">varchar</span></div>
+          <div class="field"><span class="fname">trained_at (IDX)</span><span class="ftype">timestamptz</span></div>
+          <div class="field"><span class="fname">sample_count</span><span class="ftype">numeric</span></div>
+          <div class="field"><span class="fname">features / metrics</span><span class="ftype">jsonb</span></div>
+          <div class="field"><span class="fname">active (IDX)</span><span class="ftype">boolean</span></div>
+        </div>
+      </div>
+
+      <div class="entity auth">
+        <div class="entity-head">admins <span>CMS /admin</span></div>
+        <div class="fields">
+          <div class="field"><span class="fname pk">PK id</span><span class="ftype">uuid</span></div>
+          <div class="field"><span class="fname">email (UQ)</span><span class="ftype">varchar</span></div>
+          <div class="field"><span class="fname">hash / salt</span><span class="ftype">varchar</span></div>
+        </div>
+      </div>
+
+      <div class="entity auth">
+        <div class="entity-head">media <span>Archivos</span></div>
+        <div class="fields">
+          <div class="field"><span class="fname pk">PK id</span><span class="ftype">uuid</span></div>
+          <div class="field"><span class="fname">alt / url / mime</span><span class="ftype">varchar</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rel-box">
+      <div><strong>systems 1:N telemetry</strong> — (system_id, timestamp)</div>
+      <div><strong>systems 1:N detections</strong> — (system_id, window_start)</div>
+      <div><strong>detections 1:N blocks</strong> — Contención trazable</div>
+      <div><strong>detections 1:N notifications</strong> — Dedup (system_id, sent_at)</div>
+      <div><strong>users 1:N soc_actions</strong> — Auditoría inmutable de operadores</div>
+      <div><strong>systems 1:N users</strong> — active_system_id (contexto UI)</div>
+    </div>
+
+    <div class="footer">
+      <span>MIDAS SIEM · Esquema verificado en Backend/backend/src/collections/*.ts y src/migrations/</span>
+      <span>Índices compuestos: telemetry(system_id, timestamp), telemetry(ip, timestamp), detections(system_id, window_start), blocks(ip, status), blocks(status, expires_at)</span>
+    </div>
+  </div>
+</body>
+</html>

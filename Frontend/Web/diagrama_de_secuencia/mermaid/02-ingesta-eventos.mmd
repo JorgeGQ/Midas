@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    participant NG as Nginx Host (access.json / auth.log)
+    participant VE as Vector (Agente RO)
+    participant ING as POST /ingest/v1/events
+    participant DB as PostgreSQL (telemetry / systems)
+    participant ENG as Motor Reglas (engine.ts)
+    participant SSE as Bus SSE (/soc-api/stream)
+
+    NG->>VE: Escribe línea JSON / log SSH
+    VE->>VE: Agrupa lote (máx. 1,000 eventos)
+    VE->>ING: POST /ingest/v1/events (Bearer MIDAS_INGEST_TOKEN)
+    ING->>ING: Valida token (timingSafeEqual) y trunca campos
+    ING->>ING: Resuelve IP real (CF-Connecting-IP -> XFF -> remote_addr)
+    ING->>DB: Inserta lote en telemetry (SQL parametrizado)
+    ING->>DB: Actualiza lastSeen, status=online y contadores en systems
+    ING->>ENG: Dispara evaluación de ventana de 60s
+    ENG->>DB: Registra ruleHits y detections si aplica
+    ING->>SSE: Publica evento de actualización
+    ING-->>VE: HTTP 200 { accepted, rejected }

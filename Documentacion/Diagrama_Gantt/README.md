@@ -1,13 +1,11 @@
 # Diagrama de Gantt — MIDAS SIEM
 
-## ¿Qué contiene esta carpeta?
+![Diagrama de Gantt de MIDAS SIEM](./assets/Gantt.png)
 
-Planeación por etapas del proyecto (ver `Backend/backend/docs/plan.md`).
+Cronograma interactivo de 12 semanas (**21 de septiembre al 15 de diciembre de 2026**) alineado con las etapas reales implementadas en `Backend/backend/` (Etapas 1–6 e Iteraciones 2–4) y los 6 integrantes de la Célula Xicode (UTXJ).
 
-## Pendiente por elaborar
+## Archivos incluidos
 
-- [ ] `data/plan.json` con etapas, fechas y responsables
-- [ ] Fotos del equipo en `assets/perfiles/`
-- [ ] `index.html`, `script.js`, `styles.css`
-- [ ] `assets/Gantt.png`
-- [ ] Nombres de integrantes y fechas reales
+- [index.html](./index.html), [styles.css](./styles.css), [script.js](./script.js) — Gantt interactivo con filtro por integrante
+- [data/plan.json](./data/plan.json) — Etapas, semanas, responsables, hitos H1–H5 y entregables
+- [assets/Gantt.png](./assets/Gantt.png) — Exportación estática del cronograma
