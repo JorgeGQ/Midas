@@ -36,8 +36,33 @@
     h1 { margin: 7px 0 5px; font-size: clamp(26px, 3vw, 36px); letter-spacing: -1px; }
     .intro p { margin: 0; color: var(--muted); font-size: 14px; }
     .count { flex: none; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--navy); font-size: 12px; font-weight: 700; }
-    .toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 22px 0 18px; }
-    .stages, .filters { display: flex; gap: 9px; flex-wrap: wrap; }
+    .stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 25px 0 16px; padding: 8px; border: 1px solid var(--line); border-radius: 17px; background: #fff; box-shadow: var(--shadow); }
+    .stage-step { position: relative; z-index: 0; display: flex; align-items: center; gap: 11px; min-width: 0; padding: 11px 13px; border: 0; border-radius: 11px; background: transparent; text-align: left; cursor: pointer; transition: background .18s, color .18s; }
+    .stage-step:not(:last-child)::after { position: absolute; z-index: -1; top: 50%; left: calc(100% - 4px); width: 16px; height: 2px; background: var(--line); content: ""; }
+    .stage-step[aria-pressed="true"] { background: var(--navy); color: #fff; }
+    .step-number { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 50%; color: var(--navy); background: #fff; font: 700 12px "Space Grotesk", sans-serif; }
+    .stage-step[aria-pressed="true"] .step-number { border-color: #fff; color: var(--navy); }
+    .step-copy { display: grid; gap: 2px; min-width: 0; }
+    .step-copy strong { font-size: 12px; }
+    .step-copy small { color: var(--muted); font-size: 10px; }
+    .stage-step[aria-pressed="true"] .step-copy small { color: #dce7ef; }
+    .stage-count { margin-left: auto; color: var(--muted); font-size: 10px; }
+    .stage-step[aria-pressed="true"] .stage-count { color: #fff; }
+    .stage-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 34%); gap: 22px; align-items: center; padding: clamp(18px, 3vw, 30px); border: 1.5px solid #171d27; border-radius: 17px; background: var(--surface); box-shadow: var(--shadow); }
+    .stage-kicker { color: var(--navy); font-size: 10px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+    .stage-panel h2 { margin: 7px 0 7px; font-size: clamp(22px, 2.5vw, 30px); }
+    .stage-description { max-width: 680px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .stage-progress { display: flex; align-items: center; gap: 10px; max-width: 380px; margin-top: 20px; color: var(--muted); font-size: 10px; }
+    .progress-track { flex: 1; height: 6px; overflow: hidden; border-radius: 99px; background: #e7ebf0; }
+    .progress-value { width: 33.33%; height: 100%; border-radius: inherit; background: var(--red); transition: width .2s; }
+    .stage-preview { display: grid; place-items: center; min-height: 145px; max-height: 200px; overflow: hidden; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: #f0f3f6; }
+    .stage-preview img { display: block; width: 100%; height: 100%; max-height: 180px; object-fit: contain; }
+    .step-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .step-controls .pill { min-height: 34px; padding: 7px 12px; font-size: 11px; }
+    .step-controls .pill:disabled { color: #9ca3ad; border-color: var(--line); box-shadow: none; cursor: default; }
+    #nextHint { color: var(--muted); font-size: 11px; text-align: center; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 25px 0 10px; }
+    .filters { display: flex; gap: 9px; flex-wrap: wrap; }
     .pill { min-height: 38px; padding: 8px 15px; border: 1.5px solid #171d27; border-radius: 999px; background: var(--surface); box-shadow: 2px 3px 0 #171d27; font-size: 12px; font-weight: 700; cursor: pointer; transition: transform .15s, box-shadow .15s; }
     .pill:hover { transform: translate(-1px,-1px); box-shadow: 3px 4px 0 #171d27; }
     .pill:active { transform: translate(2px,2px); box-shadow: none; }
@@ -49,6 +74,21 @@
     .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 24px 0 12px; }
     .section-heading h2 { margin: 0; font-size: 17px; }
     .section-heading span { color: var(--muted); font-size: 11px; }
+    .stage-layout { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 22px; align-items: start; }
+    .screen-list { min-width: 0; }
+    .timeline-wrap { position: sticky; top: 16px; min-width: 0; padding: 14px 15px 10px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    .timeline-caption { display: grid; gap: 3px; margin-bottom: 10px; color: var(--muted); font-size: 10px; }
+    .timeline-caption strong { color: var(--ink); font-size: 11px; }
+    .timeline { display: flex; flex-direction: column; max-height: calc(100dvh - 240px); overflow-y: auto; padding: 3px 5px 8px 1px; scrollbar-color: #b8c1cc transparent; scrollbar-width: thin; }
+    .timeline-step { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: start; gap: 10px; flex: 0 0 auto; width: 100%; min-width: 0; padding: 6px 0; border: 0; background: transparent; text-align: left; cursor: pointer; }
+    .timeline-step::after { position: absolute; z-index: 0; top: 42px; bottom: -7px; left: 17px; width: 2px; background: var(--line); content: ""; }
+    .timeline-step:last-child::after { display: none; }
+    .timeline-marker { position: relative; z-index: 1; display: grid; place-items: center; width: 36px; height: 36px; border: 2px solid var(--navy); border-radius: 50%; background: #fff; color: var(--navy); font: 700 10px "Space Grotesk", sans-serif; transition: color .15s, background .15s, transform .15s; }
+    .timeline-step:first-child .timeline-marker, .timeline-step:last-child .timeline-marker { border-color: var(--red); color: var(--red); }
+    .timeline-step:hover .timeline-marker { transform: scale(1.1); background: var(--navy); color: #fff; }
+    .timeline-step:first-child:hover .timeline-marker, .timeline-step:last-child:hover .timeline-marker { background: var(--red); }
+    .timeline-title { display: block; max-width: 100%; padding-top: 2px; color: var(--muted); font-size: 10px; line-height: 1.4; }
+    .timeline-edge { display: block; margin-top: 2px; color: var(--red); font-size: 8px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; }
     .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
     .screen-card { min-width: 0; overflow: hidden; border: 1.5px solid #171d27; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); cursor: pointer; transition: transform .16s, box-shadow .16s; }
     .screen-card:hover { transform: translate(-2px,-2px); box-shadow: 5px 6px 0 #171d27; }
@@ -72,8 +112,10 @@
     .viewer-content { max-height: calc(100dvh - 102px); overflow: auto; display: grid; place-items: center; padding: 12px; background: #e9edf2; }
     .viewer-content img { display: block; max-width: 100%; max-height: calc(100dvh - 130px); object-fit: contain; }
     footer { margin-top: 28px; color: #89919d; font-size: 10px; }
-    @media (max-width: 980px) { .gallery { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-    @media (max-width: 600px) { .topbar { align-items: flex-start; } .top-note { max-width: 130px; text-align: right; } main { padding-top: 21px; } .intro { align-items: flex-start; flex-direction: column; gap: 10px; } .toolbar { align-items: flex-start; flex-direction: column; } .search { width: 100%; } .gallery { grid-template-columns: 1fr; gap: 13px; } .thumb { aspect-ratio: 16/9; } }
+    @media (max-width: 980px) { .gallery { grid-template-columns: repeat(2,minmax(0,1fr)); } .stage-panel { grid-template-columns: minmax(0,1fr) minmax(200px,32%); } .stage-layout { grid-template-columns: minmax(0,1fr) 235px; gap: 14px; } }
+    @media (max-width: 760px) { .stage-layout { grid-template-columns: 1fr; } .timeline-wrap { position: static; } .timeline { flex-direction: row; max-height: none; overflow-x: auto; overflow-y: hidden; padding-bottom: 10px; } .timeline-step { display: flex; flex: 0 0 118px; flex-direction: column; align-items: center; gap: 8px; width: 118px; padding: 0 8px; text-align: center; } .timeline-step::after { top: 17px; bottom: auto; left: calc(50% + 18px); width: calc(100% - 36px); height: 2px; } .timeline-title { padding-top: 0; } }
+    @media (max-width: 680px) { .stages { grid-template-columns: 1fr; gap: 4px; } .stage-step:not(:last-child)::after { top: calc(100% - 1px); left: 28px; width: 2px; height: 10px; } .stage-panel { grid-template-columns: 1fr; } .stage-preview { min-height: 110px; max-height: 150px; } .stage-preview img { max-height: 130px; } }
+    @media (max-width: 600px) { .topbar { align-items: flex-start; } .top-note { max-width: 130px; text-align: right; } main { padding-top: 21px; } .intro { align-items: flex-start; flex-direction: column; gap: 10px; } .toolbar { align-items: flex-start; flex-direction: column; } .search { width: 100%; } .gallery { grid-template-columns: 1fr; gap: 13px; } .thumb { aspect-ratio: 16/9; } .step-controls { flex-wrap: wrap; } #nextHint { order: -1; width: 100%; } }
     @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition: none !important; } }
   </style>
 </head>
@@ -87,24 +129,44 @@
   </header>
   <main>
     <div class="intro">
-      <div><div class="eyebrow">MIDAS · Interfaz</div><h1>Pantallas del proyecto</h1><p>Explora las capturas en el orden del flujo y abre cada una para verla en grande.</p></div>
-      <div class="count" id="count">13 pantallas</div>
+      <div><div class="eyebrow">MIDAS · Proceso de diseño</div><h1>Del primer boceto al prototipo</h1><p>Recorre cada etapa en orden, filtra por sección y abre las pantallas para verlas en detalle.</p></div>
+      <div class="count" id="count">3 etapas</div>
     </div>
 
-    <div class="toolbar">
-      <div class="stages" role="group" aria-label="Etapa de diseño">
-        <button class="pill" data-stage="sketches" aria-pressed="false">Sketches <span class="stage-count"></span></button>
-        <button class="pill" data-stage="wireframes" aria-pressed="false">Wireframes <span class="stage-count"></span></button>
-        <button class="pill" data-stage="prototipos" aria-pressed="true">Mockups y prototipos <span class="stage-count"></span></button>
+    <nav class="stages" id="stageFlow" role="group" aria-label="Etapas del proceso de diseño">
+      <button class="stage-step" data-stage="sketches" aria-pressed="false"><span class="step-number">01</span><span class="step-copy"><strong>Sketches</strong><small>Bocetos iniciales</small></span><span class="stage-count"></span></button>
+      <button class="stage-step" data-stage="wireframes" aria-pressed="false"><span class="step-number">02</span><span class="step-copy"><strong>Wireframes</strong><small>Estructura y navegación</small></span><span class="stage-count"></span></button>
+      <button class="stage-step" data-stage="prototipos" aria-pressed="true"><span class="step-number">03</span><span class="step-copy"><strong>Mockups</strong><small>Prototipo visual</small></span><span class="stage-count"></span></button>
+    </nav>
+
+    <section class="stage-panel" aria-live="polite">
+      <div>
+        <div class="stage-kicker" id="stageKicker">ETAPA 03 DE 03 · DISEÑO VISUAL</div>
+        <h2 id="stageTitle">Mockups y prototipos</h2>
+        <p class="stage-description" id="stageDescription"></p>
+        <div class="stage-progress"><span id="stagePosition">Etapa 3 de 3</span><span class="progress-track"><span class="progress-value" id="progressValue"></span></span><span id="stageScreens"></span></div>
       </div>
+      <div class="stage-preview"><img id="stagePreview" src="figma/mockups.png" alt="Vista previa de la etapa actual"></div>
+    </section>
+
+    <div class="toolbar">
+      <nav class="filters" id="filters" aria-label="Filtrar por sección"></nav>
       <input class="search" id="search" type="search" placeholder="Buscar pantalla…" aria-label="Buscar pantalla">
     </div>
-    <nav class="filters" id="filters" aria-label="Filtrar por sección"></nav>
-    <div class="section-heading"><h2 id="stageTitle">Mockups y prototipos</h2><span id="shown"></span></div>
-    <section class="gallery" id="gallery" aria-live="polite"></section>
-    <div class="empty" id="empty"></div>
-    <div class="info"><strong>Avance:</strong> la galería reúne sketches, wireframes y mockups/prototipos. Las etapas comparten la numeración del flujo, desde 0 y con decimales para subpantallas; no requiere configuración de roles.</div>
-    <footer>MIDAS SIEM · Xicode</footer>
+    <div class="section-heading"><h2>Pantallas de esta etapa</h2><span id="shown"></span></div>
+    <div class="stage-layout">
+      <div class="screen-list">
+        <section class="gallery" id="gallery" aria-live="polite"></section>
+        <div class="empty" id="empty"></div>
+      </div>
+      <aside class="timeline-wrap">
+        <div class="timeline-caption"><strong>Secuencia de pantallas</strong><span>Inicio → final · selecciona un número para abrir</span></div>
+        <nav class="timeline" id="timeline" aria-label="Secuencia de pantallas de la etapa"></nav>
+      </aside>
+    </div>
+    <div class="step-controls"><button class="pill" id="previousStage" type="button">← Etapa anterior</button><span id="nextHint">Continúa el recorrido en orden</span><button class="pill" id="nextStage" type="button">Siguiente etapa →</button></div>
+    <div class="info"><strong>Cómo recorrerlo:</strong> sigue las etapas 01–03. Dentro de cada una, las pantallas aparecen por número de flujo; las subpantallas conservan sus decimales. Usa las flechas del visor para avanzar entre capturas.</div>
+    <footer>MIDAS SIEM · Xicode <span>· Sketches → Wireframes → Mockups</span></footer>
   </main>
 
   <dialog id="viewer" aria-label="Vista ampliada de pantalla">
@@ -157,32 +219,57 @@
       // Próximas capturas: { stage: 'wireframes'|'sketches', seq: '01', section: 'Acceso', title: '...', file: 'archivo.png' }
     ];
 
-    const stageNames = { sketches: 'Sketches', wireframes: 'Wireframes', prototipos: 'Mockups y prototipos' };
-    let stage = 'prototipos', section = 'Todas', currentIndex = 0;
+    const stageOrder = ['sketches', 'wireframes', 'prototipos'];
+    const stageData = {
+      sketches: { name: 'Sketches', kicker: 'EXPLORACIÓN · BOCETOS INICIALES', description: 'El recorrido empieza con ideas rápidas para definir qué necesita cada pantalla y cómo se conectan las secciones.', preview: 'sketches_aplicacion.png', hash: 'sketches' },
+      wireframes: { name: 'Wireframes', kicker: 'ESTRUCTURA · JERARQUÍA Y NAVEGACIÓN', description: 'Los bocetos se convierten en estructuras claras: aquí se revisa la ubicación de la información, los controles y el flujo entre pantallas.', preview: 'wireframes_de_la_aplicacion.png', hash: 'wireframes' },
+      prototipos: { name: 'Mockups y prototipos', kicker: 'DISEÑO VISUAL · RECORRIDO FINAL', description: 'La etapa final reúne las interfaces visuales y sus subpantallas. Abre una captura para inspeccionarla y avanzar por la secuencia.', preview: 'figma/mockups.png', hash: 'mockups' }
+    };
+    function stageFromHash() { const hash = location.hash.slice(1); return hash === 'mockups' ? 'prototipos' : stageOrder.includes(hash) ? hash : 'sketches'; }
+    let stage = stageFromHash(), section = 'Todas', currentIndex = 0, currentScreens = [], visibleScreens = [];
     const gallery = document.querySelector('#gallery');
     const search = document.querySelector('#search');
     const dialog = document.querySelector('#viewer');
 
     function esc(value) { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-    function stageItems() { return SCREENS.filter(item => item.stage === stage); }
+    function stageItems() { return SCREENS.filter(item => item.stage === stage).sort((a, b) => Number(a.seq) - Number(b.seq)); }
+    function setStage(key) {
+      if (!stageData[key]) return;
+      stage = key; section = 'Todas'; search.value = ''; render();
+      const hash = `#${stageData[key].hash}`;
+      if (location.hash !== hash) history.replaceState(null, '', hash);
+    }
     function render() {
       const q = search.value.trim().toLocaleLowerCase('es');
       const items = stageItems();
       const visible = items.filter(item => (section === 'Todas' || item.section === section) && (!q || `${item.title} ${item.section} ${item.seq} ${item.file}`.toLocaleLowerCase('es').includes(q)));
-      document.querySelector('#stageTitle').textContent = stageNames[stage];
-      document.querySelector('#count').textContent = `${items.length} ${items.length === 1 ? 'pantalla' : 'pantallas'}`;
+      visibleScreens = visible;
+      const meta = stageData[stage], stageIndex = stageOrder.indexOf(stage);
+      document.querySelector('#stageTitle').textContent = meta.name;
+      document.querySelector('#stageKicker').textContent = `ETAPA 0${stageIndex + 1} DE 0${stageOrder.length} · ${meta.kicker}`;
+      document.querySelector('#stageDescription').textContent = meta.description;
+      document.querySelector('#stagePosition').textContent = `Etapa ${stageIndex + 1} de ${stageOrder.length}`;
+      document.querySelector('#progressValue').style.width = `${((stageIndex + 1) / stageOrder.length) * 100}%`;
+      document.querySelector('#stageScreens').textContent = `${items.length} pantallas`;
+      const preview = document.querySelector('#stagePreview'); preview.src = meta.preview; preview.alt = `Vista previa: ${meta.name}`;
+      document.querySelector('#count').textContent = `${SCREENS.length} pantallas · ${stageOrder.length} etapas`;
       document.querySelector('#shown').textContent = `Mostrando ${visible.length} de ${items.length}`;
-      gallery.innerHTML = visible.map(item => {
-        const realIndex = SCREENS.indexOf(item);
+      gallery.innerHTML = visible.map((item, index) => {
         const src = `${item.stage === 'prototipos' ? 'mokups_prototipos' : item.stage}/${encodeURIComponent(item.file).replace(/%2F/g, '/')}`;
-        return `<button class="screen-card" data-open="${realIndex}" aria-label="Abrir ${esc(item.title)}">
+        return `<button class="screen-card" data-open="${index}" aria-label="Abrir pantalla ${esc(item.seq)}: ${esc(item.title)}">
           <span class="thumb"><img src="${src}" alt="Captura de ${esc(item.title)}" loading="lazy"></span>
           <span class="card-caption"><span class="sequence">${esc(item.seq)}</span><span><span class="card-title">${esc(item.title)}</span><span class="card-subtitle">${esc(item.section)}</span></span></span>
         </button>`;
       }).join('');
+      document.querySelector('#timeline').innerHTML = visible.map((item, index) => {
+        const edge = index === 0 ? 'Inicio' : index === visible.length - 1 ? 'Final' : '';
+        return `<button class="timeline-step" type="button" data-open="${index}" aria-label="Abrir pantalla ${esc(item.seq)}: ${esc(item.title)}${edge ? `, ${edge} de la secuencia` : ''}" title="${esc(item.seq)} · ${esc(item.title)}">
+          <span class="timeline-marker">${esc(item.seq)}</span><span class="timeline-title">${esc(item.title)}${edge ? `<span class="timeline-edge">${edge}</span>` : ''}</span>
+        </button>`;
+      }).join('');
       const empty = document.querySelector('#empty');
       empty.classList.toggle('visible', visible.length === 0);
-      empty.textContent = items.length === 0 ? `Aún no hay capturas de ${stageNames[stage].toLowerCase()}. Agrégalas a su carpeta y a la lista SCREENS de index.html.` : 'No se encontraron pantallas con ese filtro.';
+      empty.textContent = items.length === 0 ? `Aún no hay capturas de ${meta.name.toLowerCase()}. Agrégalas a su carpeta y a la lista SCREENS de index.html.` : 'No se encontraron pantallas con ese filtro.';
       const sections = ['Todas', ...new Set(items.map(item => item.section))];
       document.querySelector('#filters').innerHTML = sections.map(name => `<button class="pill" data-section="${esc(name)}" aria-pressed="${section === name}">${esc(name)}</button>`).join('');
       document.querySelectorAll('[data-stage]').forEach(button => {
@@ -190,24 +277,32 @@
         button.setAttribute('aria-pressed', String(stage === key));
         button.querySelector('.stage-count').textContent = count ? `(${count})` : '';
       });
+      const previous = document.querySelector('#previousStage'), next = document.querySelector('#nextStage'), hint = document.querySelector('#nextHint');
+      previous.disabled = stageIndex === 0; next.disabled = stageIndex === stageOrder.length - 1;
+      previous.textContent = stageIndex === 0 ? '← Inicio del recorrido' : `← ${stageData[stageOrder[stageIndex - 1]].name}`;
+      next.textContent = stageIndex === stageOrder.length - 1 ? 'Fin del recorrido' : `${stageData[stageOrder[stageIndex + 1]].name} →`;
+      hint.textContent = stageIndex === stageOrder.length - 1 ? 'Has llegado a la etapa final' : `Siguiente paso: ${stageData[stageOrder[stageIndex + 1]].name}`;
     }
     function show(index) {
-      currentIndex = (index + SCREENS.length) % SCREENS.length;
-      const item = SCREENS[currentIndex];
+      if (!currentScreens.length) return;
+      currentIndex = (index + currentScreens.length) % currentScreens.length;
+      const item = currentScreens[currentIndex];
       document.querySelector('#viewerTitle').textContent = item.title;
-      document.querySelector('#viewerMeta').textContent = `${item.seq} · ${item.section} · ${stageNames[item.stage]}`;
+      document.querySelector('#viewerMeta').textContent = `${item.seq} · ${item.section} · ${stageData[item.stage].name} · ${currentIndex + 1} de ${currentScreens.length}`;
       document.querySelector('#viewerImage').src = `${item.stage === 'prototipos' ? 'mokups_prototipos' : item.stage}/${encodeURIComponent(item.file).replace(/%2F/g, '/')}`;
       document.querySelector('#viewerImage').alt = `Captura de ${item.title}`;
     }
     document.addEventListener('click', event => {
       const stageButton = event.target.closest('[data-stage]');
-      if (stageButton) { stage = stageButton.dataset.stage; section = 'Todas'; search.value = ''; render(); return; }
+      if (stageButton) { setStage(stageButton.dataset.stage); return; }
       const sectionButton = event.target.closest('[data-section]');
       if (sectionButton) { section = sectionButton.dataset.section; render(); return; }
       const card = event.target.closest('[data-open]');
-      if (card) { show(Number(card.dataset.open)); dialog.showModal(); }
+      if (card) { currentScreens = visibleScreens; show(Number(card.dataset.open)); dialog.showModal(); }
     });
     search.addEventListener('input', render);
+    document.querySelector('#previousStage').addEventListener('click', () => { const i = stageOrder.indexOf(stage); if (i > 0) setStage(stageOrder[i - 1]); });
+    document.querySelector('#nextStage').addEventListener('click', () => { const i = stageOrder.indexOf(stage); if (i < stageOrder.length - 1) setStage(stageOrder[i + 1]); });
     document.querySelector('#prev').addEventListener('click', () => show(currentIndex - 1));
     document.querySelector('#next').addEventListener('click', () => show(currentIndex + 1));
     document.querySelector('#close').addEventListener('click', () => dialog.close());
@@ -217,6 +312,7 @@
       if (event.key === 'ArrowLeft') show(currentIndex - 1);
       if (event.key === 'ArrowRight') show(currentIndex + 1);
     });
+    addEventListener('hashchange', () => { const key = stageFromHash(); if (key !== stage) { stage = key; section = 'Todas'; search.value = ''; render(); } });
     render();
   </script>
 </body>
