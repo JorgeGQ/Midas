@@ -1,9 +1,9 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./xicode-logos/oscuro/xicode-512.png">
-  <source media="(prefers-color-scheme: light)" srcset="./xicode-logos/claro/xicode-512.png">
-  <img align="left" src="./xicode-logos/claro/xicode-512.png" width="92" alt="XICODE"/>
+  <source media="(prefers-color-scheme: dark)" srcset="./Logos/xicode/oscuro/xicode-512.png">
+  <source media="(prefers-color-scheme: light)" srcset="./Logos/xicode/claro/xicode-512.png">
+  <img align="left" src="./Logos/xicode/claro/xicode-512.png" width="92" alt="XICODE"/>
 </picture>
 
 <picture>
@@ -19,8 +19,8 @@
 
 <br>
 
-<img src="https://img.shields.io/badge/PROYECTO-MIDAS_SIEM-263EC5?style=for-the-badge" alt="MIDAS SIEM" />
-<img src="https://img.shields.io/badge/CÉLULA-XICODE-0B0D12?style=for-the-badge" alt="XICODE" />
+<img src="https://img.shields.io/badge/PROYECTO-MIDAS_SIEM-263EC5?style=for-the-badge&labelColor=0B0D12" alt="MIDAS SIEM" />
+<img src="https://img.shields.io/badge/EMPRESA-XICODE-0B0D12?style=for-the-badge&labelColor=263EC5" alt="XICODE" />
 <img src="https://img.shields.io/badge/NEXT.JS-16-0B0D12?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16" />
 <img src="https://img.shields.io/badge/PAYLOAD-3.93.0-263EC5?style=for-the-badge&logo=payloadcms&logoColor=white" alt="Payload 3.93.0" />
 <img src="https://img.shields.io/badge/POSTGRESQL-16_SUPABASE-3ECF8E?style=for-the-badge&logo=supabase&logoColor=black" alt="Supabase PostgreSQL" />
@@ -37,8 +37,8 @@
 
 <br>
 
-[![Portal de Documentación XICODE](https://img.shields.io/badge/PORTAL_INTERACTIVO-ABRIR_DOCUMENTACIÓN_XICODE-C8E636?style=for-the-badge&logo=githubpages&logoColor=black)](https://jorgegq.github.io/Midas/Documentacion/)
-[![Producción MIDAS](https://img.shields.io/badge/PRODUCCIÓN-MIDAS.XICODE.SITE-263EC5?style=for-the-badge&logo=nginx&logoColor=white)](https://midas.xicode.site)
+[![Producción MIDAS](https://img.shields.io/badge/PRODUCCIÓN-MIDAS.XICODE.SITE-263EC5?style=for-the-badge&labelColor=0B0D12&logo=nginx&logoColor=white)](https://midas.xicode.site)
+[![Landing Page XICODE](https://img.shields.io/badge/LANDING_PAGE-XICODE.SITE-C8E636?style=for-the-badge&labelColor=0B0D12)](https://xicode.site)
 
 </div>
 
@@ -46,8 +46,7 @@
 
 <a id="indice"></a>
 
-## 📑 Índice
-Selecciona cualquier sección para ir directamente a ella.
+<img src="https://img.shields.io/badge/00-ÍNDICE_DEL_EXPEDIENTE-0B0D12?style=for-the-badge&labelColor=C8E636" alt="Índice del expediente" />
 
 1. [Identidad del proyecto](#identidad-del-proyecto)
 2. [Descripción general](#descripcion-general)
@@ -66,10 +65,10 @@ Selecciona cualquier sección para ir directamente a ella.
 13. [Tecnologías implementadas](#tecnologias)
 14. [Roles de usuario y control de acceso (RBAC)](#roles)
 15. [Diagramas de secuencia y arquitectura técnica del frontend](#secuencias)
-16. [Productos y diseño de interfaces (Espacio reservado — Diseño UI/UX)](#productos)
-    - [Diagrama General](#diagrama-general)
-    - [Sketches](#sketches)
-    - [Wireframes](#wireframes)
+16. [Productos y diseño de interfaces](#productos)
+    - [Diagrama General de Pantallas](#diagrama-general)
+    - [Sketches de la aplicación](#sketches)
+    - [Wireframes de la aplicación](#wireframes)
     - [Diseño y Prototipo en Figma](#figma)
 17. [Business Model Canvas](#business-model-canvas)
 18. [Evaluación del proyecto](#evaluacion)
@@ -81,18 +80,18 @@ Selecciona cualquier sección para ir directamente a ella.
 
 <a id="identidad-del-proyecto"></a>
 
-## 🎨 1. Identidad del proyecto
+<img src="https://img.shields.io/badge/01-IDENTIDAD_DEL_PROYECTO-263EC5?style=for-the-badge&labelColor=0B0D12" alt="01 Identidad del proyecto" />
 
-**XICODE** es la empresa desarrolladora (célula de ingeniería de la **Universidad Tecnológica de Xicotepec de Juárez, UTXJ**). **MIDAS** (*Monitor Inteligente de Defensa y Análisis de Sistemas*) es el sistema producto que se documenta en este repositorio.
+**XICODE** es la empresa desarrolladora (célula de ingeniería de la **Universidad Tecnológica de Xicotepec de Juárez, UTXJ**). **MIDAS** (*Monitor Inteligente de Defensa y Análisis de Sistemas*) es el sistema producto documentado en este repositorio.
 
-- **Estilo de la documentación → XICODE:** el diseño de esta documentación (README, portal y diagramas) pertenece a la identidad de la empresa: Neo-brutalismo técnico con bordes de `2px` y sombras duras.
-- **Paleta de colores → solo MIDAS:** la paleta de esta sección corresponde únicamente al producto (Navy `#183E5B`, superficies claro/oscuro y semáforo Verde/Ámbar/Rojo de la consola SOC).
+- **Estilo de la documentación (XICODE):** el diseño de este expediente, portal y diagramas pertenece a la identidad visual de la empresa: Neo-brutalismo técnico con bordes de `2px` y sombras duras.
+- **Paleta de colores (MIDAS):** la paleta documentada abajo corresponde exclusivamente al producto (Navy `#183E5B`, superficies claro/oscuro y semáforo Verde/Ámbar/Rojo de la consola SOC).
 
 ### Logotipos
 
 | Empresa (XICODE) | Producto (MIDAS SIEM) |
 |:---:|:---:|
-| <img src="./xicode-logos/claro/xicode-512.png" alt="Logo XICODE" height="135"> | <img src="./Logos/midas-bee-light.png" alt="Logo MIDAS SIEM" height="135"> |
+| <img src="./Logos/xicode/claro/xicode-512.png" alt="Logo XICODE" height="135"> | <img src="./Logos/midas-bee-light.png" alt="Logo MIDAS SIEM" height="135"> |
 
 ### Paleta de colores de MIDAS (producto)
 
@@ -102,15 +101,13 @@ Selecciona cualquier sección para ir directamente a ella.
 
 </div>
 
-🚀 **[Abrir Portal Unificado de Documentación (GitHub Pages)](https://jorgegq.github.io/Midas/Documentacion/)**
-
-[Volver al índice](#indice)
+[Portal Unificado de Documentación (`Documentacion/index.html`)](./Documentacion/index.html) · [Volver al índice](#indice)
 
 ---
 
 <a id="descripcion-general"></a>
 
-## 🚀 2. Descripción general
+<img src="https://img.shields.io/badge/02-DESCRIPCIÓN_GENERAL-263EC5?style=for-the-badge&labelColor=0B0D12" alt="02 Descripción general" />
 
 **MIDAS SIEM** es una plataforma de detección de intrusiones (IDS) y gestión de eventos de seguridad (SIEM) ligera, diseñada para proteger servicios web alojados en un servidor VPS con recursos acotados (**≤ 5 GB de RAM**).
 
@@ -128,9 +125,9 @@ Servicios monitoreados en producción (`148.113.247.81`):
 
 <a id="problematica"></a>
 
-## 📌 3. Problemática
+<img src="https://img.shields.io/badge/03-PROBLEMÁTICA-263EC5?style=for-the-badge&labelColor=0B0D12" alt="03 Problemática" />
 
-Las pequeñas y medianas organizaciones, instituciones educativas y administradores de VPS independientes enfrentan una detección tardía o nula de intrusiones (tiempos de exposición superiores a 72 horas) debido a tres barreras estructurales:
+Las pequeñas y medianas organizaciones, instituciones educativas y administradores de VPS independientes enfrentan una detección tardía o nula de intrusiones (tiempos de exposición superiores a 72 horas) debido a cuatro barreras estructurales:
 
 1. **Barrera económica:** los SIEM comerciales (Splunk Enterprise, Elastic Security Enterprise, AWS GuardDuty) facturan por volumen diario indexado, superando la capacidad operativa de una PyME o institución académica.
 2. **Barrera de opacidad (caja negra):** los motores propietarios no permiten auditar por qué una alerta se disparó ni recalibrar umbrales a la línea base local del tráfico.
@@ -143,7 +140,7 @@ Las pequeñas y medianas organizaciones, instituciones educativas y administrado
 
 <a id="justificacion"></a>
 
-## 💡 4. Justificación
+<img src="https://img.shields.io/badge/04-JUSTIFICACIÓN-263EC5?style=for-the-badge&labelColor=0B0D12" alt="04 Justificación" />
 
 MIDAS ataca la causa raíz —la ausencia de una alternativa **asequible, auditable y ligera**— desde cuatro ejes verificables:
 
@@ -158,7 +155,7 @@ MIDAS ataca la causa raíz —la ausencia de una alternativa **asequible, audita
 
 <a id="objetivos"></a>
 
-## 🎯 5. Objetivos
+<img src="https://img.shields.io/badge/05-OBJETIVOS-263EC5?style=for-the-badge&labelColor=0B0D12" alt="05 Objetivos" />
 
 ### Objetivo general
 Desarrollar, desplegar y validar **MIDAS SIEM**, un sistema ligero de detección de intrusiones y gestión de eventos de seguridad basado en reglas deterministas e Inteligencia Artificial no supervisada (*Isolation Forest*), con alertas automatizadas, control de acceso por roles (RBAC) y bloqueo perimetral controlado mediante `nftables` para infraestructura VPS.
@@ -176,7 +173,7 @@ Desarrollar, desplegar y validar **MIDAS SIEM**, un sistema ligero de detección
 
 <a id="publico-objetivo"></a>
 
-## 👥 6. Público objetivo
+<img src="https://img.shields.io/badge/06-PÚBLICO_OBJETIVO-263EC5?style=for-the-badge&labelColor=0B0D12" alt="06 Público objetivo" />
 
 | Segmento | Rol frente a MIDAS SIEM | Necesidad resuelta |
 |---|---|---|
@@ -190,7 +187,7 @@ Desarrollar, desplegar y validar **MIDAS SIEM**, un sistema ligero de detección
 
 <a id="propuesta-de-valor"></a>
 
-## ⭐ 7. Propuesta de valor
+<img src="https://img.shields.io/badge/07-PROPUESTA_DE_VALOR-263EC5?style=for-the-badge&labelColor=0B0D12" alt="07 Propuesta de valor" />
 
 - **Cero licencias propietarias y bajo consumo:** arquitectura 100 % código abierto diseñada para operar bajo un límite estricto de **≤ 5 GB de RAM** (la app Next.js en producción opera en `~65.7 MiB` en reposo).
 - **IA explicable sin cajas negras:** cada anomalía marcada por *Isolation Forest* indica su puntaje (`mlScore` / `finalScore`) y las tres variables que más se desviaron de la línea base local en lenguaje claro en español.
@@ -203,14 +200,14 @@ Desarrollar, desplegar y validar **MIDAS SIEM**, un sistema ligero de detección
 
 <a id="solucion-propuesta"></a>
 
-## 🛡️ 8. Solución propuesta y funcionamiento
+<img src="https://img.shields.io/badge/08-SOLUCIÓN_Y_FUNCIONAMIENTO-263EC5?style=for-the-badge&labelColor=0B0D12" alt="08 Solución y funcionamiento" />
 
 ### 1. Ingesta segura (`POST /ingest/v1/events`)
 - **Vector** lee en modo solo lectura `/var/log/nginx/midas/access.json` y `/var/log/auth.log`, agrupa lotes de hasta **1,000 eventos** y los envía autenticados mediante Bearer `MIDAS_INGEST_TOKEN` comparado con `timingSafeEqual`.
 - El endpoint trunca URIs, User-Agent y Referer (tratando todo log como no confiable), resuelve la IP real detrás de Cloudflare (`http_cf_connecting_ip` → `http_x_forwarded_for` → `remote_addr`), inserta en lote SQL parametrizado y actualiza `lastSeen`, contadores y `status = online` en `systems`.
 
 ### 2. Motor híbrido (Reglas `R01–R08` + Isolation Forest)
-- **Reglas deterministas (`src/detection/rules.ts` y `engine.ts`):** evalúa ventanas de 60 s por `IP + sistema` cubriendo:
+- **Reglas deterministas (`src/detection/rules.ts` y `engine.ts`):** evalúa ventanas de 60 s por `IP + sistema`:
   - `R01` Fuerza bruta Auth/SSH *(auto-bloqueo)*
   - `R02` Escaneo masivo 404
   - `R03` Sondeo de rutas sensibles (`/.env`, `/.git`, `/wp-admin`)
@@ -232,7 +229,7 @@ Desarrollar, desplegar y validar **MIDAS SIEM**, un sistema ligero de detección
 
 <a id="alcance"></a>
 
-## 📚 9. Alcance de la implementación
+<img src="https://img.shields.io/badge/09-ALCANCE_DE_LA_IMPLEMENTACIÓN-263EC5?style=for-the-badge&labelColor=0B0D12" alt="09 Alcance de la implementación" />
 
 | Elemento | Alcance implementado en MIDAS SIEM |
 |---|---|
@@ -256,11 +253,11 @@ Desarrollar, desplegar y validar **MIDAS SIEM**, un sistema ligero de detección
 
 <a id="arquitectura"></a>
 
-## 🏗️ 10. Arquitectura del sistema
+<img src="https://img.shields.io/badge/10-ARQUITECTURA_DEL_SISTEMA-263EC5?style=for-the-badge&labelColor=0B0D12" alt="10 Arquitectura del sistema" />
 
 <div align="center">
 
-[![Diagrama de arquitectura de MIDAS SIEM](./Documentacion/DiagramaDeArquitectura/img/diagramaArquitectura.png)](https://jorgegq.github.io/Midas/Documentacion/DiagramaDeArquitectura/diagramaArquitectura.html)
+<img src="./Documentacion/DiagramaDeArquitectura/img/diagramaArquitectura.png" alt="Diagrama de arquitectura de MIDAS SIEM" width="95%">
 
 </div>
 
@@ -276,82 +273,70 @@ Desarrollar, desplegar y validar **MIDAS SIEM**, un sistema ligero de detección
 
 <sub>*Existe perfil opcional <code>--profile local-db</code> en <code>Backend/backend/docker-compose.yml</code> para desplegar PostgreSQL 16 local (1.25 GB) dentro del tope total de 5 GB.</sub>
 
-🚀 **[Abrir diagrama interactivo de Arquitectura](https://jorgegq.github.io/Midas/Documentacion/DiagramaDeArquitectura/diagramaArquitectura.html)**
-
-📂 [Ver carpeta del diagrama de Arquitectura](./Documentacion/DiagramaDeArquitectura/)
-
-[Volver al índice](#indice)
+**[Ver diagrama HTML de Arquitectura](./Documentacion/DiagramaDeArquitectura/diagramaArquitectura.html)** · [Ver carpeta](./Documentacion/DiagramaDeArquitectura/) · [Volver al índice](#indice)
 
 ---
 
 <a id="modelo-datos"></a>
 
-## 🗄️ 11. Modelo de datos y diccionario
+<img src="https://img.shields.io/badge/11-MODELO_DE_DATOS_Y_DICCIONARIO-263EC5?style=for-the-badge&labelColor=0B0D12" alt="11 Modelo de datos y diccionario" />
 
 Base de datos **PostgreSQL 16** alojada en Supabase con identificadores `uuid`, migraciones versionadas en `Backend/backend/src/migrations/` e índices compuestos para consultas rápidas de series temporales (`telemetry(system_id, timestamp)`, `telemetry(ip, timestamp)`, `detections(system_id, window_start)`, `blocks(status, expires_at)`).
 
 <div align="center">
 
-[![Modelo Entidad-Relación de MIDAS SIEM](./Documentacion/ModeloDeDatos/DiagramaMER.png)](https://jorgegq.github.io/Midas/Documentacion/ModeloDeDatos/DiagramaMER.html)
+<img src="./Documentacion/ModeloDeDatos/DiagramaMER.png" alt="Modelo Entidad-Relación de MIDAS SIEM" width="95%">
 
 </div>
 
-- 🚀 **[Abrir Diagrama MER interactivo](https://jorgegq.github.io/Midas/Documentacion/ModeloDeDatos/DiagramaMER.html)**
-- 🚀 **[Abrir Diccionario de Datos interactivo (HTML)](https://jorgegq.github.io/Midas/Documentacion/ModeloDeDatos/diccionario_de_datos.html)**
-- 📄 **[Descargar Diccionario de Datos (PDF)](./Documentacion/ModeloDeDatos/diccionario_de_datos.pdf)**
-- 📊 **[Descargar Diccionario de Datos (Excel .xlsx)](./Documentacion/ModeloDeDatos/diccionario_de_datos.xlsx)**
-- 🧾 **[Consultar Script SQL del esquema (`schema.sql`)](./Documentacion/ModeloDeDatos/schema.sql)**
-- 📂 [Ver carpeta del Modelo de Datos](./Documentacion/ModeloDeDatos/)
-
-[Volver al índice](#indice)
+- **[Ver Diagrama MER (HTML)](./Documentacion/ModeloDeDatos/DiagramaMER.html)**
+- **[Ver Diccionario de Datos (HTML)](./Documentacion/ModeloDeDatos/diccionario_de_datos.html)**
+- **[Descargar Diccionario de Datos (PDF)](./Documentacion/ModeloDeDatos/diccionario_de_datos.pdf)**
+- **[Descargar Diccionario de Datos (Excel .xlsx)](./Documentacion/ModeloDeDatos/diccionario_de_datos.xlsx)**
+- **[Consultar Script SQL del esquema (`schema.sql`)](./Documentacion/ModeloDeDatos/schema.sql)**
+- [Ver carpeta del Modelo de Datos](./Documentacion/ModeloDeDatos/) · [Volver al índice](#indice)
 
 ---
 
 <a id="gestion-planificacion"></a>
 
-## 📊 12. Gestión y planificación del proyecto
+<img src="https://img.shields.io/badge/12-GESTIÓN_Y_PLANIFICACIÓN-263EC5?style=for-the-badge&labelColor=0B0D12" alt="12 Gestión y planificación" />
 
-Esta sección concentra el flujo operativo del sistema y el cronograma de ejecución de 12 semanas (**21 de septiembre al 15 de diciembre de 2026**) alineado con las etapas reales implementadas en `Backend/backend/docs/plan.md` y `CHANGELOG.md`.
+Flujo operativo del sistema y cronograma de ejecución de 12 semanas (**21 de septiembre al 15 de diciembre de 2026**) alineado con las etapas reales implementadas en `Backend/backend/docs/plan.md` y `CHANGELOG.md`.
 
 <a id="workflow"></a>
 
-### 🔄 Diagrama de Workflow
+### Diagrama de Workflow
 
-Representa el recorrido completo de un evento desde su captura en Nginx/SSH hasta la alerta al operador y el bloqueo atómico en `nftables`, incluyendo las compuertas de decisión (`finalScore ≥ 0.65`, reglas de alta certeza `R01/R05/R06` vs flujo de aprobación manual RBAC).
+Recorrido completo de un evento desde su captura en Nginx/SSH hasta la alerta al operador y el bloqueo atómico en `nftables`, incluyendo compuertas de decisión (`finalScore ≥ 0.65`, reglas de alta certeza `R01/R05/R06` vs aprobación manual RBAC).
 
 <div align="center">
 
-[![Workflow operativo de MIDAS SIEM](./Documentacion/Diagrama_WorkFlow/workflow.png)](https://jorgegq.github.io/Midas/Documentacion/Diagrama_WorkFlow/workflow.html)
+<img src="./Documentacion/Diagrama_WorkFlow/workflow.png" alt="Workflow operativo de MIDAS SIEM" width="95%">
 
 </div>
 
-🚀 **[Abrir diagrama interactivo de Workflow](https://jorgegq.github.io/Midas/Documentacion/Diagrama_WorkFlow/workflow.html)**
-
-📂 [Ver carpeta del diagrama de Workflow](./Documentacion/Diagrama_WorkFlow/)
+**[Ver diagrama HTML de Workflow](./Documentacion/Diagrama_WorkFlow/workflow.html)** · [Ver carpeta](./Documentacion/Diagrama_WorkFlow/)
 
 <a id="gantt"></a>
 
-### 📅 Diagrama de Gantt
+### Diagrama de Gantt
 
 Cronograma maestro interactivo con filtro por integrante, hitos `H1–H5` y trazabilidad directa a las Etapas 1–6 e Iteraciones 2–4 del repositorio.
 
 <div align="center">
 
-[![Diagrama de Gantt de MIDAS SIEM](./Documentacion/Diagrama_Gantt/assets/Gantt.png)](https://jorgegq.github.io/Midas/Documentacion/Diagrama_Gantt/)
+<img src="./Documentacion/Diagrama_Gantt/assets/Gantt.png" alt="Diagrama de Gantt de MIDAS SIEM" width="95%">
 
 </div>
 
-🚀 **[Abrir diagrama interactivo de Gantt](https://jorgegq.github.io/Midas/Documentacion/Diagrama_Gantt/)**
-
-📂 [Ver carpeta del diagrama de Gantt](./Documentacion/Diagrama_Gantt/)
-
-[Volver al índice](#indice)
+**[Ver diagrama HTML de Gantt](./Documentacion/Diagrama_Gantt/index.html)** · [Ver carpeta](./Documentacion/Diagrama_Gantt/) · [Volver al índice](#indice)
 
 ---
 
 <a id="tecnologias"></a>
 
-## 🛠️ 13. Tecnologías implementadas
+<img src="https://img.shields.io/badge/13-TECNOLOGÍAS_IMPLEMENTADAS-263EC5?style=for-the-badge&labelColor=0B0D12" alt="13 Tecnologías implementadas" />
 
 | Tecnología | Badge | Uso real en MIDAS SIEM |
 |---|:---:|---|
@@ -371,13 +356,13 @@ Cronograma maestro interactivo con filtro por integrante, hitos `H1–H5` y traz
 
 <a id="roles"></a>
 
-## 🔐 14. Roles de usuario y control de acceso (RBAC)
+<img src="https://img.shields.io/badge/14-ROLES_Y_CONTROL_DE_ACCESO_RBAC-263EC5?style=for-the-badge&labelColor=0B0D12" alt="14 Roles y control de acceso RBAC" />
 
 El control de acceso vive en [`Backend/backend/src/access/soc.ts`](./Backend/backend/src/access/soc.ts). Todas las rutas de operador aplican `overrideAccess: false` + `user`; `overrideAccess: true` se restringe exclusivamente a ingesta y workers documentados.
 
 <div align="center">
 
-[![Diagrama de Roles y RBAC de MIDAS SIEM](./Documentacion/DiagramaRolesUsuario/diagramaRoles.png)](https://jorgegq.github.io/Midas/Documentacion/DiagramaRolesUsuario/diagramaRoles.html)
+<img src="./Documentacion/DiagramaRolesUsuario/diagramaRoles.png" alt="Diagrama de Roles y RBAC de MIDAS SIEM" width="95%">
 
 </div>
 
@@ -388,29 +373,27 @@ El control de acceso vive en [`Backend/backend/src/access/soc.ts`](./Backend/bac
 | **`AUDITOR`** | Solo lectura en todas las colecciones y vistas SOC; cualquier mutación retorna `HTTP 403`. |
 | **Servicios M2M** | Vector (`MIDAS_INGEST_TOKEN`), `ml-worker` (inferencia y retención) y `midas-blocker` (`CAP_NET_ADMIN` sobre `nftables`). |
 
-🚀 **[Abrir diagrama interactivo de Roles y Matriz RBAC](https://jorgegq.github.io/Midas/Documentacion/DiagramaRolesUsuario/diagramaRoles.html)**
-
-📂 [Ver carpeta de Roles de Usuario](./Documentacion/DiagramaRolesUsuario/)
-
-[Volver al índice](#indice)
+**[Ver diagrama HTML de Roles y Matriz RBAC](./Documentacion/DiagramaRolesUsuario/diagramaRoles.html)** · [Ver carpeta](./Documentacion/DiagramaRolesUsuario/) · [Volver al índice](#indice)
 
 ---
 
 <a id="secuencias"></a>
 
-## 🔁 15. Diagramas de secuencia y arquitectura técnica del frontend
+<img src="https://img.shields.io/badge/15-SECUENCIAS_UML_Y_ARQUITECTURA_FRONTEND-263EC5?style=for-the-badge&labelColor=0B0D12" alt="15 Secuencias UML y arquitectura frontend" />
 
 ### Arquitectura técnica de componentes (`src/App.tsx` y `src/components/`)
 
 <div align="center">
 
-[![Arquitectura de componentes Frontend de MIDAS SIEM](./Frontend/img/arquitectura-frontend.png)](https://jorgegq.github.io/Midas/Frontend/img/arquitectura-frontend.html)
+<img src="./Frontend/img/arquitectura-frontend.png" alt="Arquitectura de componentes Frontend de MIDAS SIEM" width="95%">
 
 </div>
 
+**[Ver diagrama HTML de Arquitectura Frontend](./Frontend/img/arquitectura-frontend.html)**
+
 ### Diagramas de secuencia UML (Mermaid · SVG · PNG)
 
-| Flujo | Descripción | Vista previa / Archivos |
+| Flujo | Descripción | Archivos |
 |---|---|---|
 | **01 · Login y sesión SSE** | Autenticación JWT (`POST /soc-api/session`), auditoría `lastAccessLabel` y apertura de `GET /soc-api/stream` | [PNG](./Frontend/Web/diagrama_de_secuencia/png/01-login-sesion.png) · [SVG](./Frontend/Web/diagrama_de_secuencia/svg/01-login-sesion.svg) · [MMD](./Frontend/Web/diagrama_de_secuencia/mermaid/01-login-sesion.mmd) |
 | **02 · Ingesta de eventos** | Nginx/auth.log → Vector → `POST /ingest/v1/events` → SQL por lotes + `systems` + SSE | [PNG](./Frontend/Web/diagrama_de_secuencia/png/02-ingesta-eventos.png) · [SVG](./Frontend/Web/diagrama_de_secuencia/svg/02-ingesta-eventos.svg) · [MMD](./Frontend/Web/diagrama_de_secuencia/mermaid/02-ingesta-eventos.mmd) |
@@ -423,77 +406,69 @@ El control de acceso vive en [`Backend/backend/src/access/soc.ts`](./Backend/bac
 
 </div>
 
-📂 [Ver carpeta de Diagramas de Secuencia](./Frontend/Web/diagrama_de_secuencia/) · 📂 [Ver Bitácora de Prompts IA](./Frontend/Prompts/)
-
-[Volver al índice](#indice)
+[Ver carpeta de Diagramas de Secuencia](./Frontend/Web/diagrama_de_secuencia/) · [Ver Bitácora de Prompts IA](./Frontend/Prompts/) · [Volver al índice](#indice)
 
 ---
 
 <a id="productos"></a>
 
-## 🎨 16. Productos y diseño de interfaces
-
-<!-- =========================================================================
-     ESPACIO RESERVADO — DISEÑO UI/UX (FRONTEND / DISEÑO)
-     Responsables: Ingrid Natalia Martínez Carrasco (@NataliaMtz123)
-                   Yhostin Manuel Ramírez González (@YhosCore)
-     Instrucciones: Reemplazar los bloques marcados con [PENDIENTE] por sus
-     vistas previas, descripciones y recursos finales de diseño.
-     ========================================================================= -->
-
-> **Espacio reservado para el equipo de Diseño UI/UX** ([`@NataliaMtz123`](https://github.com/NataliaMtz123) / [`@YhosCore`](https://github.com/YhosCore)). Las subsecciones siguientes están preparadas para integrar la documentación visual de diseño, recorridos de pantalla y capturas del prototipo.
+<img src="https://img.shields.io/badge/16-PRODUCTOS_Y_DISEÑO_DE_INTERFACES-263EC5?style=for-the-badge&labelColor=0B0D12" alt="16 Productos y diseño de interfaces" />
 
 <a id="diagrama-general"></a>
 
-### 🧭 Diagrama General de Pantallas
+### Diagrama General de Pantallas
 
-El visor reúne las pantallas principales y sus subpantallas por etapa y secuencia, y permite abrir las capturas para recorrerlas.
+El visor reúne las pantallas principales y sus subpantallas por etapa y secuencia, permitiendo abrir las capturas para recorrerlas de forma interactiva.
+
+<div align="center">
 
 ![Diagrama general de pantallas de MIDAS SIEM](./Frontend/Web/Diagrama_general_pantallas.png)
 
-🚀 [Abrir el visor interactivo](https://yhoscore.github.io/index_midas/) · 📂 [Ver carpeta de Frontend](./Frontend/Web/)
+</div>
+
+**[Abrir visor interactivo](https://yhoscore.github.io/index_midas/)** · [Ver carpeta de Frontend Web](./Frontend/Web/)
 
 <a id="sketches"></a>
 
-### ✏️ Sketches de la aplicación
+### Sketches de la aplicación
 
 Los sketches muestran la organización inicial de las pantallas antes de definir el diseño visual final.
 
+<div align="center">
+
 ![Sketches de la aplicación MIDAS SIEM](./Frontend/Web/sketches_aplicacion.png)
 
-📂 [Ver carpeta de Sketches](./Frontend/Web/sketches/) · 📂 [Ver Práctica de Sketches (GUI)](./Documentacion/GUI/Practica_Sketches/)
+</div>
+
+[Ver carpeta de Sketches](./Frontend/Web/sketches/)
 
 <a id="wireframes"></a>
 
-### 📐 Wireframes de la aplicación
+### Wireframes de la aplicación
 
 Los wireframes resumen la jerarquía visual y la distribución de controles e información en las pantallas.
 
+<div align="center">
+
 ![Wireframes de la aplicación MIDAS SIEM](./Frontend/Web/wireframes_de_la_aplicacion.png)
 
-📂 [Ver carpeta de Wireframes](./Frontend/Web/wireframes/)
+</div>
+
+[Ver carpeta de Wireframes](./Frontend/Web/wireframes/)
 
 <a id="figma"></a>
 
-### 🎨 Diseño y Prototipo en Figma
+### Diseño y Prototipo en Figma
 
 El prototipo interactivo visual de **MIDAS SIEM** está publicado en Figma Site y sirve como referencia de diseño para los estados operativos del semáforo, telemetría y gestión de incidentes.
 
-La captura muestra la vista general de los mockups. El visor permite explorarlos junto con los sketches y wireframes.
-
-![Vista general de los mockups de MIDAS SIEM](./Frontend/Web/figma/mockups.png)
-
-🎨 **[Abrir Prototipo Interactivo en Figma](https://www.figma.com/design/58NBYHmLxKM0kkT2zOEwaH/MIDAS-Xicode?node-id=2-4&t=2SEZnq5XU2xZ62oR-1)**
-
-📂 [Ver capturas de mockups y prototipos](./Frontend/Web/mokups_prototipos/) · [Ver recursos visuales de esta sección](./Frontend/Web/figma/)
-
-[Volver al índice](#indice)
+**[Abrir Prototipo Interactivo en Figma](https://vector-ease-59978987.figma.site)** · [Ver Mockups y Prototipos](./Frontend/Web/mokups_prototipos/) · [Ver vistas Figma](./Frontend/Web/figma/) · [Volver al índice](#indice)
 
 ---
 
 <a id="business-model-canvas"></a>
 
-## 🧩 17. Business Model Canvas
+<img src="https://img.shields.io/badge/17-BUSINESS_MODEL_CANVAS-263EC5?style=for-the-badge&labelColor=0B0D12" alt="17 Business Model Canvas" />
 
 El proyecto integra un **Business Model Canvas interactivo** de 9 bloques que articula la propuesta de valor, infraestructura abierta, relación operativa y sostenibilidad de MIDAS SIEM:
 
@@ -509,23 +484,17 @@ El proyecto integra un **Business Model Canvas interactivo** de 9 bloques que ar
 
 <div align="center">
 
-[![Vista previa del Business Model Canvas de MIDAS SIEM](./Documentacion/ModelBusinesCanvas/bmc.png)](https://jorgegq.github.io/Midas/Documentacion/ModelBusinesCanvas/)
+<img src="./Documentacion/ModelBusinesCanvas/bmc.png" alt="Vista previa del Business Model Canvas de MIDAS SIEM" width="95%">
 
 </div>
 
-🚀 **[Abrir Business Model Canvas interactivo](https://jorgegq.github.io/Midas/Documentacion/ModelBusinesCanvas/)**
-
-📂 [Ver carpeta del Business Model Canvas](./Documentacion/ModelBusinesCanvas/)
-
-[Volver al índice](#indice)
+**[Ver Business Model Canvas (HTML)](./Documentacion/ModelBusinesCanvas/index.html)** · [Ver carpeta](./Documentacion/ModelBusinesCanvas/) · [Volver al índice](#indice)
 
 ---
 
 <a id="evaluacion"></a>
 
-## 🧪 18. Evaluación del proyecto
-
-Las pruebas técnicas y de validación ejecutadas sobre la implementación real acreditan los siguientes resultados:
+<img src="https://img.shields.io/badge/18-EVALUACIÓN_DEL_PROYECTO-263EC5?style=for-the-badge&labelColor=0B0D12" alt="18 Evaluación del proyecto" />
 
 | Dimensión evaluada | Herramienta / Evidencia | Resultado verificado |
 |---|---|---|
@@ -541,24 +510,32 @@ Las pruebas técnicas y de validación ejecutadas sobre la implementación real 
 
 <a id="ods-9"></a>
 
-## 🌐 19. Relación con el ODS 9: Industria, innovación e infraestructura
+<img src="https://img.shields.io/badge/19-ODS_9_INDUSTRIA_INNOVACIÓN_E_INFRAESTRUCTURA-263EC5?style=for-the-badge&labelColor=0B0D12" alt="19 ODS 9" />
 
 **MIDAS SIEM** se alinea con el **Objetivo de Desarrollo Sostenible 9 (Industria, innovación e infraestructura)** de las Naciones Unidas al construir infraestructura digital resiliente, auditable y de acceso abierto para organizaciones con recursos limitados:
 
 - **Infraestructura resiliente y sostenible:** protege servicios web y plataformas locales mediante cómputo ligero (`≤ 5 GB RAM`, sin GPU dedicada) y políticas de retención selectiva que minimizan el consumo energético y de almacenamiento.
 - **Innovación abierta y soberanía tecnológica:** reemplaza cajas negras propietarias por un pipeline transparente de aprendizaje automático reproducible y código abierto verificable.
 
-🔗 **[Consultar ODS 9 — Naciones Unidas](https://www.un.org/sustainabledevelopment/es/infrastructure/)**
-
-[Volver al índice](#indice)
+**[Consultar ODS 9 — Naciones Unidas](https://www.un.org/sustainabledevelopment/es/infrastructure/)** · [Volver al índice](#indice)
 
 ---
 
 <a id="estado"></a>
 
-## 📍 20. Estado del proyecto y despliegue
+<img src="https://img.shields.io/badge/20-ESTADO_DEL_PROYECTO_Y_DESPLIEGUE-263EC5?style=for-the-badge&labelColor=0B0D12" alt="20 Estado del proyecto y despliegue" />
 
-**Estado actual:** **Operativo en producción** en [`https://midas.xicode.site`](https://midas.xicode.site). Todas las etapas del plan técnico (**Etapas 1–6**, **Etapa F** e **Iteraciones 2–4**) se encuentran implementadas, verificadas con `pnpm typecheck` + `pnpm build` + pruebas automatizadas y registradas en [`Backend/backend/docs/CHANGELOG.md`](./Backend/backend/docs/CHANGELOG.md).
+**Estado actual:** **Operativo en producción** en `midas.xicode.site` (landing page de la empresa: `xicode.site`). Todas las etapas del plan técnico (**Etapas 1–6**, **Etapa F** e **Iteraciones 2–4**) se encuentran implementadas, verificadas con `pnpm typecheck` + `pnpm build` + pruebas automatizadas y registradas en [`Backend/backend/docs/CHANGELOG.md`](./Backend/backend/docs/CHANGELOG.md).
+
+### Credenciales de acceso (demo / `seed.ts`)
+
+| Rol | Correo | Contraseña | Permisos |
+|---|---|---|---|
+| **AUDITOR** | `admin+auditor@midas.local` | `AdminPassword123!` | Solo lectura en todas las vistas SOC |
+| **ANALISTA_SOC** | `admin+analista@midas.local` | `AdminPassword123!` | Triaje de incidentes y propuesta de bloqueos |
+| **ADMIN** | `admin@midas.local` | `AdminPassword123!` | Control total SOC, aprobación de bloqueos y Allowlist |
+
+<sub>Nota: credenciales generadas por <code>Backend/backend/scripts/seed.ts</code> para entorno de evaluación/demo.</sub>
 
 ### Estructura del repositorio
 
@@ -566,8 +543,8 @@ Las pruebas técnicas y de validación ejecutadas sobre la implementación real 
 |---|---|
 | [`Backend/backend/`](./Backend/backend/) | Aplicación Next.js 16 + Payload 3.93.0, `ml-worker/`, `deploy/` (Nginx, Vector, `midas-blocker`), migraciones, tests y documentación operativa |
 | [`Documentacion/`](./Documentacion/) | Portal interactivo (`index.html`), Arquitectura, Roles RBAC, Workflow, Gantt, Business Model Canvas y Modelo de Datos (MER, PDF, XLSX, SQL) |
-| [`Frontend/`](./Frontend/) | Arquitectura Frontend, diagramas de secuencia UML, prompts IA y carpetas de diseño UI/UX |
-| [`Logos/`](./Logos/) y [`xicode-logos/`](./xicode-logos/) | Logotipos de MIDAS y XICODE, `Paleta_Colores.png` y `Roles_Proyecto.png` |
+| [`Frontend/`](./Frontend/) | Arquitectura Frontend, diagramas de secuencia UML, prompts IA, visor interactivo, sketches, wireframes y mockups |
+| [`Logos/`](./Logos/) | Logotipos de MIDAS y XICODE (`Logos/xicode/`), `Paleta_Colores.png` y `Roles_Proyecto.png` |
 
 ### Comandos principales (desde `Backend/backend/`)
 
@@ -580,7 +557,7 @@ pnpm test             # Pruebas unitarias (RBAC, ip-guard, R01–R08)
 pnpm test:e2e         # Pruebas E2E de interfaz con Playwright
 ```
 
-📖 **Guías operativas:** [README técnico](./Backend/backend/README.md) · [Plan por etapas](./Backend/backend/docs/plan.md) · [Despliegue en VPS](./Backend/backend/docs/despliegue.md) · [Agregar nuevo proyecto](./Backend/backend/docs/agregar-proyecto.md) · [Evaluación ML](./Backend/backend/docs/ml-evaluacion.md) · [Runbook operativo](./Backend/backend/docs/runbook.md)
+**Guías operativas:** [README técnico](./Backend/backend/README.md) · [Plan por etapas](./Backend/backend/docs/plan.md) · [Despliegue en VPS](./Backend/backend/docs/despliegue.md) · [Agregar nuevo proyecto](./Backend/backend/docs/agregar-proyecto.md) · [Evaluación ML](./Backend/backend/docs/ml-evaluacion.md) · [Runbook operativo](./Backend/backend/docs/runbook.md)
 
 [Volver al índice](#indice)
 
@@ -588,7 +565,7 @@ pnpm test:e2e         # Pruebas E2E de interfaz con Playwright
 
 <a id="equipo"></a>
 
-## 👨‍💻 21. Integrantes del equipo
+<img src="https://img.shields.io/badge/21-INTEGRANTES_DEL_EQUIPO-0B0D12?style=for-the-badge&labelColor=C8E636" alt="21 Integrantes del equipo" />
 
 <div align="center">
 
@@ -614,7 +591,7 @@ pnpm test:e2e         # Pruebas E2E de interfaz con Playwright
 
 <div align="center">
 
-### MIDAS SIEM // CÉLULA XICODE
+### MIDAS SIEM // EMPRESA XICODE
 **DETECCIÓN TRANSPARENTE · RESPUESTA AUDITABLE · SOBERANÍA TECNOLÓGICA**
 
 <br>
